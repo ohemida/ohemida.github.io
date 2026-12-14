@@ -176,7 +176,7 @@ kbd {
 }
 .hero h1 {
   margin: 0 0 18px;
-  font-size: clamp(2.4rem, 5.4vw, 4rem);
+  font-size: clamp(2.2rem, 4.6vw, 3.5rem);
   line-height: 1.05;
 }
 .lead {
@@ -208,7 +208,8 @@ kbd {
 /* Quiz preview illustration */
 .preview {
   position: relative;
-  padding: 0 0 34px 24px;
+  min-width: 0;
+  padding: 0 0 72px 24px;
 }
 .pv-card {
   padding: 18px;
@@ -713,6 +714,16 @@ kbd {
   }
   .top-inner {
     gap: 12px;
+  }
+  .top-actions .btn {
+    display: none;
+  }
+  .hero-copy,
+  .preview {
+    min-width: 0;
+  }
+  .pv-muted {
+    display: none;
   }
   .facts {
     gap: 24px;
