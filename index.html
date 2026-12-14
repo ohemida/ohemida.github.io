@@ -4,50 +4,242 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0a0d">
-<meta name="description" content="Daily Loops: three daily guessing games for anime, video games and cartoons. One account for all of them.">
-<title>Daily Loops · Guess anime, games and cartoons</title>
+<title>Daily Loops · Daily guessing games for anime, video games and cartoons</title>
+<meta name="description" content="Three free daily guessing games: AniLoop, GameLoop and ToonLoop. A new quiz every day, streaks, ranked duels and one account for all of them. No ads, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daily Loops">
+<meta property="og:title" content="Daily Loops · Guess anime, games and cartoons every day">
+<meta property="og:description" content="Three free daily guessing games with streaks, ranked duels and one shared account. No ads, no tracking.">
+<meta property="og:image" content="https://dailyloops.net/branding/dailyloops-pfp-1024.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="branding/dailyloops-pfp.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="branding/dailyloops-pfp-400.png">
 <link rel="stylesheet" href="AniLoop/assets/fonts/fonts.css">
 <link rel="stylesheet" href="hub.css">
 </head>
 <body>
+<a class="skip" href="#games">Skip to the games</a>
 <header class="top">
-  <a class="brand" href="./"><img src="branding/dailyloops-pfp.svg" alt="">Daily Loops</a>
+  <div class="wrap top-inner">
+    <a class="brand" href="./"><img src="branding/dailyloops-pfp.svg" alt="" width="32" height="32">Daily Loops</a>
+    <nav aria-label="Site">
+      <a href="#games">Games</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="search-btn" data-search aria-label="Search titles" title="Search titles (/)">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Search</span><kbd>/</kbd>
+      </button>
+      <a class="btn small" href="#games">Play now</a>
+    </div>
+  </div>
 </header>
+<dialog id="search" class="search" aria-label="Search titles">
+  <div class="search-bar">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" placeholder="Search an anime, game or cartoon" aria-label="Title" autocomplete="off" spellcheck="false">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <p id="search-status" class="search-status" role="status"></p>
+  <ul id="search-results" class="search-results"></ul>
+</dialog>
+
 <main>
-  <section class="intro">
-    <h1>One more loop.</h1>
-    <p>Three daily guessing games. A new quiz every day, streaks, ranked duels and one account for all of them.</p>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1>Guess anime, games and cartoons. Every day.</h1>
+      <p class="lead">Daily Loops is a family of three free guessing games. Everyone gets the same daily quiz, so you can compare scores, keep a streak and challenge your friends. One account works across all three.</p>
+      <div class="actions">
+        <a class="btn" href="#games">Choose a game</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+      <ul class="facts" aria-label="At a glance">
+        <li><strong>3</strong><span>games</span></li>
+        <li><strong>5</strong><span>categories a day</span></li>
+        <li><strong>0</strong><span>ads or trackers</span></li>
+      </ul>
+    </div>
+
+    <div class="preview" aria-hidden="true">
+      <div class="pv-card">
+        <div class="pv-head">
+          <span class="pv-tag">Daily quiz</span>
+          <span class="pv-muted">Screenshots · 2 / 3</span>
+        </div>
+        <div class="pv-scene">
+          <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span>
+        </div>
+        <div class="pv-input">
+          <span>Type your guess…</span>
+          <span class="pv-key">Enter</span>
+        </div>
+        <div class="pv-row">
+          <span class="pv-dots"><i class="ok"></i><i class="ok"></i><i class="now"></i><i></i><i></i></span>
+          <span class="pv-score">18,400 pts</span>
+        </div>
+      </div>
+      <div class="pv-streak">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4-1-6 1-9Z" fill="currentColor"/></svg>
+        <div><strong>23-day streak</strong><span>Next quiz at midnight UTC</span></div>
+      </div>
+    </div>
   </section>
-  <section class="loops" aria-label="Games">
-    <a class="loop" href="aniloop.html" style="--accent:#b48cff">
-      <img src="AniLoop/assets/mark.svg" alt="" width="56" height="56">
-      <h2>AniLoop</h2>
-      <strong>Guess the anime</strong>
-      <p>Scenes, characters, openings and endings, Anidle and Zoom from more than 1,700 shows.</p>
-      <ul><li>Daily quiz</li><li>Infinity</li><li>Anidle</li><li>Ranked Duels</li></ul>
-      <span class="play">Play AniLoop</span>
-    </a>
-    <a class="loop" href="gameloop.html" style="--accent:#5fe35f">
-      <img src="GameLoop/assets/mark.svg" alt="" width="56" height="56">
-      <h2>GameLoop</h2>
-      <strong>Guess the game</strong>
-      <p>Screenshots, characters, soundtracks, covers and Gamedle from decades of video games.</p>
-      <ul><li>Daily quiz</li><li>Infinity</li><li>Gamedle</li><li>Ranked Duels</li></ul>
-      <span class="play">Play GameLoop</span>
-    </a>
-    <a class="loop" href="toonloop.html" style="--accent:#ffb347">
-      <img src="ToonLoop/assets/mark.svg" alt="" width="56" height="56">
-      <h2>ToonLoop</h2>
-      <strong>Guess the cartoon</strong>
-      <p>Scenes, characters, theme songs, posters and Toondle from classic and modern cartoons.</p>
-      <ul><li>Daily quiz</li><li>Infinity</li><li>Toondle</li><li>Ranked Duels</li></ul>
-      <span class="play">Play ToonLoop</span>
-    </a>
+
+  <section id="games" class="section wrap">
+    <div class="section-head">
+      <h2>Pick your loop</h2>
+      <p>Each game has its own daily quiz, endless practice and a Wordle-style guessing mode.</p>
+      <button type="button" class="btn ghost small" data-search>Is your favourite in a loop? Search titles</button>
+    </div>
+    <div class="loops">
+      <a class="loop" href="aniloop.html" style="--accent:#b48cff">
+        <img src="AniLoop/assets/mark.svg" alt="" width="52" height="52">
+        <h3>AniLoop</h3>
+        <strong>Guess the anime</strong>
+        <p>Scenes, characters, openings and endings, Anidle and Zoom from more than 1,700 shows.</p>
+        <ul><li>Daily quiz</li><li>Infinity</li><li>Anidle</li><li>Ranked Duels</li></ul>
+        <span class="play">Play AniLoop <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="loop" href="gameloop.html" style="--accent:#5fe35f">
+        <img src="GameLoop/assets/mark.svg" alt="" width="52" height="52">
+        <h3>GameLoop</h3>
+        <strong>Guess the game</strong>
+        <p>Screenshots, characters, soundtracks, covers and Gamedle from decades of video games.</p>
+        <ul><li>Daily quiz</li><li>Infinity</li><li>Gamedle</li><li>Ranked Duels</li></ul>
+        <span class="play">Play GameLoop <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="loop" href="toonloop.html" style="--accent:#ffb347">
+        <img src="ToonLoop/assets/mark.svg" alt="" width="52" height="52">
+        <h3>ToonLoop</h3>
+        <strong>Guess the cartoon</strong>
+        <p>Scenes, characters, theme songs, posters and Toondle from classic and modern cartoons.</p>
+        <ul><li>Daily quiz</li><li>Infinity</li><li>Toondle</li><li>Ranked Duels</li></ul>
+        <span class="play">Play ToonLoop <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section id="how" class="section wrap">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>A few minutes a day, a new quiz for everyone.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="num">1</span>
+        <h3>Play the daily</h3>
+        <p>Five categories, one attempt per day. The quiz is the same for every player and resets at midnight UTC.</p>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <h3>Keep your streak</h3>
+        <p>Come back every day to grow your streak. Earn Loop Shards and spend them on frames, titles, banners and streak freezes.</p>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <h3>Play with friends</h3>
+        <p>Add friends, climb the leaderboards, open a party room or queue for Ranked Duels.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>Built to be fair and simple</h2>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <h3>One account, three games</h3>
+        <p>Sign up once and use the same login in AniLoop, GameLoop and ToonLoop.</p>
+      </div>
+      <div class="feature">
+        <h3>Checked on the server</h3>
+        <p>Daily answers are verified server-side, so leaderboards stay honest.</p>
+      </div>
+      <div class="feature">
+        <h3>Play without signing up</h3>
+        <p>Infinity and Category loops work as a guest. Your progress stays in your browser.</p>
+      </div>
+      <div class="feature">
+        <h3>No ads, no tracking</h3>
+        <p>No analytics, no advertising and no tracking cookies. Only what the game needs to work.</p>
+      </div>
+      <div class="feature">
+        <h3>Works on your phone</h3>
+        <p>Every game runs in the browser on desktop and mobile. Nothing to install.</p>
+      </div>
+      <div class="feature">
+        <h3>Four languages</h3>
+        <p>Play in English, Spanish, French or Brazilian Portuguese.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section wrap narrow">
+    <div class="section-head">
+      <h2>Questions</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is Daily Loops free?</summary>
+        <p>Yes. All three games are free, non-commercial hobby projects. There are no ads and nothing to buy. Loop Shards are earned only by playing.</p>
+      </details>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>Not for practice. Infinity and Category loops work as a guest. The daily quiz, leaderboards, friends, duels and rewards need a free account. Accounts are for people aged 18 or over, because some content has mature themes.</p>
+      </details>
+      <details>
+        <summary>When does the daily quiz reset?</summary>
+        <p>Every day at midnight UTC. You get one attempt per day in each game.</p>
+      </details>
+      <details>
+        <summary>Can I use one account for all three games?</summary>
+        <p>Yes. AniLoop, GameLoop and ToonLoop share one login. Each game keeps its own streak, scores and cosmetics.</p>
+      </details>
+      <details>
+        <summary>What happens to my data?</summary>
+        <p>Only what is needed to run the games is stored, and there is no tracking. You can download or delete your account at any time from the account page. Details are in the <a href="privacy.html">privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>I found a bug or a wrong answer.</summary>
+        <p>Every game has a report button. You can also email <a href="mailto:dailyaniloop@gmail.com">dailyaniloop@gmail.com</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta wrap">
+    <h2>Today’s quizzes are waiting.</h2>
+    <div class="actions">
+      <a class="btn" href="aniloop.html" style="--accent:#b48cff">AniLoop</a>
+      <a class="btn" href="gameloop.html" style="--accent:#5fe35f">GameLoop</a>
+      <a class="btn" href="toonloop.html" style="--accent:#ffb347">ToonLoop</a>
+    </div>
   </section>
 </main>
-<footer>
-  <p>Contact: <a href="mailto:dailyaniloop@gmail.com">dailyaniloop@gmail.com</a></p>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="./"><img src="branding/dailyloops-pfp.svg" alt="" width="28" height="28">Daily Loops</a>
+      <p>Free daily guessing games. A non-commercial hobby project from Vienna.</p>
+    </div>
+    <nav aria-label="Games">
+      <h2>Games</h2>
+      <a href="aniloop.html">AniLoop</a>
+      <a href="gameloop.html">GameLoop</a>
+      <a href="toonloop.html">ToonLoop</a>
+    </nav>
+    <nav aria-label="Legal">
+      <h2>Legal</h2>
+      <a href="legal.html">Legal notice</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="mailto:dailyaniloop@gmail.com">Contact</a>
+    </nav>
+  </div>
+  <p class="wrap copy">© 2026 Daily Loops. Names, images and music shown in the games belong to their respective owners.</p>
 </footer>
+<script type="module" src="search.js"></script>
 </body>
 </html>
