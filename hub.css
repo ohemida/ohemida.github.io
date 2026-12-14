@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0a0d;
+  --panel: #141217;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #ecebed;
+  --muted: #a29fa8;
+  font-family: Poppins, Arial, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+a {
+  color: inherit;
+}
+.top,
+main,
+footer {
+  width: min(1120px, 100% - 40px);
+  margin: 0 auto;
+}
+.top {
+  padding: 22px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+}
+main {
+  flex: 1;
+}
+.intro {
+  padding: 48px 0 36px;
+  max-width: 640px;
+}
+.intro h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.loops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  padding-bottom: 56px;
+}
+.loop {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.loop:hover,
+.loop:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  outline: none;
+}
+.loop img {
+  margin-bottom: 8px;
+}
+.loop h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.loop strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+.loop p {
+  margin: 4px 0 8px;
+  color: var(--muted);
+}
+.loop ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.loop li {
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.play {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #111;
+  font-weight: 600;
+}
+footer {
+  padding: 24px 0 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+footer p {
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loop {
+    transition: none;
+  }
+  .loop:hover {
+    transform: none;
+  }
+}
