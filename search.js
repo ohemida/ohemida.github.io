@@ -1,8 +1,8 @@
 // Title search across all three loops. The index (search.json) loads on first open.
 const LOOP_INFO = {
-  AniLoop: {href: 'aniloop.html', accent: '#b48cff'},
-  GameLoop: {href: 'gameloop.html', accent: '#5fe35f'},
-  ToonLoop: {href: 'toonloop.html', accent: '#ffb347'},
+  AniLoop: {href: 'AniLoop/', accent: '#b48cff'},
+  GameLoop: {href: 'GameLoop/', accent: '#5fe35f'},
+  ToonLoop: {href: 'ToonLoop/', accent: '#ffb347'},
 };
 const MAX = 30;
 const dialog = document.querySelector('#search');
@@ -110,8 +110,17 @@ export function openSearch() {
   load();
 }
 
-input.addEventListener('input', render);
+input.addEventListener('input', () => {
+  render();
+  if (!index) load();
+});
 dialog.querySelector('.search-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    dialog.close();
+  }
+});
 dialog.addEventListener('click', (e) => {
   if (e.target === dialog) dialog.close();
 });
@@ -123,3 +132,12 @@ document.addEventListener('keydown', (e) => {
     openSearch();
   }
 });
+
+const resetTime = document.querySelector('#reset-time');
+function updateResetTime() {
+  const remaining = 86400 - Math.floor(Date.now() / 1000) % 86400;
+  const parts = [Math.floor(remaining / 3600), Math.floor(remaining / 60) % 60, remaining % 60];
+  resetTime.textContent = parts.map((n) => String(n).padStart(2, '0')).join(':');
+}
+updateResetTime();
+setInterval(updateResetTime, 1000);
