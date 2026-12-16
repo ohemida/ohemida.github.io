@@ -286,10 +286,12 @@ document.addEventListener('click', (e) => { if (!loopsMenu.hidden && !e.target.c
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !loopsMenu.hidden) { loopsMenu.hidden = true; loopsBtn.setAttribute('aria-expanded', 'false'); loopsBtn.focus(); } });
 
 $('#segments').innerHTML = LOOPS.map((l) => '<span class="dseg" data-seg="' + l.id + '" title="' + l.name + '"></span>').join('');
-$('#cards').innerHTML = LOOPS.map((l, i) => '<div class="s-' + l.id + '" style="display:contents"><a href="' + l.url + '" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column">'
-  + '<div style="position:relative;height:200px;background:#000;overflow:hidden">' + '<img class="bw" src="' + l.img + '" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:' + l.pos + '">'
-  + '<div class="scan"></div><div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--surface))"></div><span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 0' + (i + 1) + '</span></div>'
-  + '<div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="tone" style="opacity:.5"></div><div class="d" style="font-size:32px;line-height:1.05">' + l.logo + '</div>'
+$('#cards').innerHTML = LOOPS.map((l, i) => '<div class="s-' + l.id + '" style="display:contents"><a href="' + l.url + '" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:360px">'
+  // The picture fills the whole card and fades out toward the text; AniLoop's dots cover the whole card.
+  + '<img class="bw" src="' + l.img + '" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:' + l.pos + ';z-index:-2">'
+  + '<div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 25%,color-mix(in srgb,var(--surface) 70%,transparent) 58%,var(--surface) 92%)"></div><div class="scan"></div><div class="tone" style="opacity:.5"></div>'
+  + '<span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 0' + (i + 1) + '</span>'
+  + '<div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">' + l.logo + '</div>'
   + '<div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="' + l.id + '">0 / 100,000</span></div><div class="bar"><i data-bar="' + l.id + '" style="width:0"></i></div>'
   + '<span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="' + l.id + '">▶ Play</span></div></a></div>').join('')
   + '<div class="card" style="border:2px dashed var(--muted);background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:340px;text-align:center"><span class="d" style="font-size:44px;color:var(--muted)">+</span><span class="d" style="font-size:22px">Next loop</span><span class="lbl">Coming soon</span></div>';
