@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mockup 7 · AniLoop · HUD layout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Fredoka:wght@500;600;700&amp;family=Rubik:wght@400;500;700&amp;family=Inter:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e0e0e}
+.seg{font:inherit;font-weight:700;font-size:14px;border:0;background:transparent;color:var(--fg);padding:4px 10px;cursor:pointer;border-radius:inherit;min-height:30px}.seg.on{background:var(--accent);color:var(--accentFg)}
+a{color:inherit}a:hover{opacity:.9}
+.bw{filter:grayscale(1);opacity:.55;transition:filter .35s,opacity .35s}
+.hv:hover .bw{filter:none;opacity:.95}
+.lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card{position:relative;overflow:hidden;isolation:isolate}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:12px 26px;font-size:20px;min-height:48px;box-sizing:border-box}
+.chip{padding:5px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.mi{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;text-decoration:none;font-size:20px;border:3px solid transparent}
+.mi:hover{border-color:var(--line)}
+.mi.on{background:var(--accent);color:var(--accentFg);border-color:var(--line)}
+.tone{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(color-mix(in srgb, var(--line) 30%, transparent) 1.1px, transparent 1.6px);background-size:7px 7px;pointer-events:none}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0 2px,transparent 2px 4px);pointer-events:none}
+.frm{position:relative}
+.frm:before,.frm:after{content:'';position:absolute;width:26px;height:26px;border:3px solid var(--accent);z-index:3;pointer-events:none}
+.frm:before{left:-6px;top:-6px;border-right:0;border-bottom:0}.frm:after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.light .s-hub,.s-hub.light{--bg:#f6f6f4;--fg:#141414;--muted:#5c5c5c;--surface:#fff;--line:#d6d6d2;--accent:#141414;--accentFg:#fff;--acc2:#141414}.dark .s-hub,.s-hub.dark{--bg:#0f0f10;--fg:#f2f2f2;--muted:#a3a3a3;--surface:#18181a;--line:#2e2e31;--accent:#f2f2f2;--accentFg:#0f0f10;--acc2:#f2f2f2}.color .s-hub,.s-hub.color{--bg:#0e2b2a;--fg:#effaf6;--muted:#a8cfc6;--surface:#143a38;--line:#2d5f5a;--accent:#7ef0c8;--accentFg:#0e2b2a;--acc2:#7ef0c8}
+.s-hub{font-family:'Space Grotesk',system-ui,sans-serif;color:var(--fg)}
+.s-hub.root{background-image:radial-gradient(color-mix(in srgb,var(--fg) 10%,transparent) 1px,transparent 1.4px);background-size:22px 22px}
+.s-hub .d{font-family:Bungee,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.s-hub .card{border:1px solid var(--line);border-radius:14px;box-shadow:none;clip-path:none;background:var(--surface)}
+.s-hub .btn{border-radius:999px;border:0;clip-path:none;box-shadow:none;background:var(--accent);color:var(--accentFg);font-family:Bungee,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.s-hub .chip{border:1px solid var(--line);border-radius:999px}
+.s-hub .mi{border-radius:12px}
+.s-hub .tone{display:none}
+.s-hub .scan{display:none}
+.s-hub .frm:before,.s-hub .frm:after{display:none}
+.s-hub .acc,.s-hub .acc2{color:inherit}
+.light .s-aniloop,.s-aniloop.light{--bg:#f4f1e8;--fg:#111;--muted:#444;--surface:#fff;--line:#111;--accent:#c8102e;--accentFg:#fff;--acc2:#111}.dark .s-aniloop,.s-aniloop.dark{--bg:#0c0c0c;--fg:#f4f1e8;--muted:#b8b3a6;--surface:#161616;--line:#f4f1e8;--accent:#ff3b4e;--accentFg:#fff;--acc2:#f4f1e8}.color .s-aniloop,.s-aniloop.color{--bg:#3a0c17;--fg:#fff1e6;--muted:#e6c3c2;--surface:#4c1120;--line:#fff1e6;--accent:#ff8fb3;--accentFg:#2a0810;--acc2:#ff8fb3}
+.s-aniloop{font-family:'Zen Kaku Gothic New',system-ui,sans-serif;color:var(--fg)}
+.s-aniloop.root{background-image:radial-gradient(color-mix(in srgb, var(--line) 13%, transparent) 1.1px, transparent 1.6px);background-size:7px 7px}
+.s-aniloop .d{font-family:'Dela Gothic One',sans-serif;font-weight:400;text-transform:none;letter-spacing:0}
+.s-aniloop .card{border:4px solid var(--accent);border-radius:0;box-shadow:none;clip-path:none;background:var(--surface)}
+.s-aniloop .btn{border-radius:0;border:4px solid var(--line);clip-path:none;box-shadow:4px 4px 0 var(--line);background:var(--accent);color:var(--accentFg);font-family:'Dela Gothic One',sans-serif;font-weight:400;text-transform:none;letter-spacing:0}
+.s-aniloop .chip{border:3px solid var(--line);border-radius:0}
+.s-aniloop .mi{border-radius:0}
+.s-aniloop .tone{display:block}
+.s-aniloop .scan{display:none}
+.s-aniloop .frm:before,.s-aniloop .frm:after{display:none}
+.s-aniloop .acc{color:var(--accent)}.s-aniloop .acc2{color:var(--accent)}
+.light .s-gameloop,.s-gameloop.light{--bg:#e8ecf2;--fg:#0c0e13;--muted:#4a5160;--surface:#fff;--line:#b9c1ce;--accent:#1d4ed8;--accentFg:#fff;--acc2:#1d4ed8}.dark .s-gameloop,.s-gameloop.dark{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#39d0ff;--accentFg:#06121a;--acc2:#39d0ff}.color .s-gameloop,.s-gameloop.color{--bg:#0a1642;--fg:#e8f0ff;--muted:#a9b8e6;--surface:#12215c;--line:#3552ad;--accent:#39d0ff;--accentFg:#06121a;--acc2:#ff4fd8}
+.s-gameloop{font-family:'Chakra Petch',system-ui,sans-serif;color:var(--fg)}
+.s-gameloop.root{}
+.s-gameloop .d{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.s-gameloop .card{border:0;border-top:3px solid var(--accent);border-radius:0;box-shadow:none;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));background:var(--surface)}
+.s-gameloop .btn{border-radius:0;border:0;box-shadow:none;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));background:var(--accent);color:var(--accentFg);font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.s-gameloop .chip{border:1px solid var(--line);border-radius:0}
+.s-gameloop .mi{border-radius:0}
+.s-gameloop .tone{display:none}
+.s-gameloop .scan{display:block}
+.s-gameloop .frm:before,.s-gameloop .frm:after{display:block}
+.s-gameloop .acc,.s-gameloop .acc2{color:var(--accent)}
+.light .s-toonloop,.s-toonloop.light{--bg:#fff4e3;--fg:#111;--muted:#3d3d3d;--surface:#fff;--line:#111;--accent:#ffa23a;--accentFg:#111;--acc2:#7b5cff}.dark .s-toonloop,.s-toonloop.dark{--bg:#0b0b0b;--fg:#fff8ec;--muted:#c4bfb6;--surface:#181818;--line:#fff8ec;--accent:#ffa23a;--accentFg:#111;--acc2:#ffa23a}.color .s-toonloop,.s-toonloop.color{--bg:#1d1a2e;--fg:#fff8ec;--muted:#cfc8e6;--surface:#2b2742;--line:#fff8ec;--accent:#ffa23a;--accentFg:#111;--acc2:#a993ff}
+.s-toonloop{font-family:Rubik,system-ui,sans-serif;color:var(--fg)}
+.s-toonloop.root{background-image:radial-gradient(circle at 8% 20%,color-mix(in srgb,var(--acc2) 18%,transparent) 0 90px,transparent 91px),radial-gradient(circle at 92% 70%,color-mix(in srgb,var(--accent) 22%,transparent) 0 140px,transparent 141px)}
+.s-toonloop .d{font-family:Fredoka,sans-serif;font-weight:700;text-transform:none;letter-spacing:0}
+.s-toonloop .card{border:3px solid var(--accent);border-radius:22px;box-shadow:5px 5px 0 var(--line);clip-path:none;background:var(--surface)}
+.s-toonloop .btn{border-radius:999px;border:3px solid var(--line);clip-path:none;box-shadow:3px 3px 0 var(--line);background:var(--accent);color:var(--accentFg);font-family:Fredoka,sans-serif;font-weight:700;text-transform:none;letter-spacing:0}
+.s-toonloop .chip{border:3px solid var(--line);border-radius:999px}
+.s-toonloop .mi{border-radius:14px}
+.s-toonloop .tone{display:none}
+.s-toonloop .scan{display:none}
+.s-toonloop .frm:before,.s-toonloop .frm:after{display:none}
+.s-toonloop .acc{color:var(--accent)}.s-toonloop .acc2{color:var(--acc2)}
+</style>
+</head>
+<body>
+<div class="light" id="mk-root">
+<div class="s-aniloop root" style="min-height: 100vh; background-color: var(--bg); font-size: 17px; line-height: 1.5">
+<div style="background: #111; color: #fff; font-family: Inter, system-ui, sans-serif; font-size: 14px; border-bottom: 1px solid #333">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; align-items: center; flex-wrap: wrap">
+<a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #fff"></span>Daily Loops</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; box-shadow: inset 0 -3px 0 #ff3b4e"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ff3b4e"></span>AniLoop</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #39d0ff"></span>GameLoop</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ffa23a"></span>ToonLoop</a>
+<span style="padding: 10px 14px; opacity: .75">+ more soon</span>
+</div></div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; display: flex; flex-direction: column; gap: 30px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<a href="#" class="d" style="font-size: 30px; text-decoration: none; line-height: 1">ANI<span class="acc">LOOP</span></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 20px; flex: 1; font-weight: 700"><a href="#" style="text-decoration: none; color: var(--accent)">Play</a><a href="#" style="text-decoration: none; ">Multiplayer ▾</a><a href="#" style="text-decoration: none; ">Leaderboards</a><a href="#" style="text-decoration: none; ">Friends</a><a href="#" style="text-decoration: none; ">Shop</a><a href="#" style="text-decoration: none; ">Daily rewards</a></nav>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="chip">◆ 0</span><span class="chip">🔥 0</span>
+<button type="button" class="chip" data-mk-toggle style="font: inherit; font-weight: 700; font-size: 15px; color: var(--fg); background: transparent; cursor: pointer; min-height: 36px" title="Light → Dark → Colour"><span data-mk-label></span></button>
+<a href="#" class="btn" style="font-size: 17px; padding: 8px 18px; min-height: 40px">Sign in</a></div>
+</header>
+<section style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 36px; align-items: center"><div style="display: flex; flex-direction: column; gap: 18px">
+<div><span class="lbl">AniLoop · WED 16 DECEMBER</span><h1 class="d" style="margin: 6px 0 0; font-size: 54px; line-height: 1.02">Name today's <span class="acc">anime</span>.</h1></div>
+<nav style="display: flex; flex-direction: column; gap: 4px">
+<a href="#" class="mi on d"><span>▶ Daily quiz</span><span style="font-size: 14px">100,000 pts</span></a>
+<a href="#" class="mi d"><span>∞ Infinity</span><span style="font-size: 14px; opacity: .5">›</span></a><a href="#" class="mi d"><span>⟳ Category loop</span><span style="font-size: 14px; opacity: .5">›</span></a><a href="#" class="mi d"><span>Challenges</span><span style="font-size: 14px; opacity: .5">›</span></a>
+</nav>
+<p style="margin: 0; color: var(--muted)">Five categories, up to 100,000 points. Finish all five to keep your streak. <span class="lbl" style="color: var(--fg)">Resets in 08:58:24</span></p>
+</div><a href="#" class="card frm hv" style="clip-path: none; display: block; height: 410px; background: #000; text-decoration: none; overflow: visible">
+<div style="position: absolute; inset: 0; overflow: hidden; border-radius: inherit"><img class="bw" src="https://image.tmdb.org/t/p/w1280/k8lmaH6EWTTGiRUKJVWx44Ydhhh.jpg" alt="Today's mystery frame" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div class="scan"></div></div>
+<span class="lbl chip" style="position: absolute; left: 16px; top: 14px; color: #fff; background: #000; border-color: #000">Today's frame</span>
+<span class="btn" style="position: absolute; right: 16px; bottom: 16px">Play the Daily ▶</span></a></section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="d" style="margin: 0; font-size: 32px">Today's Daily</h2><span class="lbl">0 / 5 done · 100,000 pts</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<a href="#" class="card hv" style="text-decoration: none; min-height: 310px; display: flex; flex-direction: column; justify-content: space-between">
+<img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: -3">
+<div style="position: absolute; inset: 0; z-index: -2; background: linear-gradient(to bottom, transparent 10%, var(--surface) 66%)"></div>
+<div class="tone" style="top: 55%; opacity: .6"></div>
+<div style="padding: 10px 12px"><span class="lbl" style="background: #000; color: #fff; padding: 2px 8px">01</span></div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px">
+<div class="d" style="font-size: 22px; line-height: 1.1">Screenshots</div>
+<div style="font-size: 14px; color: var(--muted)">A single scene. Which anime is it?</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px"><span class="lbl">Reward</span><span class="d acc" style="font-size: 18px">+30,000</span></div>
+<div style="display: flex; gap: 4px; align-items: center"><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span class="lbl" style="margin-left: 6px">3 questions</span></div>
+</div></a>
+<a href="#" class="card hv" style="text-decoration: none; min-height: 310px; display: flex; flex-direction: column; justify-content: space-between">
+<img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: -3">
+<div style="position: absolute; inset: 0; z-index: -2; background: linear-gradient(to bottom, transparent 10%, var(--surface) 66%)"></div>
+<div class="tone" style="top: 55%; opacity: .6"></div>
+<div style="padding: 10px 12px"><span class="lbl" style="background: #000; color: #fff; padding: 2px 8px">02</span></div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px">
+<div class="d" style="font-size: 22px; line-height: 1.1">Characters</div>
+<div style="font-size: 14px; color: var(--muted)">Familiar faces. Can you name them?</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px"><span class="lbl">Reward</span><span class="d acc" style="font-size: 18px">+30,000</span></div>
+<div style="display: flex; gap: 4px; align-items: center"><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span class="lbl" style="margin-left: 6px">3 questions</span></div>
+</div></a>
+<a href="#" class="card hv" style="text-decoration: none; min-height: 310px; display: flex; flex-direction: column; justify-content: space-between">
+<img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: -3">
+<div style="position: absolute; inset: 0; z-index: -2; background: linear-gradient(to bottom, transparent 10%, var(--surface) 66%)"></div>
+<div class="tone" style="top: 55%; opacity: .6"></div>
+<div style="padding: 10px 12px"><span class="lbl" style="background: #000; color: #fff; padding: 2px 8px">03</span></div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px">
+<div class="d" style="font-size: 22px; line-height: 1.1">Openings</div>
+<div style="font-size: 14px; color: var(--muted)">You know the tune. Find the anime.</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px"><span class="lbl">Reward</span><span class="d acc" style="font-size: 18px">+15,000</span></div>
+<div style="display: flex; gap: 4px; align-items: center"><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span class="lbl" style="margin-left: 6px">3 questions</span></div>
+</div></a>
+<a href="#" class="card hv" style="text-decoration: none; min-height: 310px; display: flex; flex-direction: column; justify-content: space-between">
+<img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: -3">
+<div style="position: absolute; inset: 0; z-index: -2; background: linear-gradient(to bottom, transparent 10%, var(--surface) 66%)"></div>
+<div class="tone" style="top: 55%; opacity: .6"></div>
+<div style="padding: 10px 12px"><span class="lbl" style="background: #000; color: #fff; padding: 2px 8px">04</span></div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px">
+<div class="d" style="font-size: 22px; line-height: 1.1">Endings</div>
+<div style="font-size: 14px; color: var(--muted)">The credits roll. Keep guessing.</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px"><span class="lbl">Reward</span><span class="d acc" style="font-size: 18px">+15,000</span></div>
+<div style="display: flex; gap: 4px; align-items: center"><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span class="lbl" style="margin-left: 6px">3 questions</span></div>
+</div></a>
+<a href="#" class="card hv" style="text-decoration: none; min-height: 310px; display: flex; flex-direction: column; justify-content: space-between">
+<img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-nYh85uj2Fuwr.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: -3">
+<div style="position: absolute; inset: 0; z-index: -2; background: linear-gradient(to bottom, transparent 10%, var(--surface) 66%)"></div>
+<div class="tone" style="top: 55%; opacity: .6"></div>
+<div style="padding: 10px 12px"><span class="lbl" style="background: #000; color: #fff; padding: 2px 8px">05</span></div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px">
+<div class="d" style="font-size: 22px; line-height: 1.1">Anidle</div>
+<div style="font-size: 14px; color: var(--muted)">Follow the year, studio, and tags to the answer.</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px"><span class="lbl">Reward</span><span class="d acc" style="font-size: 18px">+10,000</span></div>
+<div style="display: flex; gap: 4px; align-items: center"><span style="flex: 1; height: 5px; background: var(--line); border-radius: 99px"></span><span class="lbl" style="margin-left: 6px">22 guesses</span></div>
+</div></a>
+</div></section>
+</div>
+</div>
+</div>
+<script>
+(() => {
+  const modes = ["light","dark","color"], label = {"light":"☀ Light","dark":"☾ Dark","color":"◐ Colour"};
+  const root = document.getElementById('mk-root');
+  const asked = new URLSearchParams(location.search).get('mode');
+  let mode = modes.includes(asked) ? asked : 'light';
+  const paint = () => {
+    root.className = mode;
+    document.querySelectorAll('[data-mk-label]').forEach((n) => (n.textContent = modes.length > 2 ? label[mode] : mode === 'dark' ? label.light : label.dark));
+    parent.postMessage({ mockupMode: mode }, location.origin);
+  };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-mk-toggle]')) { mode = modes[(modes.indexOf(mode) + 1) % modes.length]; paint(); }
+    const a = e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mockup 3 · Game HUD · AniLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Inter:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e0e0e}
+.light .s-hub{--bg:#e8ecf2;--fg:#0c0e13;--muted:#4a5160;--surface:#fff;--line:#b9c1ce;--accent:#0a7fb0;--accentFg:#fff}.dark .s-hub{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#b8ff3a;--accentFg:#0a0c10}
+.light .s-aniloop{--bg:#e8ecf2;--fg:#0c0e13;--muted:#4a5160;--surface:#fff;--line:#b9c1ce;--accent:#c8102e;--accentFg:#fff}.dark .s-aniloop{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#ff3b4e;--accentFg:#fff}
+.light .s-gameloop{--bg:#e8ecf2;--fg:#0c0e13;--muted:#4a5160;--surface:#fff;--line:#b9c1ce;--accent:#1d4ed8;--accentFg:#fff}.dark .s-gameloop{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#39d0ff;--accentFg:#06121a}
+.light .s-toonloop{--bg:#e8ecf2;--fg:#0c0e13;--muted:#4a5160;--surface:#fff;--line:#b9c1ce;--accent:#e07a00;--accentFg:#111}.dark .s-toonloop{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#ffa23a;--accentFg:#111}
+a{color:inherit}a:hover{opacity:.9}
+.bw{filter:grayscale(1);opacity:.55;transition:filter .35s,opacity .35s}
+.hv:hover .bw{filter:none;opacity:.95}
+.d{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.cut{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.frm{position:relative}
+.frm:before,.frm:after{content:'';position:absolute;width:26px;height:26px;border:3px solid var(--accent);z-index:3;pointer-events:none}
+.frm:before{left:-6px;top:-6px;border-right:0;border-bottom:0}.frm:after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0 2px,transparent 2px 4px);pointer-events:none}
+.lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.mi{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;text-decoration:none;border-left:3px solid transparent;font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:20px;letter-spacing:.03em}
+.mi:hover{border-left-color:var(--accent);background:var(--surface)}
+</style>
+</head>
+<body>
+<div class="dark" id="mk-root">
+<div class="s-aniloop" style="min-height: 100vh; background: var(--bg); color: var(--fg); font-family: 'Chakra Petch', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+<div style="background: #111; color: #fff; font-family: Inter, system-ui, sans-serif; font-size: 14px; border-bottom: 1px solid #333">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; align-items: center; flex-wrap: wrap">
+<a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #fff"></span>Daily Loops</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; box-shadow: inset 0 -3px 0 #ff5a6e"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ff5a6e"></span>AniLoop</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #39d0ff"></span>GameLoop</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ffa23a"></span>ToonLoop</a>
+<span style="padding: 10px 14px; opacity: .75">+ more soon</span>
+</div></div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; display: flex; flex-direction: column; gap: 28px"><header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<a href="#" class="d" style="font-size: 30px; text-decoration: none; line-height: 1">ANI<span style="color: var(--accent)">LOOP</span></a>
+<div style="display: flex; align-items: center; gap: 10px; flex: 1"><span class="lbl">LV 1</span><span style="width: 160px; height: 8px; background: var(--line); position: relative"><span style="position: absolute; inset: 0 85% 0 0; background: var(--accent)"></span></span><span class="lbl">0 / 1,000 XP</span></div>
+<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-weight: 600"><span>◆ 0 <span class="lbl">Shards</span></span><span>🔥 0 <span class="lbl">Streak</span></span><button type="button" data-mk-toggle style="font: inherit; font-weight: 700; font-size: 15px; color: var(--fg); background: transparent; cursor: pointer; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line)"><span data-mk-label></span></button><a href="#" class="d cut" style="background: var(--accent); color: var(--accentFg); padding: 8px 20px; text-decoration: none; font-size: 17px">Sign in</a></div>
+</header><section style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 36px; align-items: center"><div style="display: flex; flex-direction: column; gap: 18px">
+<div><span class="lbl">AniLoop · WED 16 DECEMBER</span><h1 class="d" style="margin: 6px 0 0; font-size: 54px; line-height: 1">Name today's anime.</h1></div>
+<nav style="display: flex; flex-direction: column; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<a href="#" class="mi" style="background: var(--accent); color: var(--accentFg); border-left-color: var(--fg)"><span>▶ Daily quiz</span><span style="font-size: 14px">100,000 PTS</span></a>
+<a href="#" class="mi"><span>∞ Infinity</span><span style="font-size: 14px; opacity: .5">›</span></a><a href="#" class="mi"><span>⟳ Category loop</span><span style="font-size: 14px; opacity: .5">›</span></a><a href="#" class="mi"><span>Challenges</span><span style="font-size: 14px; opacity: .5">›</span></a>
+</nav>
+<p style="margin: 0; color: var(--muted)">Five categories, up to 100,000 points. Finish all five to keep your streak. <span class="lbl" style="color: var(--fg)">Resets in 08:58:24</span></p>
+</div><a href="#" class="frm hv" style="display: block; height: 400px; background: #000; text-decoration: none">
+<img class="bw" src="https://image.tmdb.org/t/p/w1280/oEQpGnkHgCrQiqcjcIjepDvQ32O.jpg" alt="Today's mystery frame" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div class="scan"></div>
+<span class="lbl" style="position: absolute; left: 16px; top: 14px; color: #fff">● REC · TODAY'S FRAME</span>
+<span class="d cut" style="position: absolute; right: 16px; bottom: 16px; background: var(--accent); color: var(--accentFg); padding: 12px 26px; font-size: 22px">Press play ▶</span></a></section><section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="d" style="margin: 0; font-size: 30px">Daily missions</h2><span class="lbl">0 / 5 complete</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+<a href="#" class="cut hv" style="position: relative; isolation: isolate; overflow: hidden; background: var(--surface); text-decoration: none; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between">
+<img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: -2">
+<div style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, transparent 10%, var(--surface) 68%)"></div>
+<div style="padding: 10px 12px; display: flex; justify-content: space-between"><span class="lbl" style="background: #000; color: #fff; padding: 2px 8px">M-01</span></div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px">
+<div class="d" style="font-size: 22px; line-height: 1.1">Screenshots</div>
+<div style="font-size: 14px; color: var(--muted)">A single scene. Which anime is it?</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px"><span class="lbl">Reward</span><span class="d" style="color: var(--accent); font-size: 18px">+30,000</span></div>
+<div style="display: flex; gap: 4px; align-items: center"><span style="flex: 1; height: 5px; background: var(--line)"></span><span style="flex: 1; height: 5px; background: var(--line)"></span><span style="flex: 1; height: 5px; background: var(--line)"></span><span class="lbl" style="margin-left: 6px">3 questions</span></div>
+</div></a>
+<a href="#" class="cut hv" style="position: relative; isolation: isolate; overflow: hidden; background: var(--surface); text-decoration: none; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between">
+<img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: -2">
+<div style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, transparent 10%, var(--surface) 68%)"></div>
+<div style="padding: 10px 12px; display: flex; justify-content: space-between"><span class="lbl" style="background: #000; color: #fff; padding: 2px 8px">M-02</span></div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px">
+<div class="d" style="font-size: 22px; line-height: 1.1">Characters</div>
+<div style="font-size: 14px; color: var(--muted)">Familiar faces. Can you name them?</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px"><span class="lbl">Reward</span><span class="d" style="color: var(--accent); font-size: 18px">+30,000</span></div>
+<div style="display: flex; gap: 4px; align-items: center"><span style="flex: 1; height: 5px; background: var(--line)"></span><span style="flex: 1; height: 5px; background: var(--line)"></span><span style="flex: 1; height: 5px; background: var(--line)"></span><span class="lbl" style="margin-left: 6px">3 questions</span></div>
+</div></a>
+<a href="#" class="cut hv" style="position: relative; isolation: isolate; overflow: hidden; background: var(--surface); text-decoration: none; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between">
+<img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: -2">
+<div style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, transparent 10%, var(--surface) 68%)"></div>
+<div style="padding: 10px 12px; display: flex; justify-content: space-between"><span class="lbl" style="background: #000; color: #fff; padding: 2px 8px">M-03</span></div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px">
+<div class="d" style="font-size: 22px; line-height: 1.1">Openings</div>
+<div style="font-size: 14px; color: var(--muted)">You know the tune. Find the anime.</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px"><span class="lbl">Reward</span><span class="d" style="color: var(--accent); font-size: 18px">+15,000</span></div>
+<div style="display: flex; gap: 4px; align-items: center"><span style="flex: 1; height: 5px; background: var(--line)"></span><span style="flex: 1; height: 5px; background: var(--line)"></span><span style="flex: 1; height: 5px; background: var(--line)"></span><span class="lbl" style="margin-left: 6px">3 questions</span></div>
+</div></a>
+<a href="#" class="cut hv" style="position: relative; isolation: isolate; overflow: hidden; background: var(--surface); text-decoration: none; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between">
+<img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: -2">
+<div style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, transparent 10%, var(--surface) 68%)"></div>
+<div style="padding: 10px 12px; display: flex; justify-content: space-between"><span class="lbl" style="background: #000; color: #fff; padding: 2px 8px">M-04</span></div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px">
+<div class="d" style="font-size: 22px; line-height: 1.1">Endings</div>
+<div style="font-size: 14px; color: var(--muted)">The credits roll. Keep guessing.</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px"><span class="lbl">Reward</span><span class="d" style="color: var(--accent); font-size: 18px">+15,000</span></div>
+<div style="display: flex; gap: 4px; align-items: center"><span style="flex: 1; height: 5px; background: var(--line)"></span><span style="flex: 1; height: 5px; background: var(--line)"></span><span style="flex: 1; height: 5px; background: var(--line)"></span><span class="lbl" style="margin-left: 6px">3 questions</span></div>
+</div></a>
+<a href="#" class="cut hv" style="position: relative; isolation: isolate; overflow: hidden; background: var(--surface); text-decoration: none; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between">
+<img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-nYh85uj2Fuwr.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; z-index: -2">
+<div style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, transparent 10%, var(--surface) 68%)"></div>
+<div style="padding: 10px 12px; display: flex; justify-content: space-between"><span class="lbl" style="background: #000; color: #fff; padding: 2px 8px">M-05</span></div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px">
+<div class="d" style="font-size: 22px; line-height: 1.1">Anidle</div>
+<div style="font-size: 14px; color: var(--muted)">Follow the year, studio, and tags to the answer.</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px"><span class="lbl">Reward</span><span class="d" style="color: var(--accent); font-size: 18px">+10,000</span></div>
+<div style="display: flex; gap: 4px; align-items: center"><span style="flex: 1; height: 5px; background: var(--line)"></span><span class="lbl" style="margin-left: 6px">22 guesses</span></div>
+</div></a>
+</div></section></div>
+</div>
+</div>
+<script>
+(() => {
+  const modes = ["light","dark"], label = {"light":"☀ Light","dark":"☾ Dark","color":"◐ Colour"};
+  const root = document.getElementById('mk-root');
+  const asked = new URLSearchParams(location.search).get('mode');
+  let mode = modes.includes(asked) ? asked : 'dark';
+  const paint = () => {
+    root.className = mode;
+    document.querySelectorAll('[data-mk-label]').forEach((n) => (n.textContent = modes.length > 2 ? label[mode] : mode === 'dark' ? label.light : label.dark));
+    parent.postMessage({ mockupMode: mode }, location.origin);
+  };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-mk-toggle]')) { mode = modes[(modes.indexOf(mode) + 1) % modes.length]; paint(); }
+    const a = e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

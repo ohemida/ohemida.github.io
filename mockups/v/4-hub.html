@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mockup 4 · Daily Loops main page · mixed skins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@400;600;800&amp;family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@400;700;900&amp;family=Chakra+Petch:wght@400;500;700&amp;family=Oswald:wght@500;700&amp;family=Fredoka:wght@500;600;700&amp;family=Rubik:wght@400;500;700&amp;family=Inter:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e0e0e}
+.light .s-hub{--bg:#fff4e3;--fg:#111;--muted:#3d3d3d;--surface:#fff;--line:#111;--accent:#ffa23a;--accentFg:#111}.dark .s-hub{--bg:#1d1a2e;--fg:#fff8ec;--muted:#cfc8e6;--surface:#2b2742;--line:#fff8ec;--accent:#ffa23a;--accentFg:#111}
+.light .s-aniloop{--bg:#fff4e3;--fg:#111;--muted:#3d3d3d;--surface:#fff;--line:#111;--accent:#c8102e;--accentFg:#fff}.dark .s-aniloop{--bg:#1d1a2e;--fg:#fff8ec;--muted:#cfc8e6;--surface:#2b2742;--line:#fff8ec;--accent:#e0253f;--accentFg:#fff}
+.light .s-gameloop{--bg:#fff4e3;--fg:#111;--muted:#3d3d3d;--surface:#fff;--line:#111;--accent:#1d4ed8;--accentFg:#fff}.dark .s-gameloop{--bg:#1d1a2e;--fg:#fff8ec;--muted:#cfc8e6;--surface:#2b2742;--line:#fff8ec;--accent:#39d0ff;--accentFg:#0c0d10}
+.light .s-toonloop{--bg:#fff4e3;--fg:#111;--muted:#3d3d3d;--surface:#fff;--line:#111;--accent:#ffa23a;--accentFg:#111}.dark .s-toonloop{--bg:#1d1a2e;--fg:#fff8ec;--muted:#cfc8e6;--surface:#2b2742;--line:#fff8ec;--accent:#ffa23a;--accentFg:#111}
+a{color:inherit}a:hover{opacity:.85}
+.bw{filter:grayscale(1);opacity:.5;transition:filter .35s,opacity .35s}
+.cat:hover .bw,.frame:hover .bw,.loopc:hover .bw{filter:none;opacity:.9}
+input::placeholder{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="dark" id="mk-root">
+<div class="s-hub" style="min-height: 100vh; background: var(--bg); color: var(--fg); font-family: Rubik, system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+<div style="background: #111; color: #fff; font-family: Inter, system-ui, sans-serif; font-size: 14px; border-bottom: 1px solid #333">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; align-items: center; flex-wrap: wrap">
+<a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; box-shadow: inset 0 -3px 0 #fff"><span style="width: 8px; height: 8px; border-radius: 50%; background: #fff"></span>Daily Loops</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ff5a6e"></span>AniLoop</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #39d0ff"></span>GameLoop</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ffa23a"></span>ToonLoop</a>
+<span style="padding: 10px 14px; opacity: .75">+ more soon</span>
+</div></div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; display: flex; flex-direction: column; gap: 36px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 18px 0; border-bottom: 3px solid var(--line)">
+<a href="#" style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; text-decoration: none">Daily<span style="background: var(--accent); color: var(--accentFg); border-radius: 10px; padding: 0 6px; margin-left: 2px">loops</span></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 20px; flex: 1; font-weight: 700"></nav>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span style="border: 3px solid var(--line); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 15px; white-space: nowrap">◆ 0 Loop Shards</span><span style="border: 3px solid var(--line); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 15px; white-space: nowrap">Streak 0</span>
+<button type="button" data-mk-toggle style="font: inherit; font-weight: 700; font-size: 15px; color: var(--fg); background: transparent; border: 3px solid var(--line); border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer"><span data-mk-label></span></button>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 12px 26px; text-decoration: none; border-radius: 999px; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 20px; background: var(--accent); color: var(--accentFg); border: 3px solid var(--line); font-size: 17px; padding: 8px 18px; min-height: 40px">Sign in</a>
+</div>
+</header>
+<section style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 36px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<p style="margin: 0; font-weight: 700; letter-spacing: .1em; font-size: 14px; color: var(--muted)">TODAY · WED 16 DECEMBER</p>
+<h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 80px; line-height: 1">Daily loops.<br>Pick one.</h1>
+<p style="margin: 0; font-size: 19px; max-width: 40ch">Every loop has a new Daily: five categories, up to 100,000 points. One account and one set of Loop Shards across all of them.</p>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 12px 26px; text-decoration: none; border-radius: 999px; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 20px; background: var(--accent); color: var(--accentFg); border: 3px solid var(--line)">Play today</a>
+</div>
+<div style="background: var(--surface); border: 3px solid var(--line); border-radius: 24px; box-shadow: 5px 5px 0 var(--line); padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 28px">Today</span><span style="color: var(--muted); font-size: 15px">Resets in 08:58:24</span></div>
+<div><div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 64px; line-height: 1">0 / 3</span><span style="font-weight: 700">Dailies done</span></div>
+<div style="display: flex; gap: 4px; margin-top: 12px; height: 12px"><span title="AniLoop" style="flex: 1; background: var(--line); opacity: .18"></span><span title="GameLoop" style="flex: 1; background: var(--line); opacity: .18"></span><span title="ToonLoop" style="flex: 1; background: var(--line); opacity: .18"></span></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="border: 1px solid var(--line); padding: 10px 12px"><div style="font-size: 13px; color: var(--muted)">Streak</div><div style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 24px">0 days</div></div><div style="border: 1px solid var(--line); padding: 10px 12px"><div style="font-size: 13px; color: var(--muted)">Loop Shards</div><div style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 24px">◆ 0</div></div><div style="border: 1px solid var(--line); padding: 10px 12px"><div style="font-size: 13px; color: var(--muted)">Points today</div><div style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 24px">0</div></div>
+</div>
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--fg); color: var(--bg); padding: 14px 18px; text-decoration: none"><span><span style="display: block; font-size: 13px; opacity: .8">Next up</span><span style="font-weight: 800; font-size: 19px">AniLoop Daily</span></span><span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 20px">Play →</span></a>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px"><a href="#" class="s-aniloop loopc" style="background: var(--surface); color: var(--fg); border: 3px solid var(--line); border-radius: 24px; box-shadow: 5px 5px 0 var(--line); overflow: hidden; text-decoration: none; display: flex; flex-direction: column; font-family: Rubik, system-ui, sans-serif">
+<div style="position: relative; height: 220px; background: #000; overflow: hidden"><img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg" alt="" style="position: absolute; top: 0; bottom: 0; left: 0%; width: 33.34%; height: 100%; object-fit: cover"><img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg" alt="" style="position: absolute; top: 0; bottom: 0; left: 33.34%; width: 33.34%; height: 100%; object-fit: cover"><img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg" alt="" style="position: absolute; top: 0; bottom: 0; left: 66.68%; width: 33.34%; height: 100%; object-fit: cover"><div style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 45%, var(--surface))"></div></div>
+<div style="padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+<div style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.1">Ani<span style="background: var(--accent); color: var(--accentFg); border-radius: 10px; padding: 0 6px; margin-left: 2px">loop</span></div>
+<div style="font-size: 15px; color: var(--muted)">Today: 0 / 100,000 pts</div>
+<div style="height: 6px; background: var(--line); opacity: .2"></div>
+<span style="margin-top: 8px; align-self: flex-start; background: var(--accent); color: var(--accentFg); border: 3px solid var(--line); border-radius: 999px; padding: 8px 18px; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 18px">Play →</span>
+</div></a>
+<a href="#" class="s-gameloop loopc" style="background: var(--surface); color: var(--fg); border: 3px solid var(--line); border-radius: 24px; box-shadow: 5px 5px 0 var(--line); overflow: hidden; text-decoration: none; display: flex; flex-direction: column; font-family: Rubik, system-ui, sans-serif">
+<div style="position: relative; height: 220px; background: #000; overflow: hidden"><img class="bw" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2lbd.jpg" alt="" style="position: absolute; top: 0; bottom: 0; left: 0%; width: 33.34%; height: 100%; object-fit: cover"><img class="bw" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg" alt="" style="position: absolute; top: 0; bottom: 0; left: 33.34%; width: 33.34%; height: 100%; object-fit: cover"><img class="bw" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1rs4.jpg" alt="" style="position: absolute; top: 0; bottom: 0; left: 66.68%; width: 33.34%; height: 100%; object-fit: cover"><div style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 45%, var(--surface))"></div></div>
+<div style="padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+<div style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.1">Game<span style="background: var(--accent); color: var(--accentFg); border-radius: 10px; padding: 0 6px; margin-left: 2px">loop</span></div>
+<div style="font-size: 15px; color: var(--muted)">Today: 0 / 100,000 pts</div>
+<div style="height: 6px; background: var(--line); opacity: .2"></div>
+<span style="margin-top: 8px; align-self: flex-start; background: var(--accent); color: var(--accentFg); border: 3px solid var(--line); border-radius: 999px; padding: 8px 18px; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 18px">Play →</span>
+</div></a>
+<a href="#" class="s-toonloop loopc" style="background: var(--surface); color: var(--fg); border: 3px solid var(--line); border-radius: 24px; box-shadow: 5px 5px 0 var(--line); overflow: hidden; text-decoration: none; display: flex; flex-direction: column; font-family: Rubik, system-ui, sans-serif">
+<div style="position: relative; height: 220px; background: #000; overflow: hidden"><img class="bw" src="https://image.tmdb.org/t/p/w342/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg" alt="" style="position: absolute; top: 0; bottom: 0; left: 0%; width: 33.34%; height: 100%; object-fit: cover"><img class="bw" src="https://image.tmdb.org/t/p/w342/mFvoEwSfLqbcWwFsDjQebn9bzFe.jpg" alt="" style="position: absolute; top: 0; bottom: 0; left: 33.34%; width: 33.34%; height: 100%; object-fit: cover"><img class="bw" src="https://image.tmdb.org/t/p/w342/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg" alt="" style="position: absolute; top: 0; bottom: 0; left: 66.68%; width: 33.34%; height: 100%; object-fit: cover"><div style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 45%, var(--surface))"></div></div>
+<div style="padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+<div style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.1">Toon<span style="background: var(--accent); color: var(--accentFg); border-radius: 10px; padding: 0 6px; margin-left: 2px">loop</span></div>
+<div style="font-size: 15px; color: var(--muted)">Today: 0 / 100,000 pts</div>
+<div style="height: 6px; background: var(--line); opacity: .2"></div>
+<span style="margin-top: 8px; align-self: flex-start; background: var(--accent); color: var(--accentFg); border: 3px solid var(--line); border-radius: 999px; padding: 8px 18px; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 18px">Play →</span>
+</div></a><div style="border: 3px dashed var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 360px; text-align: center; padding: 20px"><span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 56px; line-height: 1">+</span><span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 26px">Next loop</span><span style="color: var(--muted)">Coming soon</span></div></section>
+</div>
+</div>
+</div>
+<script>
+(() => {
+  const modes = ["light","dark"], label = {"light":"☀ Light","dark":"☾ Dark","color":"◐ Colour"};
+  const root = document.getElementById('mk-root');
+  const asked = new URLSearchParams(location.search).get('mode');
+  let mode = modes.includes(asked) ? asked : 'dark';
+  const paint = () => {
+    root.className = mode;
+    document.querySelectorAll('[data-mk-label]').forEach((n) => (n.textContent = modes.length > 2 ? label[mode] : mode === 'dark' ? label.light : label.dark));
+    parent.postMessage({ mockupMode: mode }, location.origin);
+  };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-mk-toggle]')) { mode = modes[(modes.indexOf(mode) + 1) % modes.length]; paint(); }
+    const a = e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

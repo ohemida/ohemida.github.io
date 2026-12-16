@@ -1,0 +1,143 @@
+[
+  {
+    "id": "1",
+    "name": "Manga ink",
+    "sites": {
+      "hub": "1-hub.html",
+      "aniloop": "1-aniloop.html",
+      "gameloop": "1-gameloop.html",
+      "toonloop": "1-toonloop.html"
+    },
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "def": {
+      "hub": "light",
+      "aniloop": "light",
+      "gameloop": "light",
+      "toonloop": "light"
+    }
+  },
+  {
+    "id": "2",
+    "name": "Poster pop",
+    "sites": {
+      "hub": "2-hub.html",
+      "aniloop": "2-aniloop.html",
+      "gameloop": "2-gameloop.html",
+      "toonloop": "2-toonloop.html"
+    },
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "def": {
+      "hub": "light",
+      "aniloop": "light",
+      "gameloop": "light",
+      "toonloop": "light"
+    }
+  },
+  {
+    "id": "3",
+    "name": "Game HUD",
+    "sites": {
+      "hub": "3-hub.html",
+      "aniloop": "3-aniloop.html",
+      "gameloop": "3-gameloop.html",
+      "toonloop": "3-toonloop.html"
+    },
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "def": {
+      "hub": "dark",
+      "aniloop": "dark",
+      "gameloop": "dark",
+      "toonloop": "dark"
+    }
+  },
+  {
+    "id": "4",
+    "name": "Cartoon pop",
+    "sites": {
+      "hub": "4-hub.html",
+      "aniloop": "4-aniloop.html",
+      "gameloop": "4-gameloop.html",
+      "toonloop": "4-toonloop.html"
+    },
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "def": {
+      "hub": "dark",
+      "aniloop": "dark",
+      "gameloop": "dark",
+      "toonloop": "dark"
+    }
+  },
+  {
+    "id": "5",
+    "name": "One layout, own skins",
+    "sites": {
+      "hub": "5-hub.html",
+      "aniloop": "5-aniloop.html",
+      "gameloop": "5-gameloop.html",
+      "toonloop": "5-toonloop.html"
+    },
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "def": {
+      "hub": "dark",
+      "aniloop": "dark",
+      "gameloop": "dark",
+      "toonloop": "dark"
+    }
+  },
+  {
+    "id": "6",
+    "name": "HUD layout, own skins",
+    "sites": {
+      "hub": "6-hub.html",
+      "aniloop": "6-aniloop.html",
+      "gameloop": "6-gameloop.html",
+      "toonloop": "6-toonloop.html"
+    },
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "def": {
+      "hub": "dark",
+      "aniloop": "light",
+      "gameloop": "dark",
+      "toonloop": "light"
+    }
+  },
+  {
+    "id": "7",
+    "name": "HUD layout, calm main page, 3 modes",
+    "sites": {
+      "hub": "7-hub.html",
+      "aniloop": "7-aniloop.html",
+      "gameloop": "7-gameloop.html",
+      "toonloop": "7-toonloop.html"
+    },
+    "modes": [
+      "light",
+      "dark",
+      "color"
+    ],
+    "def": {
+      "hub": "light",
+      "aniloop": "light",
+      "gameloop": "light",
+      "toonloop": "light"
+    }
+  }
+]

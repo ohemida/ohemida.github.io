@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mockup 3 · Game HUD · Daily Loops main page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Inter:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e0e0e}
+.light .s-hub{--bg:#e8ecf2;--fg:#0c0e13;--muted:#4a5160;--surface:#fff;--line:#b9c1ce;--accent:#0a7fb0;--accentFg:#fff}.dark .s-hub{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#b8ff3a;--accentFg:#0a0c10}
+.light .s-aniloop{--bg:#e8ecf2;--fg:#0c0e13;--muted:#4a5160;--surface:#fff;--line:#b9c1ce;--accent:#c8102e;--accentFg:#fff}.dark .s-aniloop{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#ff3b4e;--accentFg:#fff}
+.light .s-gameloop{--bg:#e8ecf2;--fg:#0c0e13;--muted:#4a5160;--surface:#fff;--line:#b9c1ce;--accent:#1d4ed8;--accentFg:#fff}.dark .s-gameloop{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#39d0ff;--accentFg:#06121a}
+.light .s-toonloop{--bg:#e8ecf2;--fg:#0c0e13;--muted:#4a5160;--surface:#fff;--line:#b9c1ce;--accent:#e07a00;--accentFg:#111}.dark .s-toonloop{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#ffa23a;--accentFg:#111}
+a{color:inherit}a:hover{opacity:.9}
+.bw{filter:grayscale(1);opacity:.55;transition:filter .35s,opacity .35s}
+.hv:hover .bw{filter:none;opacity:.95}
+.d{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.cut{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.frm{position:relative}
+.frm:before,.frm:after{content:'';position:absolute;width:26px;height:26px;border:3px solid var(--accent);z-index:3;pointer-events:none}
+.frm:before{left:-6px;top:-6px;border-right:0;border-bottom:0}.frm:after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0 2px,transparent 2px 4px);pointer-events:none}
+.lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.mi{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;text-decoration:none;border-left:3px solid transparent;font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:20px;letter-spacing:.03em}
+.mi:hover{border-left-color:var(--accent);background:var(--surface)}
+</style>
+</head>
+<body>
+<div class="dark" id="mk-root">
+<div class="s-hub" style="min-height: 100vh; background: var(--bg); color: var(--fg); font-family: 'Chakra Petch', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+<div style="background: #111; color: #fff; font-family: Inter, system-ui, sans-serif; font-size: 14px; border-bottom: 1px solid #333">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; align-items: center; flex-wrap: wrap">
+<a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; box-shadow: inset 0 -3px 0 #fff"><span style="width: 8px; height: 8px; border-radius: 50%; background: #fff"></span>Daily Loops</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ff5a6e"></span>AniLoop</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #39d0ff"></span>GameLoop</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ffa23a"></span>ToonLoop</a>
+<span style="padding: 10px 14px; opacity: .75">+ more soon</span>
+</div></div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; display: flex; flex-direction: column; gap: 28px"><header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<a href="#" class="d" style="font-size: 30px; text-decoration: none; line-height: 1">DAILY<span style="color: var(--accent)">LOOPS</span></a>
+<div style="display: flex; align-items: center; gap: 10px; flex: 1"><span class="lbl">LV 1</span><span style="width: 160px; height: 8px; background: var(--line); position: relative"><span style="position: absolute; inset: 0 85% 0 0; background: var(--accent)"></span></span><span class="lbl">0 / 1,000 XP</span></div>
+<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-weight: 600"><span>◆ 0 <span class="lbl">Shards</span></span><span>🔥 0 <span class="lbl">Streak</span></span><button type="button" data-mk-toggle style="font: inherit; font-weight: 700; font-size: 15px; color: var(--fg); background: transparent; cursor: pointer; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line)"><span data-mk-label></span></button><a href="#" class="d cut" style="background: var(--accent); color: var(--accentFg); padding: 8px 20px; text-decoration: none; font-size: 17px">Sign in</a></div>
+</header><section style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 16px"><span class="lbl">Main menu · WED 16 DECEMBER</span>
+<h1 class="d" style="margin: 0; font-size: 88px; line-height: .95">Daily loops.<br><span style="color: var(--accent)">Select one.</span></h1>
+<p style="margin: 0; font-size: 18px; color: var(--muted); max-width: 42ch">Every loop has a new Daily: five categories, up to 100,000 points. One account, one set of Loop Shards.</p></div>
+<div class="frm" style="background: var(--surface); border: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="d" style="font-size: 24px">Daily status</span><span class="lbl">Resets in 08:58:24</span></div>
+<div><div style="display: flex; align-items: baseline; gap: 10px"><span class="d" style="font-size: 64px; line-height: 1; color: var(--accent)">0/3</span><span class="lbl" style="color: var(--fg)">Dailies cleared</span></div>
+<div style="display: flex; gap: 4px; margin-top: 12px; height: 10px"><span title="AniLoop" style="flex: 1; background: var(--line)"></span><span title="GameLoop" style="flex: 1; background: var(--line)"></span><span title="ToonLoop" style="flex: 1; background: var(--line)"></span></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div style="border: 1px solid var(--line); padding: 8px 10px"><div class="lbl">Streak</div><div class="d" style="font-size: 22px">0 d</div></div><div style="border: 1px solid var(--line); padding: 8px 10px"><div class="lbl">Shards</div><div class="d" style="font-size: 22px">◆ 0</div></div><div style="border: 1px solid var(--line); padding: 8px 10px"><div class="lbl">Points</div><div class="d" style="font-size: 22px">0</div></div></div>
+<a href="#" class="d cut" style="display: flex; justify-content: space-between; background: var(--accent); color: var(--accentFg); padding: 12px 18px; text-decoration: none; font-size: 20px"><span>▶ Next: AniLoop Daily</span><span>Go</span></a>
+</div></section><section style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="d" style="margin: 0; font-size: 30px">Select loop</h2><span class="lbl">3 available</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px"><a href="#" class="s-aniloop cut hv" style="background: var(--surface); color: var(--fg); text-decoration: none; display: flex; flex-direction: column; font-family: 'Chakra Petch', sans-serif; border-top: 3px solid var(--accent)">
+<div style="position: relative; height: 200px; background: #000; overflow: hidden"><img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 0%; width: 33.34%; object-fit: cover"><img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 33.34%; width: 33.34%; object-fit: cover"><img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 66.68%; width: 33.34%; object-fit: cover"><div class="scan"></div>
+<span class="lbl" style="position: absolute; left: 12px; top: 10px; color: #fff">Slot 01</span></div>
+<div style="padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 6px"><div class="d" style="font-size: 32px; line-height: 1.05">ANI<span style="color: var(--accent)">LOOP</span></div>
+<div style="display: flex; justify-content: space-between"><span class="lbl">Today</span><span style="font-size: 14px">0 / 100,000</span></div><div style="height: 6px; background: var(--line)"></div>
+<span class="d cut" style="margin-top: 8px; align-self: flex-start; background: var(--accent); color: var(--accentFg); padding: 7px 20px; font-size: 17px">▶ Play</span></div></a>
+<a href="#" class="s-gameloop cut hv" style="background: var(--surface); color: var(--fg); text-decoration: none; display: flex; flex-direction: column; font-family: 'Chakra Petch', sans-serif; border-top: 3px solid var(--accent)">
+<div style="position: relative; height: 200px; background: #000; overflow: hidden"><img class="bw" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2lbd.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 0%; width: 33.34%; object-fit: cover"><img class="bw" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 33.34%; width: 33.34%; object-fit: cover"><img class="bw" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1rs4.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 66.68%; width: 33.34%; object-fit: cover"><div class="scan"></div>
+<span class="lbl" style="position: absolute; left: 12px; top: 10px; color: #fff">Slot 02</span></div>
+<div style="padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 6px"><div class="d" style="font-size: 32px; line-height: 1.05">GAME<span style="color: var(--accent)">LOOP</span></div>
+<div style="display: flex; justify-content: space-between"><span class="lbl">Today</span><span style="font-size: 14px">0 / 100,000</span></div><div style="height: 6px; background: var(--line)"></div>
+<span class="d cut" style="margin-top: 8px; align-self: flex-start; background: var(--accent); color: var(--accentFg); padding: 7px 20px; font-size: 17px">▶ Play</span></div></a>
+<a href="#" class="s-toonloop cut hv" style="background: var(--surface); color: var(--fg); text-decoration: none; display: flex; flex-direction: column; font-family: 'Chakra Petch', sans-serif; border-top: 3px solid var(--accent)">
+<div style="position: relative; height: 200px; background: #000; overflow: hidden"><img class="bw" src="https://image.tmdb.org/t/p/w342/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 0%; width: 33.34%; object-fit: cover"><img class="bw" src="https://image.tmdb.org/t/p/w342/mFvoEwSfLqbcWwFsDjQebn9bzFe.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 33.34%; width: 33.34%; object-fit: cover"><img class="bw" src="https://image.tmdb.org/t/p/w342/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 66.68%; width: 33.34%; object-fit: cover"><div class="scan"></div>
+<span class="lbl" style="position: absolute; left: 12px; top: 10px; color: #fff">Slot 03</span></div>
+<div style="padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 6px"><div class="d" style="font-size: 32px; line-height: 1.05">TOON<span style="color: var(--accent)">LOOP</span></div>
+<div style="display: flex; justify-content: space-between"><span class="lbl">Today</span><span style="font-size: 14px">0 / 100,000</span></div><div style="height: 6px; background: var(--line)"></div>
+<span class="d cut" style="margin-top: 8px; align-self: flex-start; background: var(--accent); color: var(--accentFg); padding: 7px 20px; font-size: 17px">▶ Play</span></div></a>
+<div class="cut" style="border: 1px dashed var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 340px; text-align: center"><span class="d" style="font-size: 48px; color: var(--muted)">🔒</span><span class="d" style="font-size: 22px">Next loop</span><span class="lbl">Locked · coming soon</span></div></div></section></div>
+</div>
+</div>
+<script>
+(() => {
+  const modes = ["light","dark"], label = {"light":"☀ Light","dark":"☾ Dark","color":"◐ Colour"};
+  const root = document.getElementById('mk-root');
+  const asked = new URLSearchParams(location.search).get('mode');
+  let mode = modes.includes(asked) ? asked : 'dark';
+  const paint = () => {
+    root.className = mode;
+    document.querySelectorAll('[data-mk-label]').forEach((n) => (n.textContent = modes.length > 2 ? label[mode] : mode === 'dark' ? label.light : label.dark));
+    parent.postMessage({ mockupMode: mode }, location.origin);
+  };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-mk-toggle]')) { mode = modes[(modes.indexOf(mode) + 1) % modes.length]; paint(); }
+    const a = e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
