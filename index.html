@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f6f4">
+<meta name="theme-color" content="#0f0f10">
 <title>Daily Loops · Daily guessing games for anime, video games and cartoons</title>
 <meta name="description" content="Three free daily guessing games: AniLoop, GameLoop and ToonLoop. A new quiz every day, streaks, ranked duels and one account for all of them. No ads, no tracking.">
 <meta property="og:type" content="website">
@@ -105,6 +105,16 @@ a{color:inherit}a:hover{opacity:.9}
 .bar{height:6px;background:color-mix(in srgb,var(--fg) 15%,transparent);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent)}
 .beta-note{font-size:13px;color:var(--muted)}
+.brandbox{position:relative;display:flex;align-items:center;gap:4px}
+.loops-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--fg);cursor:pointer}
+.loops-btn:hover,.loops-btn[aria-expanded=true]{background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.loops-menu{position:absolute;top:calc(100% + 10px);left:0;z-index:70;min-width:220px;display:flex;flex-direction:column;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.loops-menu[hidden]{display:none}
+.loops-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--fg);text-decoration:none;font-weight:700;font-size:15px}
+.loops-menu a:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.loops-menu a i{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.loops-menu a.on{background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.loops-menu .here{font-weight:400;color:var(--muted)}.loops-menu .soon{color:var(--muted);font-weight:400}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--surface);padding:8px 12px}
 .search-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:transparent;cursor:pointer;min-height:36px}
 kbd{padding:0 6px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:12px}
@@ -148,15 +158,24 @@ kbd{padding:0 6px;border:1px solid var(--line);border-radius:5px;font:inherit;fo
 </head>
 <body>
 <a class="skip" href="#loops">Skip to the games</a>
-<div id="root" class="light">
+<div id="root" class="dark">
 <div class="s-hub root" style="min-height:100vh;background-color:var(--bg);font-size:17px;line-height:1.5">
+<dialog id="search" class="search" aria-label="Search titles">
+  <div class="search-bar">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" placeholder="Search an anime, game or cartoon" aria-label="Title" autocomplete="off" spellcheck="false">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div>
+  <p id="search-status" class="search-status" role="status"></p>
+  <ul id="search-results" class="search-results"></ul>
+</dialog>
 <div style="max-width:1200px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:30px">
 <header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:14px 0;border-bottom:1px solid var(--line)">
-<a href="./" class="d" style="font-size:30px;text-decoration:none;line-height:1">DAILY<span class="acc">LOOPS</span></a>
+<div class="brandbox"><a href="./" class="d" style="font-size:30px;text-decoration:none;line-height:1">DAILY<span class="acc">LOOPS</span></a><button type="button" class="loops-btn" aria-haspopup="true" aria-expanded="false" aria-controls="loops-menu" aria-label="Switch Loop" title="Switch Loop"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="loops-menu" id="loops-menu" role="menu" hidden><a href="./" role="menuitem" class="on" style="--dot:#9a9a9a"><i></i>Daily Loops <span class="here">· here</span></a><a href="/AniLoop/" role="menuitem" style="--dot:#e5223f"><i></i>AniLoop</a><a href="/GameLoop/" role="menuitem" style="--dot:#39a0ff"><i></i>GameLoop</a><a href="/ToonLoop/" role="menuitem" style="--dot:#ffa23a"><i></i>ToonLoop</a><a href="#loops" role="menuitem" class="soon">+ more soon</a></div></div>
 <span style="flex:1"></span>
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
 <button type="button" class="chip search-btn" data-search aria-label="Search titles" title="Search titles (/)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
-<button type="button" class="chip" id="mode" style="font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:transparent;cursor:pointer;min-height:36px" title="Light → Dark → Colour"></button>
+<button type="button" class="chip" id="mode" style="font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:transparent;cursor:pointer;min-height:36px" title="Dark → Colour"></button>
 <a href="/AniLoop/#account" class="btn" id="account" style="font-size:17px;padding:8px 18px;min-height:40px">Sign in</a>
 </div>
 </header>
@@ -240,15 +259,6 @@ kbd{padding:0 6px;border:1px solid var(--line);border-radius:5px;font:inherit;fo
 </div>
 </div>
 </div>
-<dialog id="search" class="search" aria-label="Search titles">
-  <div class="search-bar">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <input type="search" placeholder="Search an anime, game or cartoon" aria-label="Title" autocomplete="off" spellcheck="false">
-    <button type="button" class="search-close" aria-label="Close search">Esc</button>
-  </div>
-  <p id="search-status" class="search-status" role="status"></p>
-  <ul id="search-results" class="search-results"></ul>
-</dialog>
 <script type="module" src="search.js?v=main-v3"></script>
 <script type="module">
 // THE loop list: add a loop here and the switcher, the Today panel and the cards pick it up.
@@ -265,11 +275,16 @@ const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const progress = Object.fromEntries(LOOPS.map((l) => [l.id, {score: 0, finished: false}]));
 
 // mode: shared with the apps
-const MODES = ['light', 'dark', 'color'], LABEL = {light: '☀ Light', dark: '☾ Dark', color: '◐ Colour'};
-const mode = () => (MODES.includes(localStorage.getItem('loop-design-mode')) ? localStorage.getItem('loop-design-mode') : 'light');
+const MODES = ['dark', 'color'], LABEL = {dark: '☾ Dark', color: '◐ Colour'};
+const mode = () => (MODES.includes(localStorage.getItem('loop-design-mode')) ? localStorage.getItem('loop-design-mode') : 'dark');
 function paintMode() { $('#root').className = mode(); $('#mode').textContent = LABEL[mode()]; }
-$('#mode').addEventListener('click', () => { localStorage.setItem('loop-design-mode', MODES[(MODES.indexOf(mode()) + 1) % 3]); paintMode(); });
+$('#mode').addEventListener('click', () => { localStorage.setItem('loop-design-mode', MODES[(MODES.indexOf(mode()) + 1) % MODES.length]); paintMode(); });
 paintMode();
+// Loop menu next to the name
+const loopsBtn = $('.loops-btn'), loopsMenu = $('#loops-menu');
+loopsBtn.addEventListener('click', (e) => { e.stopPropagation(); loopsMenu.hidden = !loopsMenu.hidden; loopsBtn.setAttribute('aria-expanded', String(!loopsMenu.hidden)); });
+document.addEventListener('click', (e) => { if (!loopsMenu.hidden && !e.target.closest('#loops-menu')) { loopsMenu.hidden = true; loopsBtn.setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !loopsMenu.hidden) { loopsMenu.hidden = true; loopsBtn.setAttribute('aria-expanded', 'false'); loopsBtn.focus(); } });
 
 $('#segments').innerHTML = LOOPS.map((l) => '<span class="dseg" data-seg="' + l.id + '" title="' + l.name + '"></span>').join('');
 $('#cards').innerHTML = LOOPS.map((l, i) => '<div class="s-' + l.id + '" style="display:contents"><a href="' + l.url + '" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column">'
