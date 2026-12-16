@@ -1,8 +1,8 @@
 // Title search across all three loops. The index (search.json) loads on first open.
 const LOOP_INFO = {
-  AniLoop: {href: 'AniLoop/', accent: '#b48cff'},
-  GameLoop: {href: 'GameLoop/', accent: '#5fe35f'},
-  ToonLoop: {href: 'ToonLoop/', accent: '#ffb347'},
+  AniLoop: {href: 'AniLoop/', accent: '#e5223f'},
+  GameLoop: {href: 'GameLoop/', accent: '#2f80ed'},
+  ToonLoop: {href: 'ToonLoop/', accent: '#e8870e'},
 };
 const MAX = 30;
 const dialog = document.querySelector('#search');
