@@ -4,21 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Daily Loops · Design mockups (admin)</title>
+<title>Daily Loops · Design previews</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#0e0e10;color:#eee;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-#gate{display:grid;place-items:center;height:100%;padding:24px;text-align:center}
-#gate .box{max-width:420px;display:flex;flex-direction:column;gap:12px;align-items:center}
-#gate a{color:#fff}
-#app{display:none;flex-direction:column;height:100%}
-#app.on{display:flex}
+#app{display:flex;flex-direction:column;height:100%}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 14px;background:#18181b;border-bottom:1px solid #2c2c31}
 .group{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .group>span{color:#9a9aa3;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-right:4px}
-button,select,a.btn{font:inherit;color:#eee;background:#232328;border:1px solid #34343a;border-radius:8px;padding:6px 10px;cursor:pointer;text-decoration:none;white-space:nowrap}
+button,a.btn{font:inherit;color:#eee;background:#232328;border:1px solid #34343a;border-radius:8px;padding:6px 10px;cursor:pointer;text-decoration:none;white-space:nowrap}
 button[aria-pressed=true]{background:#eee;color:#111;border-color:#eee}
-button:focus-visible,select:focus-visible,a.btn:focus-visible{outline:2px solid #7ab7ff;outline-offset:2px}
+button:focus-visible,a.btn:focus-visible{outline:2px solid #7ab7ff;outline-offset:2px}
 .fav{margin-left:auto}
 .fav[aria-pressed=true]{background:#ffcf3d;color:#111;border-color:#ffcf3d}
 iframe{flex:1;width:100%;border:0;background:#fff}
@@ -33,15 +29,12 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 .shot{display:block;position:relative;width:100%;aspect-ratio:1280/1000;overflow:hidden}
 .shot iframe{position:absolute;inset:0;width:1280px;height:1000px;pointer-events:none;transform-origin:top left}
 @media(max-width:1100px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.row,.row.pair{grid-template-columns:minmax(0,1fr)}.bar{gap:6px;padding:8px}.bar button,.bar a.btn,.bar select{font-size:13px;padding:5px 7px;max-width:100%}.group{max-width:100%}}
+@media(max-width:620px){.row,.row.pair{grid-template-columns:minmax(0,1fr)}.bar{gap:6px;padding:8px}.bar button,.bar a.btn{font-size:13px;padding:5px 7px;max-width:100%}.group{max-width:100%}}
 </style>
 </head>
 <body>
-<div id="gate"><div class="box"><strong>Design mockups</strong><p id="gate-msg">Checking administrator access…</p></div></div>
-
 <div id="app">
   <div class="bar">
-    <div class="group"><span>Design</span><select id="design" aria-label="Design"></select></div>
     <div class="group" id="sites" role="group" aria-label="Site"><span>Site</span></div>
     <div class="group" id="modes" role="group" aria-label="Mode"><span>Mode</span></div>
     <button id="overview" type="button" hidden>All 10 boards</button>
@@ -53,31 +46,24 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 </div>
 
 <script type="module">
-import {runtimeConfig} from '/AniLoop/assets/runtime-config.js';
-import {createCloudRuntime} from '/AniLoop/assets/cloud-runtime.js';
-
-const msg = document.querySelector('#gate-msg');
-const signIn = 'Sign in with your admin account on <a href="/AniLoop/#account">AniLoop</a> first, then reload this page.';
 try {
-  const cloud = createCloudRuntime(runtimeConfig);
-  await cloud.start();
-  if (!cloud.signedIn) throw Object.assign(new Error(), {html: 'You are not signed in. ' + signIn});
-  const account = await cloud.api('/api/account');
-  if (!account?.user?.isAdmin) throw Object.assign(new Error(), {html: 'This page is for administrators only.'});
-  await start();
-} catch (e) {
-  msg.innerHTML = e.html || 'Could not check administrator access. ' + signIn;
+  const designs = await (await fetch('designs.json', {cache: 'no-cache'})).json();
+  start(designs.find(d => d.id === '7'));
+} catch {
+  document.querySelector('#app').textContent = 'Could not load the previews. Please reload this page.';
 }
 
-async function start() {
-  const designs = await (await fetch('designs.json', {cache: 'no-cache'})).json();
+function start(d) {
   const SITE_NAMES = {hub: 'Main page', aniloop: 'AniLoop', gameloop: 'GameLoop', toonloop: 'ToonLoop'};
-  const MODE_NAMES = {'': 'Default', light: '☀ Light', dark: '☾ Dark', color: '◐ Colour', 'red-cream': 'B · Crimson & cream', 'red-ink': 'C · Manga red & ink black'};
+  const MODE_NAMES = {dark: '☾ Dark', color: '◐ Colour', 'red-cream': 'B · Crimson & cream', 'red-ink': 'C · Manga red & ink black'};
   const q = new URLSearchParams(location.hash.slice(1));
-  const state = {design: q.get('d') || designs.at(-1).id, site: q.get('s') || 'hub', mode: q.get('m') || ''};
-  const favs = new Set(JSON.parse(localStorage.getItem('dl-mockup-favs') || '[]'));
+  const state = {site: q.get('s') || 'hub', mode: q.get('m') || ''};
+  const favs = new Set();
+  try {
+    for (const key of JSON.parse(localStorage.getItem('dl-mockup-favs') || '[]')) favs.add(key);
+  } catch {}
   const $ = (s) => document.querySelector(s);
-  let overview = q.get('view') === 'canvas';
+  let overview = q.get('view') === 'canvas' || (!q.has('s') && !q.has('m'));
   const sizes = new ResizeObserver(entries => {
     for (const {target, contentRect} of entries)
       target.firstElementChild.style.transform = 'scale(' + contentRect.width / 1280 + ')';
@@ -114,25 +100,20 @@ async function start() {
     }
   }
 
-  $('#design').innerHTML = designs.map((d) => `<option value="${d.id}">${d.id} · ${d.name}</option>`).join('');
   $('#sites').insertAdjacentHTML('beforeend', Object.entries(SITE_NAMES).map(([k, n]) => `<button type="button" data-site="${k}">${n}</button>`).join(''));
 
   function render() {
-    const d = designs.find((x) => x.id === state.design) || designs.at(-1);
-    state.design = d.id;
     if (!Object.hasOwn(SITE_NAMES, state.site)) state.site = 'hub';
     const modes = [...d.modes, ...(d.extraModes?.[state.site] || [])];
-    if (!modes.includes(state.mode)) state.mode = d.extraModes ? d.def[state.site] : '';
-    overview = overview && !!d.extraModes;
-    $('#overview').hidden = !d.extraModes;
+    if (!modes.includes(state.mode)) state.mode = d.def[state.site];
+    $('#overview').hidden = false;
     $('#overview').textContent = overview ? 'Single preview' : 'All 10 boards';
     $('#canvas').hidden = !overview;
     $('#view').hidden = overview;
     $('#open').hidden = $('#fav').hidden = overview;
     if (overview) drawCanvas(d);
-    $('#design').value = d.id;
     document.querySelectorAll('#sites [data-site]').forEach((b) => b.setAttribute('aria-pressed', !overview && b.dataset.site === state.site));
-    $('#modes').innerHTML = '<span>Mode</span>' + (d.extraModes ? modes : ['', ...modes]).map((m) => `<button type="button" data-mode="${m}" aria-pressed="${!overview && m === state.mode}">${MODE_NAMES[m]}</button>`).join('');
+    $('#modes').innerHTML = '<span>Mode</span>' + modes.map((m) => `<button type="button" data-mode="${m}" aria-pressed="${!overview && m === state.mode}">${MODE_NAMES[m]}</button>`).join('');
     const url = 'v/' + d.sites[state.site] + (state.mode ? '?mode=' + state.mode : '');
     if (!overview && $('#view').getAttribute('src') !== url) $('#view').setAttribute('src', url);
     $('#open').href = url;
@@ -140,14 +121,13 @@ async function start() {
     $('#fav').setAttribute('aria-pressed', favs.has(key));
     $('#fav').textContent = favs.has(key) ? '★ Favourite' : '☆ Favourite';
     history.replaceState(null, '', '#' + new URLSearchParams({d: d.id, s: state.site, ...(state.mode ? {m: state.mode} : {}), ...(overview ? {view: 'canvas'} : {})}));
-    document.title = `Mockup ${d.id} · ${SITE_NAMES[state.site]}`;
+    document.title = overview ? 'Daily Loops · Design previews' : SITE_NAMES[state.site] + ' · ' + MODE_NAMES[state.mode];
   }
   $('#overview').onclick = () => { overview = !overview; render(); };
   window.addEventListener('message', e => {
-    if (e.origin !== location.origin || e.source !== $('#view').contentWindow || state.design !== '7' || overview) return;
+    if (e.origin !== location.origin || e.source !== $('#view').contentWindow || overview) return;
     if (typeof e.data?.preview7 === 'string') { state.mode = e.data.preview7; render(); }
   });
-  $('#design').addEventListener('change', (e) => { state.design = e.target.value; render(); });
   document.addEventListener('click', (e) => {
     const s = e.target.closest('[data-site]'), m = e.target.closest('[data-mode]');
     if (!s && !m) return;
@@ -157,22 +137,17 @@ async function start() {
     render();
   });
   $('#fav').addEventListener('click', () => {
-    const key = state.design + '/' + state.site;
+    const key = d.id + '/' + state.site;
     favs.has(key) ? favs.delete(key) : favs.add(key);
-    localStorage.setItem('dl-mockup-favs', JSON.stringify([...favs]));
+    try { localStorage.setItem('dl-mockup-favs', JSON.stringify([...favs])); } catch {}
     render();
   });
-  // ← → switch design, 1–4 switch site
+  // 1–4 switch site.
   document.addEventListener('keydown', (e) => {
-    if (e.target.closest('select')) return;
-    const i = designs.findIndex((x) => x.id === state.design);
-    if (e.key === 'ArrowRight') { state.design = designs[(i + 1) % designs.length].id; render(); }
-    if (e.key === 'ArrowLeft') { state.design = designs[(i - 1 + designs.length) % designs.length].id; render(); }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     const n = '1234'.indexOf(e.key);
     if (n >= 0) { overview = false; state.site = Object.keys(SITE_NAMES)[n]; render(); }
   });
-  $('#gate').remove();
-  $('#app').classList.add('on');
   render();
 }
 </script>
