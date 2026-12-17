@@ -4,11 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Mockup 7 · Daily Loops main page · HUD layout</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Fredoka:wght@500;600;700&amp;family=Rubik:wght@400;500;700&amp;family=Inter:wght@600&amp;display=swap" rel="stylesheet">
+<title>Mockup 7 · Daily Loops</title>
+<style>html,body{margin:0;min-height:100%;background:#0e0e0e}</style>
 <style>
-body{margin:0;background:#0e0e0e}
+
+@font-face{font-family:'Bungee';src:url('https://dailyloops.net/fonts/bungee-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('https://dailyloops.net/fonts/space-grotesk-400.woff2') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Dela Gothic One';src:url('https://dailyloops.net/fonts/dela-gothic-one-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Zen Kaku Gothic New';src:url('https://dailyloops.net/fonts/zen-kaku-gothic-new-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Zen Kaku Gothic New';src:url('https://dailyloops.net/fonts/zen-kaku-gothic-new-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Oswald';src:url('https://dailyloops.net/fonts/oswald-500.woff2') format('woff2');font-weight:200 700;font-display:swap}
+@font-face{font-family:'Chakra Petch';src:url('https://dailyloops.net/fonts/chakra-petch-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Chakra Petch';src:url('https://dailyloops.net/fonts/chakra-petch-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Chakra Petch';src:url('https://dailyloops.net/fonts/chakra-petch-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Fredoka';src:url('https://dailyloops.net/fonts/fredoka-600.woff2') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Rubik';src:url('https://dailyloops.net/fonts/rubik-400.woff2') format('woff2');font-weight:300 900;font-display:swap}
+
+.dn-body{margin:0;background:#0e0e0e}
 .seg{font:inherit;font-weight:700;font-size:14px;border:0;background:transparent;color:var(--fg);padding:4px 10px;cursor:pointer;border-radius:inherit;min-height:30px}.seg.on{background:var(--accent);color:var(--accentFg)}
 a{color:inherit}a:hover{opacity:.9}
 .bw{filter:grayscale(1);opacity:.55;transition:filter .35s,opacity .35s}
@@ -25,7 +37,7 @@ a{color:inherit}a:hover{opacity:.9}
 .frm{position:relative}
 .frm:before,.frm:after{content:'';position:absolute;width:26px;height:26px;border:3px solid var(--accent);z-index:3;pointer-events:none}
 .frm:before{left:-6px;top:-6px;border-right:0;border-bottom:0}.frm:after{right:-6px;bottom:-6px;border-left:0;border-top:0}
-.light .s-hub,.s-hub.light{--bg:#f6f6f4;--fg:#141414;--muted:#5c5c5c;--surface:#fff;--line:#d6d6d2;--accent:#141414;--accentFg:#fff;--acc2:#141414}.dark .s-hub,.s-hub.dark{--bg:#0f0f10;--fg:#f2f2f2;--muted:#a3a3a3;--surface:#18181a;--line:#2e2e31;--accent:#f2f2f2;--accentFg:#0f0f10;--acc2:#f2f2f2}.color .s-hub,.s-hub.color{--bg:#0e2b2a;--fg:#effaf6;--muted:#a8cfc6;--surface:#143a38;--line:#2d5f5a;--accent:#7ef0c8;--accentFg:#0e2b2a;--acc2:#7ef0c8}
+.light .s-hub,.s-hub.light{--bg:#e8e8e4;--fg:#141414;--muted:#55554f;--surface:#f3f3ef;--line:#d6d6d2;--accent:#141414;--accentFg:#fff;--acc2:#141414}.dark .s-hub,.s-hub.dark{--bg:#0f0f10;--fg:#f2f2f2;--muted:#a3a3a3;--surface:#18181a;--line:#2e2e31;--accent:#f2f2f2;--accentFg:#0f0f10;--acc2:#f2f2f2}.color .s-hub,.s-hub.color{--bg:#0e2b2a;--fg:#effaf6;--muted:#a8cfc6;--surface:#143a38;--line:#2d5f5a;--accent:#7ef0c8;--accentFg:#0e2b2a;--acc2:#7ef0c8}
 .s-hub{font-family:'Space Grotesk',system-ui,sans-serif;color:var(--fg)}
 .s-hub.root{background-image:radial-gradient(color-mix(in srgb,var(--fg) 10%,transparent) 1px,transparent 1.4px);background-size:22px 22px}
 .s-hub .d{font-family:Bungee,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
@@ -37,31 +49,31 @@ a{color:inherit}a:hover{opacity:.9}
 .s-hub .scan{display:none}
 .s-hub .frm:before,.s-hub .frm:after{display:none}
 .s-hub .acc,.s-hub .acc2{color:inherit}
-.light .s-aniloop,.s-aniloop.light{--bg:#f4f1e8;--fg:#111;--muted:#444;--surface:#fff;--line:#111;--accent:#c8102e;--accentFg:#fff;--acc2:#111}.dark .s-aniloop,.s-aniloop.dark{--bg:#0c0c0c;--fg:#f4f1e8;--muted:#b8b3a6;--surface:#161616;--line:#f4f1e8;--accent:#ff3b4e;--accentFg:#fff;--acc2:#f4f1e8}.color .s-aniloop,.s-aniloop.color{--bg:#3a0c17;--fg:#fff1e6;--muted:#e6c3c2;--surface:#4c1120;--line:#fff1e6;--accent:#ff8fb3;--accentFg:#2a0810;--acc2:#ff8fb3}
+.light .s-aniloop,.s-aniloop.light{--bg:#e6e1d3;--fg:#111;--muted:#45433e;--surface:#f3efe4;--line:#111;--accent:#c8102e;--accentFg:#fff;--acc2:#111}.dark .s-aniloop,.s-aniloop.dark{--bg:#0c0c0c;--fg:#f4f1e8;--muted:#b8b3a6;--surface:#161616;--line:#f4f1e8;--accent:#ff3b4e;--accentFg:#fff;--acc2:#f4f1e8}.color .s-aniloop,.s-aniloop.color{--bg:#3a0c17;--fg:#fff1e6;--muted:#e6c3c2;--surface:#4c1120;--line:#fff1e6;--accent:#ff8fb3;--accentFg:#2a0810;--acc2:#ff8fb3}
 .s-aniloop{font-family:'Zen Kaku Gothic New',system-ui,sans-serif;color:var(--fg)}
 .s-aniloop.root{background-image:radial-gradient(color-mix(in srgb, var(--line) 13%, transparent) 1.1px, transparent 1.6px);background-size:7px 7px}
 .s-aniloop .d{font-family:'Dela Gothic One',sans-serif;font-weight:400;text-transform:none;letter-spacing:0}
-.s-aniloop .card{border:4px solid var(--accent);border-radius:0;box-shadow:none;clip-path:none;background:var(--surface)}
-.s-aniloop .btn{border-radius:0;border:4px solid var(--line);clip-path:none;box-shadow:4px 4px 0 var(--line);background:var(--accent);color:var(--accentFg);font-family:'Dela Gothic One',sans-serif;font-weight:400;text-transform:none;letter-spacing:0}
-.s-aniloop .chip{border:3px solid var(--line);border-radius:0}
+.s-aniloop .card{border:4px solid var(--accent);border-radius:16px;box-shadow:none;clip-path:none;background:var(--surface)}
+.s-aniloop .btn{border-radius:10px;border:4px solid var(--line);clip-path:none;box-shadow:4px 4px 0 var(--line);background:var(--accent);color:var(--accentFg);font-family:'Dela Gothic One',sans-serif;font-weight:400;text-transform:none;letter-spacing:0}
+.s-aniloop .chip{border:3px solid var(--line);border-radius:10px}
 .s-aniloop .mi{border-radius:0}
 .s-aniloop .tone{display:block}
 .s-aniloop .scan{display:none}
 .s-aniloop .frm:before,.s-aniloop .frm:after{display:none}
 .s-aniloop .acc{color:var(--accent)}.s-aniloop .acc2{color:var(--accent)}
-.light .s-gameloop,.s-gameloop.light{--bg:#e8ecf2;--fg:#0c0e13;--muted:#4a5160;--surface:#fff;--line:#b9c1ce;--accent:#1d4ed8;--accentFg:#fff;--acc2:#1d4ed8}.dark .s-gameloop,.s-gameloop.dark{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#39d0ff;--accentFg:#06121a;--acc2:#39d0ff}.color .s-gameloop,.s-gameloop.color{--bg:#0a1642;--fg:#e8f0ff;--muted:#a9b8e6;--surface:#12215c;--line:#3552ad;--accent:#39d0ff;--accentFg:#06121a;--acc2:#ff4fd8}
+.light .s-gameloop,.s-gameloop.light{--bg:#d9dfe8;--fg:#0c0e13;--muted:#444b59;--surface:#eef1f6;--line:#b9c1ce;--accent:#1d4ed8;--accentFg:#fff;--acc2:#1d4ed8}.dark .s-gameloop,.s-gameloop.dark{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#39d0ff;--accentFg:#06121a;--acc2:#39d0ff}.color .s-gameloop,.s-gameloop.color{--bg:#0a1642;--fg:#e8f0ff;--muted:#a9b8e6;--surface:#12215c;--line:#3552ad;--accent:#39d0ff;--accentFg:#06121a;--acc2:#ff4fd8}
 .s-gameloop{font-family:'Chakra Petch',system-ui,sans-serif;color:var(--fg)}
 .s-gameloop.root{}
 .s-gameloop .d{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-.s-gameloop .card{border:0;border-top:3px solid var(--accent);border-radius:0;box-shadow:none;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));background:var(--surface)}
+.s-gameloop .card{border:0;border-top:3px solid var(--accent);border-radius:12px;box-shadow:none;clip-path:none;background:var(--surface)}
 .s-gameloop .btn{border-radius:0;border:0;box-shadow:none;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));background:var(--accent);color:var(--accentFg);font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-.s-gameloop .chip{border:1px solid var(--line);border-radius:0}
+.s-gameloop .chip{border:1px solid var(--line);border-radius:8px}
 .s-gameloop .mi{border-radius:0}
 .s-gameloop .tone{display:none}
 .s-gameloop .scan{display:block}
 .s-gameloop .frm:before,.s-gameloop .frm:after{display:block}
 .s-gameloop .acc,.s-gameloop .acc2{color:var(--accent)}
-.light .s-toonloop,.s-toonloop.light{--bg:#fff4e3;--fg:#111;--muted:#3d3d3d;--surface:#fff;--line:#111;--accent:#ffa23a;--accentFg:#111;--acc2:#7b5cff}.dark .s-toonloop,.s-toonloop.dark{--bg:#0b0b0b;--fg:#fff8ec;--muted:#c4bfb6;--surface:#181818;--line:#fff8ec;--accent:#ffa23a;--accentFg:#111;--acc2:#ffa23a}.color .s-toonloop,.s-toonloop.color{--bg:#1d1a2e;--fg:#fff8ec;--muted:#cfc8e6;--surface:#2b2742;--line:#fff8ec;--accent:#ffa23a;--accentFg:#111;--acc2:#a993ff}
+.light .s-toonloop,.s-toonloop.light{--bg:#f2e5cf;--fg:#111;--muted:#3d3a35;--surface:#faf2e4;--line:#111;--accent:#ffa23a;--accentFg:#111;--acc2:#7b5cff}.dark .s-toonloop,.s-toonloop.dark{--bg:#0b0b0b;--fg:#fff8ec;--muted:#c4bfb6;--surface:#181818;--line:#fff8ec;--accent:#ffa23a;--accentFg:#111;--acc2:#ffa23a}.color .s-toonloop,.s-toonloop.color{--bg:#1d1a2e;--fg:#fff8ec;--muted:#cfc8e6;--surface:#2b2742;--line:#fff8ec;--accent:#ffa23a;--accentFg:#111;--acc2:#a993ff}
 .s-toonloop{font-family:Rubik,system-ui,sans-serif;color:var(--fg)}
 .s-toonloop.root{background-image:radial-gradient(circle at 8% 20%,color-mix(in srgb,var(--acc2) 18%,transparent) 0 90px,transparent 91px),radial-gradient(circle at 92% 70%,color-mix(in srgb,var(--accent) 22%,transparent) 0 140px,transparent 141px)}
 .s-toonloop .d{font-family:Fredoka,sans-serif;font-weight:700;text-transform:none;letter-spacing:0}
@@ -73,82 +85,291 @@ a{color:inherit}a:hover{opacity:.9}
 .s-toonloop .scan{display:none}
 .s-toonloop .frm:before,.s-toonloop .frm:after{display:none}
 .s-toonloop .acc{color:var(--accent)}.s-toonloop .acc2{color:var(--acc2)}
+
+.switch-bar a{color:#fff;text-decoration:none;padding:10px 14px;display:flex;align-items:center;gap:8px;font-weight:600;opacity:.75}
+.switch-bar a.on{opacity:1}
+.switch-bar i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.top-nav a{text-decoration:none}
+.top-nav a:hover,.top-nav a.on{color:var(--accent)}
+.dseg{flex:1;background:color-mix(in srgb,var(--fg) 15%,transparent);border-radius:99px}
+.dseg.done{background:var(--accent)}
+.bar{height:6px;background:color-mix(in srgb,var(--fg) 15%,transparent);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.beta-note{font-size:13px;color:var(--muted)}
+.brandbox{position:relative;display:flex;align-items:center;gap:4px}
+.loops-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--fg);cursor:pointer}
+.loops-btn:hover,.loops-btn[aria-expanded=true]{background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.loops-menu{position:absolute;top:calc(100% + 10px);left:0;z-index:70;min-width:220px;display:flex;flex-direction:column;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.loops-menu[hidden]{display:none}
+.loops-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--fg);text-decoration:none;font-weight:700;font-size:15px}
+.loops-menu a:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.loops-menu a i{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.loops-menu a.on{background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.loops-menu .here{font-weight:400;color:var(--muted)}.loops-menu .soon{color:var(--muted);font-weight:400}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--surface);padding:8px 12px}
+.search-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:transparent;cursor:pointer;min-height:36px}
+kbd{padding:0 6px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:12px}
+.search{width:min(640px,100% - 24px);max-height:min(640px,100vh - 80px);margin:72px auto auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--fg);box-shadow:0 40px 120px rgba(0,0,0,.45);font-family:'Space Grotesk',system-ui,sans-serif}
+.search[open]{display:flex;flex-direction:column}
+.search::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.search-bar{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);color:var(--muted)}
+.search-bar input{flex:1;min-width:0;border:0;background:none;color:var(--fg);font:inherit;font-size:17px;outline:none}
+.search-close{padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.search-status{margin:0;padding:12px 18px 4px;color:var(--muted);font-size:14px}
+.search-results{margin:0;padding:6px 8px 10px;overflow-y:auto;list-style:none}
+.result{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--fg)}
+.result:hover,.result:focus-visible{background:color-mix(in srgb,var(--fg) 7%,transparent);outline:none}
+.result-text{display:flex;flex-direction:column;min-width:0}
+.result-text strong,.result-text small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-text strong{font-weight:500}.result-text small{color:var(--muted)}
+.result-loop{flex:none;padding:2px 10px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-size:13px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps .card{padding:20px 22px}
+.steps h3{margin:0 0 6px;font-size:20px}
+.steps p,.faq p{margin:0;color:var(--muted)}
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{padding:14px 20px}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px}
+.faq details p{margin-top:8px}
+.faq a,.foot a{color:inherit}
+.foot{border-top:1px solid var(--line);padding:28px 0 8px;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:24px;font-size:15px}
+.foot h2{margin:0 0 8px;font-size:13px}
+.foot nav{display:flex;flex-direction:column;gap:6px}
+.foot nav a{text-decoration:none}.foot nav a:hover{text-decoration:underline}
+.foot p{margin:6px 0 0;color:var(--muted)}
+.credits{font-size:13px;color:var(--muted)}.credits summary{cursor:pointer;font-weight:700}
+.copy{font-size:13px;color:var(--muted);margin:0}
+@media (max-width:820px){.steps{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1} }
+.search-btn span{display:none}
+.top-nav{gap:4px 18px!important}
+@media (min-width:1101px){.top-nav{flex-wrap:nowrap!important;white-space:nowrap} }
+@media (max-width:600px){.search-btn kbd{display:none} }
+@media (max-width:820px){.hero{grid-template-columns:1fr!important}.hero h1{font-size:52px!important}.top-nav{order:3;width:100%} }
+
+
+.dn-root{min-height:100%}
+.dn-body{margin:0;min-height:1000px;background:var(--paper, var(--dn-bg, #0e0e0e));color:var(--ink, #eee)}
 </style>
 </head>
 <body>
-<div class="light" id="mk-root">
-<div class="s-hub root" style="min-height: 100vh; background-color: var(--bg); font-size: 17px; line-height: 1.5">
-<div style="background: #111; color: #fff; font-family: Inter, system-ui, sans-serif; font-size: 14px; border-bottom: 1px solid #333">
-<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; align-items: center; flex-wrap: wrap">
-<a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; box-shadow: inset 0 -3px 0 #fff"><span style="width: 8px; height: 8px; border-radius: 50%; background: #fff"></span>Daily Loops</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ff3b4e"></span>AniLoop</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #39d0ff"></span>GameLoop</a><a href="#" style="color: #fff; text-decoration: none; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; opacity: .75"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ffa23a"></span>ToonLoop</a>
-<span style="padding: 10px 14px; opacity: .75">+ more soon</span>
-</div></div>
-<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; display: flex; flex-direction: column; gap: 30px">
-<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; padding: 14px 0; border-bottom: 1px solid var(--line)">
-<a href="#" class="d" style="font-size: 30px; text-decoration: none; line-height: 1">DAILY<span class="acc">LOOPS</span></a>
-<nav style="display: flex; flex-wrap: wrap; gap: 4px 20px; flex: 1; font-weight: 700"><a href="#" style="text-decoration: none; color: var(--accent)">Play</a><a href="#" style="text-decoration: none; ">Multiplayer ▾</a><a href="#" style="text-decoration: none; ">Leaderboards</a><a href="#" style="text-decoration: none; ">Friends</a><a href="#" style="text-decoration: none; ">Shop</a><a href="#" style="text-decoration: none; ">Daily rewards</a></nav>
-<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="chip">◆ 0</span><span class="chip">🔥 0</span>
-<button type="button" class="chip" data-mk-toggle style="font: inherit; font-weight: 700; font-size: 15px; color: var(--fg); background: transparent; cursor: pointer; min-height: 36px" title="Light → Dark → Colour"><span data-mk-label></span></button>
-<a href="#" class="btn" style="font-size: 17px; padding: 8px 18px; min-height: 40px">Sign in</a></div>
+<template id="dark"><div class="dn-root" ><div class="dn-body">
+<a class="skip" href="#">Skip to the games</a>
+<div id="root" class="dark">
+<div class="s-hub root" style="min-height:100vh;background-color:var(--bg);font-size:17px;line-height:1.5">
+
+<div style="max-width:1200px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:30px">
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:14px 0;border-bottom:1px solid var(--line)">
+<div class="brandbox"><a href="#" class="d" style="font-size:30px;text-decoration:none;line-height:1">DAILY<span class="acc">LOOPS</span></a><button type="button" class="loops-btn" aria-haspopup="true" aria-expanded="false" aria-controls="loops-menu" aria-label="Switch Loop" title="Switch Loop"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><div class="loops-menu" id="loops-menu" role="menu" hidden=""><a href="#" role="menuitem" class="on" style="--dot:#9a9a9a"><i></i>Daily Loops <span class="here">· here</span></a><a href="#" role="menuitem" style="--dot:#e5223f"><i></i>AniLoop</a><a href="#" role="menuitem" style="--dot:#39a0ff"><i></i>GameLoop</a><a href="#" role="menuitem" style="--dot:#ffa23a"><i></i>ToonLoop</a><a href="#" role="menuitem" class="soon">+ more soon</a></div></div>
+<span style="flex:1"></span>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<button type="button" class="chip search-btn" data-search="" aria-label="Search titles" title="Search titles (/)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>Search</span><kbd>/</kbd></button>
+<button type="button" class="chip" id="mode" style="font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:transparent;cursor:pointer;min-height:36px" title="Dark → Colour">☾ Dark</button>
+<a href="#" class="btn" id="account" style="font-size:17px;padding:8px 18px;min-height:40px">Sign in</a>
+</div>
 </header>
-<section style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 16px"><span class="lbl">Today · WED 16 DECEMBER</span>
-<h1 class="d" style="margin: 0; font-size: 76px; line-height: 1">Daily loops.<br><span class="acc">Pick</span> <span class="acc2">one.</span></h1>
-<p style="margin: 0; font-size: 18px; color: var(--muted); max-width: 42ch">Every loop has a new Daily: five categories, up to 100,000 points. One account, one set of Loop Shards.</p></div>
-<div class="card frm" style="clip-path: none; padding: 22px; display: flex; flex-direction: column; gap: 16px; overflow: visible"><div class="tone" style="opacity: .5"></div>
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="d" style="font-size: 24px">Today</span><span class="lbl">Resets in 08:58:24</span></div>
-<div><div style="display: flex; align-items: baseline; gap: 10px"><span class="d acc" style="font-size: 64px; line-height: 1">0/3</span><span class="lbl" style="color: var(--fg)">Dailies done</span></div>
-<div style="display: flex; gap: 4px; margin-top: 12px; height: 10px"><span title="AniLoop" style="flex: 1; background: var(--line); border-radius: 99px"></span><span title="GameLoop" style="flex: 1; background: var(--line); border-radius: 99px"></span><span title="ToonLoop" style="flex: 1; background: var(--line); border-radius: 99px"></span></div></div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div class="chip" style="padding: 8px 10px; background: var(--surface)"><div class="lbl">Streak</div><div class="d" style="font-size: 22px">0 d</div></div><div class="chip" style="padding: 8px 10px; background: var(--surface)"><div class="lbl">Shards</div><div class="d" style="font-size: 22px">◆ 0</div></div><div class="chip" style="padding: 8px 10px; background: var(--surface)"><div class="lbl">Points</div><div class="d" style="font-size: 22px">0</div></div></div>
-<a href="#" class="btn" style="justify-content: space-between"><span>▶ Next: AniLoop</span><span>Go</span></a>
-</div></section>
-<section style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="d" style="margin: 0; font-size: 30px">Select loop</h2><span class="lbl">3 loops · more soon</span></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px"><div class="s-aniloop" style="display: contents"><a href="#" class="card hv" style="color: var(--fg); text-decoration: none; display: flex; flex-direction: column">
-<div style="position: relative; height: 200px; background: #000; overflow: hidden"><img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 0%; width: 33.34%; object-fit: cover"><img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 33.34%; width: 33.34%; object-fit: cover"><img class="bw" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 66.68%; width: 33.34%; object-fit: cover"><div class="scan"></div>
-<div style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, var(--surface))"></div>
-<span class="lbl" style="position: absolute; left: 12px; top: 10px; color: #fff; background: #000; padding: 2px 8px">Slot 01</span></div>
-<div style="padding: 12px 18px 18px; display: flex; flex-direction: column; gap: 6px; position: relative"><div class="tone" style="opacity: .5"></div>
-<div class="d" style="font-size: 32px; line-height: 1.05">ANI<span class="acc">LOOP</span></div>
-<div style="display: flex; justify-content: space-between"><span class="lbl">Today</span><span style="font-size: 14px">0 / 100,000</span></div><div style="height: 6px; background: var(--line); border-radius: 99px"></div>
-<span class="btn" style="margin-top: 8px; align-self: flex-start; font-size: 17px; padding: 7px 20px; min-height: 40px">▶ Play</span></div></a></div>
-<div class="s-gameloop" style="display: contents"><a href="#" class="card hv" style="color: var(--fg); text-decoration: none; display: flex; flex-direction: column">
-<div style="position: relative; height: 200px; background: #000; overflow: hidden"><img class="bw" src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2lbd.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 0%; width: 33.34%; object-fit: cover"><img class="bw" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 33.34%; width: 33.34%; object-fit: cover"><img class="bw" src="https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 66.68%; width: 33.34%; object-fit: cover"><div class="scan"></div>
-<div style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, var(--surface))"></div>
-<span class="lbl" style="position: absolute; left: 12px; top: 10px; color: #fff; background: #000; padding: 2px 8px">Slot 02</span></div>
-<div style="padding: 12px 18px 18px; display: flex; flex-direction: column; gap: 6px; position: relative"><div class="tone" style="opacity: .5"></div>
-<div class="d" style="font-size: 32px; line-height: 1.05">GAME<span class="acc">LOOP</span></div>
-<div style="display: flex; justify-content: space-between"><span class="lbl">Today</span><span style="font-size: 14px">0 / 100,000</span></div><div style="height: 6px; background: var(--line); border-radius: 99px"></div>
-<span class="btn" style="margin-top: 8px; align-self: flex-start; font-size: 17px; padding: 7px 20px; min-height: 40px">▶ Play</span></div></a></div>
-<div class="s-toonloop" style="display: contents"><a href="#" class="card hv" style="color: var(--fg); text-decoration: none; display: flex; flex-direction: column">
-<div style="position: relative; height: 200px; background: #000; overflow: hidden"><img class="bw" src="https://image.tmdb.org/t/p/w342/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 0%; width: 33.34%; object-fit: cover"><img class="bw" src="https://image.tmdb.org/t/p/w342/mFvoEwSfLqbcWwFsDjQebn9bzFe.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 33.34%; width: 33.34%; object-fit: cover"><img class="bw" src="https://image.tmdb.org/t/p/w342/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg" alt="" style="position: absolute; top: 0; height: 100%; left: 66.68%; width: 33.34%; object-fit: cover"><div class="scan"></div>
-<div style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, var(--surface))"></div>
-<span class="lbl" style="position: absolute; left: 12px; top: 10px; color: #fff; background: #000; padding: 2px 8px">Slot 03</span></div>
-<div style="padding: 12px 18px 18px; display: flex; flex-direction: column; gap: 6px; position: relative"><div class="tone" style="opacity: .5"></div>
-<div class="d" style="font-size: 32px; line-height: 1.05">Toon<span style="background:var(--accent);color:var(--accentFg);border-radius:10px;padding:0 6px;margin-left:2px">loop</span></div>
-<div style="display: flex; justify-content: space-between"><span class="lbl">Today</span><span style="font-size: 14px">0 / 100,000</span></div><div style="height: 6px; background: var(--line); border-radius: 99px"></div>
-<span class="btn" style="margin-top: 8px; align-self: flex-start; font-size: 17px; padding: 7px 20px; min-height: 40px">▶ Play</span></div></a></div>
-<div style="border: 2px dashed var(--muted); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 340px; text-align: center"><span class="d" style="font-size: 44px; color: var(--muted)">+</span><span class="d" style="font-size: 22px">Next loop</span><span class="lbl">Coming soon</span></div></div></section>
+<section class="hero" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:16px">
+<span class="lbl">Today · <span id="date">WED 16 DECEMBER</span></span>
+<h1 class="d" style="margin:0;font-size:76px;line-height:1">Daily loops.<br><span class="acc">Pick</span> <span class="acc2">one.</span></h1>
+<p style="margin:0;font-size:18px;color:var(--muted);max-width:42ch">Every loop has a new Daily: five categories, up to 100,000 points. One account, one set of Loop Shards.</p>
+</div>
+<div class="card frm" style="clip-path:none;padding:22px;display:flex;flex-direction:column;gap:16px;overflow:visible">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="d" style="font-size:24px">Today</span><span class="lbl">Resets in <span id="reset-time">00:07:00</span></span></div>
+<div><div style="display:flex;align-items:baseline;gap:10px"><span class="d acc" style="font-size:64px;line-height:1"><span data-v="done">0</span>/<span data-v="total">3</span></span><span class="lbl" style="color:var(--fg)">Dailies done</span></div>
+<div style="display:flex;gap:4px;margin-top:12px;height:10px" id="segments"><span class="dseg" data-seg="aniloop" title="AniLoop"></span><span class="dseg" data-seg="gameloop" title="GameLoop"></span><span class="dseg" data-seg="toonloop" title="ToonLoop"></span></div></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div class="chip" style="padding:8px 10px;background:var(--surface)"><div class="lbl">Streak</div><div class="d" style="font-size:22px"><span data-v="streak">0</span> d</div></div>
+<div class="chip" style="padding:8px 10px;background:var(--surface)"><div class="lbl">Points</div><div class="d" style="font-size:22px" data-v="points">0</div></div>
+</div>
+<a href="#" class="btn" id="next" style="justify-content:space-between"><span id="next-label">▶ Next: AniLoop</span><span>Go</span></a>
+<p class="beta-note" id="status" style="margin:0"></p>
+</div>
+</section>
+<section id="loops" style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="d" style="margin:0;font-size:30px">Select loop</h2><span class="lbl"><span data-v="total">3</span> loops · more soon</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px" id="cards"><div class="s-aniloop" style="display:contents"><a href="#" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:360px"><img class="bw" src="https://dailyloops.net/branding/chihiro.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% center;z-index:-2"><div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 25%,color-mix(in srgb,var(--surface) 70%,transparent) 58%,var(--surface) 92%)"></div><div class="scan"></div><div class="tone" style="opacity:.5"></div><span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 01</span><div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">ANI<span class="acc">LOOP</span></div><div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="aniloop">0 / 100,000</span></div><div class="bar"><i data-bar="aniloop" style="width: 0%;"></i></div><span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="aniloop">▶ Play</span></div></a></div><div class="s-gameloop" style="display:contents"><a href="#" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:360px"><img class="bw" src="https://dailyloops.net/branding/celeste.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 64%;z-index:-2"><div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 25%,color-mix(in srgb,var(--surface) 70%,transparent) 58%,var(--surface) 92%)"></div><div class="scan"></div><div class="tone" style="opacity:.5"></div><span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 02</span><div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">GAME<span class="acc">LOOP</span></div><div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="gameloop">0 / 100,000</span></div><div class="bar"><i data-bar="gameloop" style="width: 0%;"></i></div><span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="gameloop">▶ Play</span></div></a></div><div class="s-toonloop" style="display:contents"><a href="#" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:360px"><img class="bw" src="https://dailyloops.net/branding/alice.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:90% center;z-index:-2"><div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 25%,color-mix(in srgb,var(--surface) 70%,transparent) 58%,var(--surface) 92%)"></div><div class="scan"></div><div class="tone" style="opacity:.5"></div><span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 03</span><div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">Toon<span style="background:var(--accent);color:var(--accentFg);border-radius:10px;padding:0 6px;margin-left:2px">loop</span></div><div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="toonloop">0 / 100,000</span></div><div class="bar"><i data-bar="toonloop" style="width: 0%;"></i></div><span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="toonloop">▶ Play</span></div></a></div><div class="card" style="border:2px dashed var(--muted);background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:340px;text-align:center"><span class="d" style="font-size:44px;color:var(--muted)">+</span><span class="d" style="font-size:22px">Next loop</span><span class="lbl">Coming soon</span></div></div>
+</section>
+<section id="how" style="display:flex;flex-direction:column;gap:14px">
+<h2 class="d" style="margin:0;font-size:30px">How the Daily works</h2>
+<div class="steps">
+<div class="card"><h3 class="d">Play five categories</h3><p>Everyone gets the same clues. Compare scores with friends or play as a guest. Each game resets at midnight UTC.</p></div>
+<div class="card"><h3 class="d">Earn 100 Loop Shards</h3><p>Finish all five categories to earn 100 shards and extend your streak. Every score counts, even zero.</p></div>
+<div class="card"><h3 class="d">Try the optional bonus</h3><p>Sign in to earn up to 150 extra shards. You can skip the bonus and keep your streak and Daily score.</p></div>
+</div>
+</section>
+<section id="faq" style="display:flex;flex-direction:column;gap:14px">
+<h2 class="d" style="margin:0;font-size:30px">Frequently asked questions</h2>
+<div class="faq">
+      <details class="card">
+        <summary>Is Daily Loops free?</summary>
+        <p>Yes. All three games are free, non-commercial hobby projects. There are no ads and nothing to buy. Loop Shards are earned only by playing.</p>
+      </details>
+      <details class="card">
+        <summary>Do I need an account?</summary>
+        <p>Guests can play the Daily, Infinity and Category loops. Your browser saves your streak and shards. Sign in to join the leaderboard, spend shards, play the bonus and challenge friends in Ranked Duels. Accounts are for people aged 18 or over, because some content has mature themes.</p>
+      </details>
+      <details class="card">
+        <summary>When does the daily quiz reset?</summary>
+        <p>Every day at midnight UTC. With an account you get one scored attempt per day in each game.</p>
+      </details>
+      <details class="card">
+        <summary>Can I use one account for all three games?</summary>
+        <p>Yes. AniLoop, GameLoop and ToonLoop share one login. Each game keeps its own streak, scores and cosmetics.</p>
+      </details>
+      <details class="card">
+        <summary>What can I do with Loop Shards?</summary>
+        <p>Spend them on profile frames, titles, banners and streak freezes. You can also earn extra shards at one-time streak milestones.</p>
+      </details>
+      <details class="card">
+        <summary>What happens to my data?</summary>
+        <p>Only what is needed to run the games is stored, and there is no tracking. You can download or delete your account at any time from the account page. Details are in the <a href="#">privacy policy</a>.</p>
+      </details>
+      <details class="card">
+        <summary>I found a bug or a wrong answer.</summary>
+        <p>Every game has a report button. You can also email <a href="#">contact@dailyloops.net</a>.</p>
+      </details>
+    </div>
+</section>
+<footer class="foot">
+<div><a href="#" class="d" style="font-size:24px;text-decoration:none;line-height:1">DAILY<span class="acc">LOOPS</span></a><p>Free daily guessing games. A non-commercial hobby project from Vienna.</p></div>
+<nav aria-label="Games"><h2 class="lbl">Games</h2><a href="#">AniLoop</a><a href="#">GameLoop</a><a href="#">ToonLoop</a></nav>
+<nav aria-label="Legal"><h2 class="lbl">Legal</h2><a href="#">Legal notice</a><a href="#">Privacy policy</a><a href="#">Contact</a></nav>
+</footer>
+<details class="credits">
+    <summary>Artwork credits</summary>
+    <p>AniLoop · <a href="#">Spirited Away</a> · Film still © 2001 Hayao Miyazaki/Studio Ghibli, NDDTM.</p>
+    <p>GameLoop · <a href="#">Celeste cover art</a> by Maddy Makes Games. Original and cropped version licensed under <a href="#">CC BY-SA 4.0</a>.</p>
+    <p>ToonLoop · <a href="#">The Nursery Alice</a> (1890), illustrated by John Tenniel. Public domain.</p>
+    <p>Images are optimized for the web and displayed with responsive cropping and a gradient overlay.</p>
+  </details>
+<p class="copy">© 2026 Daily Loops. Names, images and music shown in the games belong to their respective owners.</p>
 </div>
 </div>
 </div>
+
+
+
+
+</div></div></template>
+<template id="color"><div class="dn-root" ><div class="dn-body">
+<a class="skip" href="#">Skip to the games</a>
+<div id="root" class="color">
+<div class="s-hub root" style="min-height:100vh;background-color:var(--bg);font-size:17px;line-height:1.5">
+
+<div style="max-width:1200px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:30px">
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:14px 0;border-bottom:1px solid var(--line)">
+<div class="brandbox"><a href="#" class="d" style="font-size:30px;text-decoration:none;line-height:1">DAILY<span class="acc">LOOPS</span></a><button type="button" class="loops-btn" aria-haspopup="true" aria-expanded="false" aria-controls="loops-menu" aria-label="Switch Loop" title="Switch Loop"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><div class="loops-menu" id="loops-menu" role="menu" hidden=""><a href="#" role="menuitem" class="on" style="--dot:#9a9a9a"><i></i>Daily Loops <span class="here">· here</span></a><a href="#" role="menuitem" style="--dot:#e5223f"><i></i>AniLoop</a><a href="#" role="menuitem" style="--dot:#39a0ff"><i></i>GameLoop</a><a href="#" role="menuitem" style="--dot:#ffa23a"><i></i>ToonLoop</a><a href="#" role="menuitem" class="soon">+ more soon</a></div></div>
+<span style="flex:1"></span>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<button type="button" class="chip search-btn" data-search="" aria-label="Search titles" title="Search titles (/)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span>Search</span><kbd>/</kbd></button>
+<button type="button" class="chip" id="mode" style="font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:transparent;cursor:pointer;min-height:36px" title="Dark → Colour">◐ Colour</button>
+<a href="#" class="btn" id="account" style="font-size:17px;padding:8px 18px;min-height:40px">Sign in</a>
+</div>
+</header>
+<section class="hero" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:16px">
+<span class="lbl">Today · <span id="date">WED 16 DECEMBER</span></span>
+<h1 class="d" style="margin:0;font-size:76px;line-height:1">Daily loops.<br><span class="acc">Pick</span> <span class="acc2">one.</span></h1>
+<p style="margin:0;font-size:18px;color:var(--muted);max-width:42ch">Every loop has a new Daily: five categories, up to 100,000 points. One account, one set of Loop Shards.</p>
+</div>
+<div class="card frm" style="clip-path:none;padding:22px;display:flex;flex-direction:column;gap:16px;overflow:visible">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="d" style="font-size:24px">Today</span><span class="lbl">Resets in <span id="reset-time">00:06:47</span></span></div>
+<div><div style="display:flex;align-items:baseline;gap:10px"><span class="d acc" style="font-size:64px;line-height:1"><span data-v="done">0</span>/<span data-v="total">3</span></span><span class="lbl" style="color:var(--fg)">Dailies done</span></div>
+<div style="display:flex;gap:4px;margin-top:12px;height:10px" id="segments"><span class="dseg" data-seg="aniloop" title="AniLoop"></span><span class="dseg" data-seg="gameloop" title="GameLoop"></span><span class="dseg" data-seg="toonloop" title="ToonLoop"></span></div></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div class="chip" style="padding:8px 10px;background:var(--surface)"><div class="lbl">Streak</div><div class="d" style="font-size:22px"><span data-v="streak">0</span> d</div></div>
+<div class="chip" style="padding:8px 10px;background:var(--surface)"><div class="lbl">Points</div><div class="d" style="font-size:22px" data-v="points">0</div></div>
+</div>
+<a href="#" class="btn" id="next" style="justify-content:space-between"><span id="next-label">▶ Next: AniLoop</span><span>Go</span></a>
+<p class="beta-note" id="status" style="margin:0"></p>
+</div>
+</section>
+<section id="loops" style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="d" style="margin:0;font-size:30px">Select loop</h2><span class="lbl"><span data-v="total">3</span> loops · more soon</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px" id="cards"><div class="s-aniloop" style="display:contents"><a href="#" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:360px"><img class="bw" src="https://dailyloops.net/branding/chihiro.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% center;z-index:-2"><div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 25%,color-mix(in srgb,var(--surface) 70%,transparent) 58%,var(--surface) 92%)"></div><div class="scan"></div><div class="tone" style="opacity:.5"></div><span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 01</span><div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">ANI<span class="acc">LOOP</span></div><div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="aniloop">0 / 100,000</span></div><div class="bar"><i data-bar="aniloop" style="width: 0%;"></i></div><span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="aniloop">▶ Play</span></div></a></div><div class="s-gameloop" style="display:contents"><a href="#" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:360px"><img class="bw" src="https://dailyloops.net/branding/celeste.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 64%;z-index:-2"><div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 25%,color-mix(in srgb,var(--surface) 70%,transparent) 58%,var(--surface) 92%)"></div><div class="scan"></div><div class="tone" style="opacity:.5"></div><span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 02</span><div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">GAME<span class="acc">LOOP</span></div><div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="gameloop">0 / 100,000</span></div><div class="bar"><i data-bar="gameloop" style="width: 0%;"></i></div><span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="gameloop">▶ Play</span></div></a></div><div class="s-toonloop" style="display:contents"><a href="#" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:360px"><img class="bw" src="https://dailyloops.net/branding/alice.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:90% center;z-index:-2"><div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 25%,color-mix(in srgb,var(--surface) 70%,transparent) 58%,var(--surface) 92%)"></div><div class="scan"></div><div class="tone" style="opacity:.5"></div><span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 03</span><div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">Toon<span style="background:var(--accent);color:var(--accentFg);border-radius:10px;padding:0 6px;margin-left:2px">loop</span></div><div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="toonloop">0 / 100,000</span></div><div class="bar"><i data-bar="toonloop" style="width: 0%;"></i></div><span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="toonloop">▶ Play</span></div></a></div><div class="card" style="border:2px dashed var(--muted);background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:340px;text-align:center"><span class="d" style="font-size:44px;color:var(--muted)">+</span><span class="d" style="font-size:22px">Next loop</span><span class="lbl">Coming soon</span></div></div>
+</section>
+<section id="how" style="display:flex;flex-direction:column;gap:14px">
+<h2 class="d" style="margin:0;font-size:30px">How the Daily works</h2>
+<div class="steps">
+<div class="card"><h3 class="d">Play five categories</h3><p>Everyone gets the same clues. Compare scores with friends or play as a guest. Each game resets at midnight UTC.</p></div>
+<div class="card"><h3 class="d">Earn 100 Loop Shards</h3><p>Finish all five categories to earn 100 shards and extend your streak. Every score counts, even zero.</p></div>
+<div class="card"><h3 class="d">Try the optional bonus</h3><p>Sign in to earn up to 150 extra shards. You can skip the bonus and keep your streak and Daily score.</p></div>
+</div>
+</section>
+<section id="faq" style="display:flex;flex-direction:column;gap:14px">
+<h2 class="d" style="margin:0;font-size:30px">Frequently asked questions</h2>
+<div class="faq">
+      <details class="card">
+        <summary>Is Daily Loops free?</summary>
+        <p>Yes. All three games are free, non-commercial hobby projects. There are no ads and nothing to buy. Loop Shards are earned only by playing.</p>
+      </details>
+      <details class="card">
+        <summary>Do I need an account?</summary>
+        <p>Guests can play the Daily, Infinity and Category loops. Your browser saves your streak and shards. Sign in to join the leaderboard, spend shards, play the bonus and challenge friends in Ranked Duels. Accounts are for people aged 18 or over, because some content has mature themes.</p>
+      </details>
+      <details class="card">
+        <summary>When does the daily quiz reset?</summary>
+        <p>Every day at midnight UTC. With an account you get one scored attempt per day in each game.</p>
+      </details>
+      <details class="card">
+        <summary>Can I use one account for all three games?</summary>
+        <p>Yes. AniLoop, GameLoop and ToonLoop share one login. Each game keeps its own streak, scores and cosmetics.</p>
+      </details>
+      <details class="card">
+        <summary>What can I do with Loop Shards?</summary>
+        <p>Spend them on profile frames, titles, banners and streak freezes. You can also earn extra shards at one-time streak milestones.</p>
+      </details>
+      <details class="card">
+        <summary>What happens to my data?</summary>
+        <p>Only what is needed to run the games is stored, and there is no tracking. You can download or delete your account at any time from the account page. Details are in the <a href="#">privacy policy</a>.</p>
+      </details>
+      <details class="card">
+        <summary>I found a bug or a wrong answer.</summary>
+        <p>Every game has a report button. You can also email <a href="#">contact@dailyloops.net</a>.</p>
+      </details>
+    </div>
+</section>
+<footer class="foot">
+<div><a href="#" class="d" style="font-size:24px;text-decoration:none;line-height:1">DAILY<span class="acc">LOOPS</span></a><p>Free daily guessing games. A non-commercial hobby project from Vienna.</p></div>
+<nav aria-label="Games"><h2 class="lbl">Games</h2><a href="#">AniLoop</a><a href="#">GameLoop</a><a href="#">ToonLoop</a></nav>
+<nav aria-label="Legal"><h2 class="lbl">Legal</h2><a href="#">Legal notice</a><a href="#">Privacy policy</a><a href="#">Contact</a></nav>
+</footer>
+<details class="credits">
+    <summary>Artwork credits</summary>
+    <p>AniLoop · <a href="#">Spirited Away</a> · Film still © 2001 Hayao Miyazaki/Studio Ghibli, NDDTM.</p>
+    <p>GameLoop · <a href="#">Celeste cover art</a> by Maddy Makes Games. Original and cropped version licensed under <a href="#">CC BY-SA 4.0</a>.</p>
+    <p>ToonLoop · <a href="#">The Nursery Alice</a> (1890), illustrated by John Tenniel. Public domain.</p>
+    <p>Images are optimized for the web and displayed with responsive cropping and a gradient overlay.</p>
+  </details>
+<p class="copy">© 2026 Daily Loops. Names, images and music shown in the games belong to their respective owners.</p>
+</div>
+</div>
+</div>
+
+
+
+
+</div></div></template>
 <script>
-(() => {
-  const modes = ["light","dark","color"], label = {"light":"☀ Light","dark":"☾ Dark","color":"◐ Colour"};
-  const root = document.getElementById('mk-root');
+  const modes = ["dark", "color"];
   const asked = new URLSearchParams(location.search).get('mode');
-  let mode = modes.includes(asked) ? asked : 'light';
-  const paint = () => {
-    root.className = mode;
-    document.querySelectorAll('[data-mk-label]').forEach((n) => (n.textContent = modes.length > 2 ? label[mode] : mode === 'dark' ? label.light : label.dark));
-    parent.postMessage({ mockupMode: mode }, location.origin);
-  };
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-mk-toggle]')) { mode = modes[(modes.indexOf(mode) + 1) % modes.length]; paint(); }
-    const a = e.target.closest('a[href="#"]');
-    if (a) e.preventDefault();
+  const mode = modes.includes(asked) ? asked : 'dark';
+  document.documentElement.dataset.mode = mode;
+  const source = document.getElementById(mode === 'dark' ? 'dark' : 'color');
+  document.body.append(source.content.cloneNode(true));
+  const toggle = document.querySelector('#mode, [data-design-toggle]');
+  if (toggle) {
+    toggle.title = 'Next preview mode';
+    toggle.setAttribute('aria-label', 'Next preview mode');
+    toggle.onclick = () => {
+      const next = modes[(modes.indexOf(mode) + 1) % modes.length];
+      if (parent !== window) parent.postMessage({preview7: next}, location.origin);
+      else location.search = '?mode=' + next;
+    };
+  }
+  document.addEventListener('click', event => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
   });
-  paint();
-})();
 </script>
 </body>
 </html>

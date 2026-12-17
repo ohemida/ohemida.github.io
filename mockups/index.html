@@ -23,6 +23,17 @@ button:focus-visible,select:focus-visible,a.btn:focus-visible{outline:2px solid 
 .fav[aria-pressed=true]{background:#ffcf3d;color:#111;border-color:#ffcf3d}
 iframe{flex:1;width:100%;border:0;background:#fff}
 .hint{color:#9a9aa3;font-size:13px}
+#canvas{overflow:auto;padding:16px;flex:1}
+#canvas h2{font-size:16px;margin:12px 0}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
+.row.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.board{padding:0;text-align:left;overflow:hidden;font-weight:600}
+.board:hover{border-color:#b5bbce}
+.board span{display:block;padding:9px 12px}
+.shot{display:block;position:relative;width:100%;aspect-ratio:1280/1000;overflow:hidden}
+.shot iframe{position:absolute;inset:0;width:1280px;height:1000px;pointer-events:none;transform-origin:top left}
+@media(max-width:1100px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.row,.row.pair{grid-template-columns:minmax(0,1fr)}.bar{gap:6px;padding:8px}.bar button,.bar a.btn,.bar select{font-size:13px;padding:5px 7px;max-width:100%}.group{max-width:100%}}
 </style>
 </head>
 <body>
@@ -33,10 +44,12 @@ iframe{flex:1;width:100%;border:0;background:#fff}
     <div class="group"><span>Design</span><select id="design" aria-label="Design"></select></div>
     <div class="group" id="sites" role="group" aria-label="Site"><span>Site</span></div>
     <div class="group" id="modes" role="group" aria-label="Mode"><span>Mode</span></div>
+    <button id="overview" type="button" hidden>All 10 boards</button>
     <div class="group"><a class="btn" id="open" target="_blank" rel="noopener">Open in new tab ↗</a></div>
     <button type="button" class="fav" id="fav" aria-pressed="false">☆ Favourite</button>
   </div>
   <iframe id="view" title="Mockup preview"></iframe>
+  <div id="canvas" hidden></div>
 </div>
 
 <script type="module">
@@ -59,11 +72,47 @@ try {
 async function start() {
   const designs = await (await fetch('designs.json', {cache: 'no-cache'})).json();
   const SITE_NAMES = {hub: 'Main page', aniloop: 'AniLoop', gameloop: 'GameLoop', toonloop: 'ToonLoop'};
-  const MODE_NAMES = {'': 'Default', light: '☀ Light', dark: '☾ Dark', color: '◐ Colour'};
+  const MODE_NAMES = {'': 'Default', light: '☀ Light', dark: '☾ Dark', color: '◐ Colour', 'red-cream': 'B · Crimson & cream', 'red-ink': 'C · Manga red & ink black'};
   const q = new URLSearchParams(location.hash.slice(1));
   const state = {design: q.get('d') || designs.at(-1).id, site: q.get('s') || 'hub', mode: q.get('m') || ''};
   const favs = new Set(JSON.parse(localStorage.getItem('dl-mockup-favs') || '[]'));
   const $ = (s) => document.querySelector(s);
+  let overview = q.get('view') === 'canvas';
+  const sizes = new ResizeObserver(entries => {
+    for (const {target, contentRect} of entries)
+      target.firstElementChild.style.transform = 'scale(' + contentRect.width / 1280 + ')';
+  });
+  function drawCanvas(d) {
+    if ($('#canvas').childElementCount) return;
+    for (const mode of [...d.modes, 'variants']) {
+      const pair = mode === 'variants';
+      const heading = document.createElement('h2');
+      heading.textContent = pair ? 'AniLoop · Red variants' : MODE_NAMES[mode];
+      const row = document.createElement('div');
+      row.className = pair ? 'row pair' : 'row';
+      const items = pair ? d.extraModes.aniloop.map(m => ['aniloop', m]) : Object.keys(SITE_NAMES).map(site => [site, mode]);
+      for (const [site, m] of items) {
+        const card = document.createElement('button');
+        card.className = 'board';
+        card.dataset.site = site;
+        card.dataset.mode = m;
+        const label = document.createElement('span');
+        label.textContent = pair ? MODE_NAMES[m] : SITE_NAMES[site];
+        const shot = document.createElement('div');
+        shot.className = 'shot';
+        const frame = document.createElement('iframe');
+        frame.tabIndex = -1;
+        frame.inert = true;
+        frame.title = SITE_NAMES[site] + ' · ' + MODE_NAMES[m];
+        frame.src = 'v/' + d.sites[site] + '?mode=' + m;
+        shot.append(frame);
+        sizes.observe(shot);
+        card.append(label, shot);
+        row.append(card);
+      }
+      $('#canvas').append(heading, row);
+    }
+  }
 
   $('#design').innerHTML = designs.map((d) => `<option value="${d.id}">${d.id} · ${d.name}</option>`).join('');
   $('#sites').insertAdjacentHTML('beforeend', Object.entries(SITE_NAMES).map(([k, n]) => `<button type="button" data-site="${k}">${n}</button>`).join(''));
@@ -71,24 +120,41 @@ async function start() {
   function render() {
     const d = designs.find((x) => x.id === state.design) || designs.at(-1);
     state.design = d.id;
-    if (state.mode && !d.modes.includes(state.mode)) state.mode = '';
+    if (!Object.hasOwn(SITE_NAMES, state.site)) state.site = 'hub';
+    const modes = [...d.modes, ...(d.extraModes?.[state.site] || [])];
+    if (!modes.includes(state.mode)) state.mode = d.extraModes ? d.def[state.site] : '';
+    overview = overview && !!d.extraModes;
+    $('#overview').hidden = !d.extraModes;
+    $('#overview').textContent = overview ? 'Single preview' : 'All 10 boards';
+    $('#canvas').hidden = !overview;
+    $('#view').hidden = overview;
+    $('#open').hidden = $('#fav').hidden = overview;
+    if (overview) drawCanvas(d);
     $('#design').value = d.id;
-    document.querySelectorAll('[data-site]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.site === state.site));
-    $('#modes').innerHTML = '<span>Mode</span>' + ['', ...d.modes].map((m) => `<button type="button" data-mode="${m}" aria-pressed="${m === state.mode}">${MODE_NAMES[m]}</button>`).join('');
+    document.querySelectorAll('#sites [data-site]').forEach((b) => b.setAttribute('aria-pressed', !overview && b.dataset.site === state.site));
+    $('#modes').innerHTML = '<span>Mode</span>' + (d.extraModes ? modes : ['', ...modes]).map((m) => `<button type="button" data-mode="${m}" aria-pressed="${!overview && m === state.mode}">${MODE_NAMES[m]}</button>`).join('');
     const url = 'v/' + d.sites[state.site] + (state.mode ? '?mode=' + state.mode : '');
-    if ($('#view').getAttribute('src') !== url) $('#view').setAttribute('src', url);
+    if (!overview && $('#view').getAttribute('src') !== url) $('#view').setAttribute('src', url);
     $('#open').href = url;
     const key = d.id + '/' + state.site;
     $('#fav').setAttribute('aria-pressed', favs.has(key));
     $('#fav').textContent = favs.has(key) ? '★ Favourite' : '☆ Favourite';
-    history.replaceState(null, '', '#' + new URLSearchParams({d: d.id, s: state.site, ...(state.mode ? {m: state.mode} : {})}));
+    history.replaceState(null, '', '#' + new URLSearchParams({d: d.id, s: state.site, ...(state.mode ? {m: state.mode} : {}), ...(overview ? {view: 'canvas'} : {})}));
     document.title = `Mockup ${d.id} · ${SITE_NAMES[state.site]}`;
   }
+  $('#overview').onclick = () => { overview = !overview; render(); };
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || e.source !== $('#view').contentWindow || state.design !== '7' || overview) return;
+    if (typeof e.data?.preview7 === 'string') { state.mode = e.data.preview7; render(); }
+  });
   $('#design').addEventListener('change', (e) => { state.design = e.target.value; render(); });
   document.addEventListener('click', (e) => {
     const s = e.target.closest('[data-site]'), m = e.target.closest('[data-mode]');
-    if (s) { state.site = s.dataset.site; render(); }
-    if (m) { state.mode = m.dataset.mode; render(); }
+    if (!s && !m) return;
+    overview = false;
+    if (s) state.site = s.dataset.site;
+    if (m) state.mode = m.dataset.mode;
+    render();
   });
   $('#fav').addEventListener('click', () => {
     const key = state.design + '/' + state.site;
@@ -103,7 +169,7 @@ async function start() {
     if (e.key === 'ArrowRight') { state.design = designs[(i + 1) % designs.length].id; render(); }
     if (e.key === 'ArrowLeft') { state.design = designs[(i - 1 + designs.length) % designs.length].id; render(); }
     const n = '1234'.indexOf(e.key);
-    if (n >= 0) { state.site = Object.keys(SITE_NAMES)[n]; render(); }
+    if (n >= 0) { overview = false; state.site = Object.keys(SITE_NAMES)[n]; render(); }
   });
   $('#gate').remove();
   $('#app').classList.add('on');

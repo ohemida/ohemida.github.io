@@ -121,7 +121,7 @@
   },
   {
     "id": "7",
-    "name": "HUD layout, calm main page, 3 modes",
+    "name": "Daily Loops · Dark & Colour",
     "sites": {
       "hub": "7-hub.html",
       "aniloop": "7-aniloop.html",
@@ -129,15 +129,20 @@
       "toonloop": "7-toonloop.html"
     },
     "modes": [
-      "light",
       "dark",
       "color"
     ],
     "def": {
-      "hub": "light",
-      "aniloop": "light",
-      "gameloop": "light",
-      "toonloop": "light"
+      "hub": "dark",
+      "aniloop": "dark",
+      "gameloop": "dark",
+      "toonloop": "dark"
+    },
+    "extraModes": {
+      "aniloop": [
+        "red-cream",
+        "red-ink"
+      ]
     }
   }
 ]
