@@ -30,7 +30,6 @@
 @font-face{font-family:'Rubik';src:url('fonts/rubik-400.woff2') format('woff2');font-weight:300 900;font-display:swap}
 
 body{margin:0;background:#0e0e0e}
-.seg{font:inherit;font-weight:700;font-size:14px;border:0;background:transparent;color:var(--fg);padding:4px 10px;cursor:pointer;border-radius:inherit;min-height:30px}.seg.on{background:var(--accent);color:var(--accentFg)}
 a{color:inherit}a:hover{opacity:.9}
 .bw{filter:grayscale(1);opacity:.55;transition:filter .35s,opacity .35s}
 .hv:hover .bw{filter:none;opacity:.95}
@@ -38,9 +37,6 @@ a{color:inherit}a:hover{opacity:.9}
 .card{position:relative;overflow:hidden;isolation:isolate}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:12px 26px;font-size:20px;min-height:48px;box-sizing:border-box}
 .chip{padding:5px 12px;font-weight:700;font-size:15px;white-space:nowrap}
-.mi{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;text-decoration:none;font-size:20px;border:3px solid transparent}
-.mi:hover{border-color:var(--line)}
-.mi.on{background:var(--accent);color:var(--accentFg);border-color:var(--line)}
 .tone{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(color-mix(in srgb, var(--line) 30%, transparent) 1.1px, transparent 1.6px);background-size:7px 7px;pointer-events:none}
 .scan{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0 2px,transparent 2px 4px);pointer-events:none}
 .frm{position:relative}
@@ -53,7 +49,6 @@ a{color:inherit}a:hover{opacity:.9}
 .s-hub .card{border:1px solid var(--line);border-radius:14px;box-shadow:none;clip-path:none;background:var(--surface)}
 .s-hub .btn{border-radius:999px;border:0;clip-path:none;box-shadow:none;background:var(--accent);color:var(--accentFg);font-family:Bungee,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 .s-hub .chip{border:1px solid var(--line);border-radius:999px}
-.s-hub .mi{border-radius:12px}
 .s-hub .tone{display:none}
 .s-hub .scan{display:none}
 .s-hub .frm:before,.s-hub .frm:after{display:none}
@@ -65,7 +60,6 @@ a{color:inherit}a:hover{opacity:.9}
 .s-aniloop .card{border:4px solid var(--accent);border-radius:16px;box-shadow:none;clip-path:none;background:var(--surface)}
 .s-aniloop .btn{border-radius:10px;border:4px solid var(--line);clip-path:none;box-shadow:4px 4px 0 var(--line);background:var(--accent);color:var(--accentFg);font-family:'Dela Gothic One',sans-serif;font-weight:400;text-transform:none;letter-spacing:0}
 .s-aniloop .chip{border:3px solid var(--line);border-radius:10px}
-.s-aniloop .mi{border-radius:0}
 .s-aniloop .tone{display:block}
 .s-aniloop .scan{display:none}
 .s-aniloop .frm:before,.s-aniloop .frm:after{display:none}
@@ -77,7 +71,6 @@ a{color:inherit}a:hover{opacity:.9}
 .s-gameloop .card{border:0;border-top:3px solid var(--accent);border-radius:12px;box-shadow:none;clip-path:none;background:var(--surface)}
 .s-gameloop .btn{border-radius:0;border:0;box-shadow:none;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));background:var(--accent);color:var(--accentFg);font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 .s-gameloop .chip{border:1px solid var(--line);border-radius:8px}
-.s-gameloop .mi{border-radius:0}
 .s-gameloop .tone{display:none}
 .s-gameloop .scan{display:block}
 .s-gameloop .frm:before,.s-gameloop .frm:after{display:block}
@@ -89,23 +82,17 @@ a{color:inherit}a:hover{opacity:.9}
 .s-toonloop .card{border:3px solid var(--accent);border-radius:22px;box-shadow:5px 5px 0 var(--line);clip-path:none;background:var(--surface)}
 .s-toonloop .btn{border-radius:999px;border:3px solid var(--line);clip-path:none;box-shadow:3px 3px 0 var(--line);background:var(--accent);color:var(--accentFg);font-family:Fredoka,sans-serif;font-weight:700;text-transform:none;letter-spacing:0}
 .s-toonloop .chip{border:3px solid var(--line);border-radius:999px}
-.s-toonloop .mi{border-radius:14px}
 .s-toonloop .tone{display:none}
 .s-toonloop .scan{display:none}
 .s-toonloop .frm:before,.s-toonloop .frm:after{display:none}
 .s-toonloop .acc{color:var(--accent)}.s-toonloop .acc2{color:var(--acc2)}
 
-.switch-bar a{color:#fff;text-decoration:none;padding:10px 14px;display:flex;align-items:center;gap:8px;font-weight:600;opacity:.75}
-.switch-bar a.on{opacity:1}
-.switch-bar i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.top-nav a{text-decoration:none}
-.top-nav a:hover,.top-nav a.on{color:var(--accent)}
 .dseg{flex:1;background:color-mix(in srgb,var(--fg) 15%,transparent);border-radius:99px}
 .dseg.done{background:var(--accent)}
 .bar{height:6px;background:color-mix(in srgb,var(--fg) 15%,transparent);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent)}
 .beta-note{font-size:13px;color:var(--muted)}
-.brandbox{position:relative;display:flex;align-items:center;gap:4px}
+.brandbox{flex:none;position:relative;display:flex;align-items:center;gap:4px}
 .loops-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--fg);cursor:pointer}
 .loops-btn:hover,.loops-btn[aria-expanded=true]{background:color-mix(in srgb,var(--fg) 10%,transparent)}
 .loops-menu{position:absolute;top:calc(100% + 10px);left:0;z-index:70;min-width:220px;display:flex;flex-direction:column;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
@@ -115,7 +102,7 @@ a{color:inherit}a:hover{opacity:.9}
 .loops-menu a i{width:9px;height:9px;border-radius:50%;background:var(--dot)}
 .loops-menu a.on{background:color-mix(in srgb,var(--fg) 10%,transparent)}
 .loops-menu .here{font-weight:400;color:var(--muted)}.loops-menu .soon{color:var(--muted);font-weight:400}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--surface);padding:8px 12px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:90;background:var(--surface);padding:8px 12px}
 .search-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:transparent;cursor:pointer;min-height:36px}
 kbd{padding:0 6px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:12px}
 .search{width:min(640px,100% - 24px);max-height:min(640px,100vh - 80px);margin:72px auto auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--fg);box-shadow:0 40px 120px rgba(0,0,0,.45);font-family:'Space Grotesk',system-ui,sans-serif}
@@ -149,11 +136,29 @@ kbd{padding:0 6px;border:1px solid var(--line);border-radius:5px;font:inherit;fo
 .credits{font-size:13px;color:var(--muted)}.credits summary{cursor:pointer;font-weight:700}
 .copy{font-size:13px;color:var(--muted);margin:0}
 @media (max-width:820px){.steps{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+.layout{max-width:1248px;box-sizing:border-box;margin:auto;padding:30px 24px 48px;display:flex;flex-direction:column;gap:30px}
+header{position:sticky;top:0;z-index:60;background:var(--bg)}
+.header-inner{max-width:1520px;box-sizing:border-box;margin:auto;padding-inline:24px;display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:76px;position:relative}
+.header-inner::after{content:"";position:absolute;inset:auto 24px 0;border-bottom:1px solid var(--line)}
+.brandbox>a{font-size:30px;text-decoration:none;line-height:1}
+#account{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px;padding:8px 18px;min-height:40px}
+.actions{min-width:0;display:flex;align-items:center;gap:8px}
 .search-btn span{display:none}
-.top-nav{gap:4px 18px!important}
-@media (min-width:1101px){.top-nav{flex-wrap:nowrap!important;white-space:nowrap}}
+html{scroll-padding-top:86px}
+@media(max-width:820px){.brandbox>a{font-size:24px}}
+@media(max-width:600px){
+ .layout{padding-inline:14px}
+ .header-inner{min-height:60px;padding-inline:14px}
+ .header-inner::after{inset-inline:14px}
+ .brandbox>a{font-size:20px}
+ .actions{gap:5px}
+ .actions .chip{padding-inline:6px}
+ .actions #account{padding:6px 9px;font-size:14px;min-height:36px}
+ #mode span{display:none}
+}
+@media(max-width:365px){.layout,.header-inner{padding-inline:8px}.brandbox>a{font-size:16px}.actions{gap:3px}}
 @media (max-width:600px){.search-btn kbd{display:none}}
-@media (max-width:820px){.hero{grid-template-columns:1fr!important}.hero h1{font-size:52px!important}.top-nav{order:3;width:100%}}
+@media (max-width:820px){.hero{grid-template-columns:1fr!important}.hero h1{font-size:52px!important}}
 </style>
 </head>
 <body>
@@ -169,16 +174,17 @@ kbd{padding:0 6px;border:1px solid var(--line);border-radius:5px;font:inherit;fo
   <p id="search-status" class="search-status" role="status"></p>
   <ul id="search-results" class="search-results"></ul>
 </dialog>
-<div style="max-width:1200px;margin:0 auto;padding:0 24px 48px;display:flex;flex-direction:column;gap:30px">
-<header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:14px 0;border-bottom:1px solid var(--line)">
-<div class="brandbox"><a href="./" class="d" style="font-size:30px;text-decoration:none;line-height:1">DAILY<span class="acc">LOOPS</span></a><button type="button" class="loops-btn" aria-haspopup="true" aria-expanded="false" aria-controls="loops-menu" aria-label="Switch Loop" title="Switch Loop"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="loops-menu" id="loops-menu" role="menu" hidden><a href="./" role="menuitem" class="on" style="--dot:#9a9a9a"><i></i>Daily Loops <span class="here">· here</span></a><a href="/AniLoop/" role="menuitem" style="--dot:#e5223f"><i></i>AniLoop</a><a href="/GameLoop/" role="menuitem" style="--dot:#39a0ff"><i></i>GameLoop</a><a href="/ToonLoop/" role="menuitem" style="--dot:#ffa23a"><i></i>ToonLoop</a><a href="#loops" role="menuitem" class="soon">+ more soon</a></div></div>
-<span style="flex:1"></span>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<header>
+<div class="header-inner">
+<div class="brandbox"><a href="./" class="d">DAILY<span class="acc">LOOPS</span></a><button type="button" class="loops-btn" aria-haspopup="true" aria-expanded="false" aria-controls="loops-menu" aria-label="Switch Loop" title="Switch Loop"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="loops-menu" id="loops-menu" role="menu" hidden><a href="./" role="menuitem" class="on" style="--dot:#9a9a9a"><i></i>Daily Loops <span class="here">· here</span></a><a href="/AniLoop/" role="menuitem" style="--dot:#e5223f"><i></i>AniLoop</a><a href="/GameLoop/" role="menuitem" style="--dot:#39a0ff"><i></i>GameLoop</a><a href="/ToonLoop/" role="menuitem" style="--dot:#ffa23a"><i></i>ToonLoop</a><a href="#loops" role="menuitem" class="soon">+ more soon</a></div></div>
+<div class="actions">
 <button type="button" class="chip search-btn" data-search aria-label="Search titles" title="Search titles (/)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
 <button type="button" class="chip" id="mode" style="font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:transparent;cursor:pointer;min-height:36px" title="Dark → Colour"></button>
-<a href="/AniLoop/#account" class="btn" id="account" style="font-size:17px;padding:8px 18px;min-height:40px">Sign in</a>
+<a href="/AniLoop/#account" class="btn" id="account">Sign in</a>
+</div>
 </div>
 </header>
+<div class="layout">
 <section class="hero" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center">
 <div style="display:flex;flex-direction:column;gap:16px">
 <span class="lbl">Today · <span id="date"></span></span>
@@ -264,7 +270,7 @@ kbd{padding:0 6px;border:1px solid var(--line);border-radius:5px;font:inherit;fo
 const LOOPS = [
   {id: 'aniloop', name: 'AniLoop', url: '/AniLoop/', color: '#ff3b4e', logo: 'ANI<span class="acc">LOOP</span>', img: 'branding/chihiro.webp', pos: '43% center'},
   {id: 'gameloop', name: 'GameLoop', url: '/GameLoop/', color: '#39d0ff', logo: 'GAME<span class="acc">LOOP</span>', img: 'branding/celeste.webp', pos: 'center 64%'},
-  {id: 'toonloop', name: 'ToonLoop', url: '/ToonLoop/', color: '#ffa23a', logo: 'Toon<span style="background:var(--accent);color:var(--accentFg);border-radius:10px;padding:0 6px;margin-left:2px">loop</span>', img: 'branding/alice.webp', pos: '90% center'},
+  {id: 'toonloop', name: 'ToonLoop', url: '/ToonLoop/', color: '#ffa23a', logo: 'TOON<span class="acc">LOOP</span>', img: 'branding/alice.webp', pos: '90% center'},
 ];
 const MAX = 100000;
 const $ = (s) => document.querySelector(s);
@@ -276,7 +282,7 @@ const progress = Object.fromEntries(LOOPS.map((l) => [l.id, {score: 0, finished:
 // mode: shared with the apps
 const MODES = ['dark', 'color'], LABEL = {dark: '☾ Dark', color: '◐ Colour'};
 const mode = () => (MODES.includes(localStorage.getItem('loop-design-mode')) ? localStorage.getItem('loop-design-mode') : 'dark');
-function paintMode() { $('#root').className = mode(); $('#mode').textContent = LABEL[mode()]; }
+function paintMode() { $('#root').className = mode(); const [icon, label] = LABEL[mode()].split(' '); $('#mode').innerHTML = icon + '<span> ' + label + '</span>'; $('#mode').setAttribute('aria-label', 'Theme: ' + label); }
 $('#mode').addEventListener('click', () => { localStorage.setItem('loop-design-mode', MODES[(MODES.indexOf(mode()) + 1) % MODES.length]); paintMode(); });
 paintMode();
 // Loop menu next to the name
