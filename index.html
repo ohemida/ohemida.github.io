@@ -279,11 +279,15 @@ const fmt = (n) => Number(n).toLocaleString('en');
 const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const progress = Object.fromEntries(LOOPS.map((l) => [l.id, {score: 0, finished: false}]));
 
-// mode: shared with the apps
+// mode: each Loop keeps its own; the old shared 'loop-design-mode' is read once as the start value
 const MODES = ['dark', 'color'], LABEL = {dark: '☾ Dark', color: '◐ Colour'};
-const mode = () => (MODES.includes(localStorage.getItem('loop-design-mode')) ? localStorage.getItem('loop-design-mode') : 'dark');
+const MODE_KEY = 'loop-design-mode:dailyloops';
+const store = {get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
+if (store.get(MODE_KEY) == null && MODES.includes(store.get('loop-design-mode'))) store.set(MODE_KEY, store.get('loop-design-mode'));
+const mode = () => (MODES.includes(store.get(MODE_KEY)) ? store.get(MODE_KEY) : 'dark');
 function paintMode() { $('#root').className = mode(); const [icon, label] = LABEL[mode()].split(' '); $('#mode').innerHTML = icon + '<span> ' + label + '</span>'; $('#mode').setAttribute('aria-label', 'Theme: ' + label); }
-$('#mode').addEventListener('click', () => { localStorage.setItem('loop-design-mode', MODES[(MODES.indexOf(mode()) + 1) % MODES.length]); paintMode(); });
+$('#mode').addEventListener('click', () => { store.set(MODE_KEY, MODES[(MODES.indexOf(mode()) + 1) % MODES.length]); paintMode(); });
+addEventListener('storage', (e) => { if (e.key === MODE_KEY || e.key === null) paintMode(); });
 paintMode();
 // Loop menu next to the name
 const loopsBtn = $('.loops-btn'), loopsMenu = $('#loops-menu');
