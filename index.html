@@ -89,9 +89,11 @@ a{color:inherit}a:hover{opacity:.9}
 .s-toonloop .acc{color:var(--accent)}.s-toonloop .acc2{color:var(--acc2)}
 .dark .s-geoloop{--fg:#effff9;--muted:#a9c5bd;--surface:#101e21;--line:#316c5e;--accent:#49e5ac;--accentFg:#06261e}
 .color .s-geoloop{--fg:#f0fff9;--muted:#ade2cd;--surface:#094236;--line:#419981;--accent:#75ffd0;--accentFg:#063024}
+.s-geoloop{font-family:Rubik,system-ui,sans-serif;color:var(--fg)}
+.s-geoloop .d{font-family:'Dela Gothic One',sans-serif;font-weight:400;text-transform:none;letter-spacing:0}
 .s-geoloop .card{border:2px solid var(--accent);border-radius:16px}
 .s-geoloop .acc{color:var(--accent)}
-.s-geoloop .btn{border-radius:12px}
+.s-geoloop .btn{border-radius:12px;background:var(--accent);color:var(--accentFg);font-family:'Dela Gothic One',sans-serif;font-weight:400;text-transform:none;letter-spacing:0}
 .s-geoloop .bw{filter:grayscale(.85);opacity:.8}
 .s-geoloop .hv:hover .bw,.s-geoloop .hv:focus-visible .bw{filter:none;opacity:1}
 /* a cover showing the theme picked in that Loop's Shop: accent-coloured text uses the theme's ink */
@@ -183,6 +185,8 @@ html{scroll-padding-top:86px}
  .layout h2.d{font-size:clamp(22px,6.4vw,30px)!important}
 }
 @media(prefers-reduced-motion:reduce){.bw{transition:none}}
+::view-transition {pointer-events:none}
+::view-transition-group(root),::view-transition-image-pair(root) {animation:none}
 ::view-transition-old(root),::view-transition-new(root) {animation:none;mix-blend-mode:normal}
 ::view-transition-new(root) {z-index:1}
 </style>
@@ -293,6 +297,6 @@ html{scroll-padding-top:86px}
 </div>
 </div>
 <script type="module" src="search.js?v=main-v5"></script>
-<script type="module" src="hub.js?v=2"></script>
+<script type="module" src="hub.js?v=3"></script>
 </body>
 </html>

@@ -17,7 +17,8 @@ const MODES = ['dark', 'color'], LABEL = {dark: '☾ Dark', color: '◐ Colour'}
 const MODE_KEY = 'loop-design-mode:dailyloops';
 const store = {get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
 if (store.get(MODE_KEY) == null && MODES.includes(store.get('loop-design-mode'))) store.set(MODE_KEY, store.get('loop-design-mode'));
-const mode = () => (MODES.includes(store.get(MODE_KEY)) ? store.get(MODE_KEY) : 'dark');
+let requestedMode = store.get(MODE_KEY);
+const mode = () => MODES.includes(requestedMode) ? requestedMode : 'dark';
 
 // Each cover wears the theme picked in that Loop's Shop → Appearance (same origin, so same localStorage).
 // Colours come from /<Loop>/assets/theme-tokens.json; anything missing or broken leaves the default cover.
@@ -62,31 +63,64 @@ addEventListener('storage', (e) => {
 });
 
 function paintMode() { paintLooks(); $('#root').className = mode(); const [icon, label] = LABEL[mode()].split(' '); $('#mode').innerHTML = icon + '<span> ' + label + '</span>'; $('#mode').setAttribute('aria-label', 'Theme: ' + label); }
-// Reveal the next paint from the control, with an uneven ink edge that clears every corner.
+// A native two-keyframe clip avoids rebuilding an irregular path on every frame.
+let activeInk;
 function inkTransition(origin, change) {
-  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change();
+  if (activeInk) {
+    // The running reveal shows the live page, so apply this click under it. Cancelling it here crashed Chromium.
+    return activeInk.updateCallbackDone.then(change, change);
+  }
+  if (!document.startViewTransition || !window.KeyframeEffect ||
+      !('pseudoElement' in KeyframeEffect.prototype) || matchMedia('(prefers-reduced-motion: reduce)').matches)
+    return change();
   const rect = origin?.getBoundingClientRect?.();
-  const x = rect ? rect.left + rect.width/2 : origin?.clientX || innerWidth/2;
-  const y = rect ? rect.top + rect.height/2 : origin?.clientY || innerHeight/2;
-  const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y)) * 1.24;
-  const edge = (r, phase) => 'polygon(' + Array.from({length:160}, (_,i) => {
-    const t = i*Math.PI/80;
-    const d = r * (1 + .07*Math.sin(5*t+phase) + .05*Math.cos(9*t-phase) + .035*Math.sin(17*t+phase));
-    return `${x + d*Math.cos(t)}px ${y + d*Math.sin(t)}px`;
-  }).join(',') + ')';
-  const transition = document.startViewTransition(change);
+  const x = rect ? rect.left + rect.width / 2 : origin?.clientX ?? innerWidth / 2;
+  const y = rect ? rect.top + rect.height / 2 : origin?.clientY ?? innerHeight / 2;
+  const radius = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 1;
+  const circle = r => `circle(${r}px at ${x}px ${y}px)`;
+  let transition;
+  try {
+    transition = document.startViewTransition(change);
+  } catch {
+    return change();
+  }
+  activeInk = transition;
+  // Some engines send taps on a live snapshot to <html>. Forward only taps on theme controls.
+  const retap = event => {
+    if (!event.detail || event.target !== document.documentElement) return;
+    for (const button of document.querySelectorAll('#mode')) {
+      const r = button.getBoundingClientRect();
+      if (event.clientX >= r.left && event.clientX < r.right && event.clientY >= r.top && event.clientY < r.bottom) {
+        button.click();
+        return;
+      }
+    }
+  };
+  document.addEventListener('click', retap, true);
+  const release = () => {
+    document.removeEventListener('click', retap, true);
+    if (activeInk === transition) activeInk = null;
+  };
+  transition.finished.then(release, release);
   transition.ready.then(() => {
-    document.documentElement.animate([0,.18,.55,1].map((p) => ({clipPath:edge(radius*p, p*4), offset:p})),
-      {duration:680,easing:'cubic-bezier(.36,.06,.22,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
-  }).catch(() => {});
+    if (activeInk !== transition) return;
+    document.documentElement.animate({clipPath: [circle(0), circle(radius)]}, {
+      duration: 340, easing: 'cubic-bezier(.18,.62,.32,1)', pseudoElement: '::view-transition-new(root)',
+    });
+  }).catch(() => transition.skipTransition());
   return transition.updateCallbackDone;
 }
 $('#mode').addEventListener('click', (e) => {
-  const next = MODES[(MODES.indexOf(mode()) + 1) % MODES.length];
-  store.set(MODE_KEY, next);
+  requestedMode = MODES[(MODES.indexOf(mode()) + 1) % MODES.length];
+  store.set(MODE_KEY, requestedMode);
   inkTransition(e.detail ? e : e.currentTarget, paintMode);
 });
-addEventListener('storage', (e) => { if (e.key === MODE_KEY || e.key === null) paintMode(); });
+addEventListener('storage', (e) => {
+  if (e.key === MODE_KEY || e.key === null) {
+    requestedMode = e.newValue;
+    paintMode();
+  }
+});
 paintMode();
 // Loop menu next to the name
 const loopsBtn = $('.loops-btn'), loopsMenu = $('#loops-menu');
