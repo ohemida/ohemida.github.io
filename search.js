@@ -22,7 +22,7 @@ const fold = (s) =>
     .trim();
 
 function load() {
-  loading ||= fetch('search.json?v=4')
+  loading ||= fetch('search.json?v=5')
     .then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.json();
@@ -90,7 +90,7 @@ function render() {
     const info = LOOP_INFO[item.loop];
     if (!info) continue;
     const a = el('a', 'result');
-    a.href = info.href;
+    a.href = item.loop === 'GeoLoop' ? info.href + '#library?q=' + encodeURIComponent(item.title) : info.href;
     a.style.setProperty('--accent', info.accent);
     const text = el('span', 'result-text');
     text.append(el('strong', null, item.title));
