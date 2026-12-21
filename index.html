@@ -5,14 +5,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://adxwsbaztwgjzvynobad.supabase.co; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f0f10">
-<title>Daily Loops · Daily guessing games for anime, video games and cartoons</title>
-<meta name="description" content="Three free daily guessing games: AniLoop, GameLoop and ToonLoop. A new quiz every day, streaks, ranked duels and one account for all of them. No ads, no tracking.">
+<title>Daily Loops · Daily guessing games for anime, games, cartoons and geography</title>
+<meta name="description" content="Play AniLoop, GameLoop, ToonLoop and GeoLoop for free. A new quiz every day, streaks, ranked duels and one account for all of them. No ads, no tracking.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dailyloops.net/">
 <link rel="canonical" href="https://dailyloops.net/">
 <meta property="og:site_name" content="Daily Loops">
-<meta property="og:title" content="Daily Loops · Guess anime, games and cartoons every day">
-<meta property="og:description" content="Three free daily guessing games with streaks, ranked duels and one shared account. No ads, no tracking.">
+<meta property="og:title" content="Daily Loops · Guess anime, games, cartoons and countries every day">
+<meta property="og:description" content="Four free daily guessing games with streaks, ranked duels and one shared account. No ads, no tracking.">
 <meta property="og:image" content="https://dailyloops.net/branding/dailyloops-pfp-1024.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="branding/dailyloops-pfp.svg" type="image/svg+xml">
@@ -87,11 +87,18 @@ a{color:inherit}a:hover{opacity:.9}
 .s-toonloop .scan{display:none}
 .s-toonloop .frm:before,.s-toonloop .frm:after{display:none}
 .s-toonloop .acc{color:var(--accent)}.s-toonloop .acc2{color:var(--acc2)}
+.dark .s-geoloop{--fg:#effff9;--muted:#a9c5bd;--surface:#101e21;--line:#316c5e;--accent:#49e5ac;--accentFg:#06261e}
+.color .s-geoloop{--fg:#f0fff9;--muted:#ade2cd;--surface:#094236;--line:#419981;--accent:#75ffd0;--accentFg:#063024}
+.s-geoloop .card{border:2px solid var(--accent);border-radius:16px}
+.s-geoloop .acc{color:var(--accent)}
+.s-geoloop .btn{border-radius:12px}
+.s-geoloop .bw{filter:grayscale(.85);opacity:.8}
+.s-geoloop .hv:hover .bw,.s-geoloop .hv:focus-visible .bw{filter:none;opacity:1}
 /* a cover showing the theme picked in that Loop's Shop: accent-coloured text uses the theme's ink */
 [data-look] .acc{color:var(--accentInk)}
 
 .dseg{flex:1;background:color-mix(in srgb,var(--fg) 15%,transparent);border-radius:99px}
-.dseg.done{background:var(--accent)}
+.dseg.done{background:var(--segment)}
 .bar{height:6px;background:color-mix(in srgb,var(--fg) 15%,transparent);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent)}
 .beta-note{font-size:13px;color:var(--muted)}
@@ -150,11 +157,13 @@ header{position:sticky;top:0;z-index:60;background:var(--bg)}
 html{scroll-padding-top:86px}
 @media(max-width:820px){.brandbox>a{font-size:24px}}
 @media(max-width:600px){
- .layout{padding-inline:14px}
+ .layout{padding:18px 14px 36px;gap:22px}
+ .hero{gap:20px!important}
  .header-inner{min-height:60px;padding-inline:14px}
  .header-inner::after{inset-inline:14px}
  .brandbox>a{font-size:20px}
  .actions{gap:5px}
+ .actions #mode,.search-btn{min-width:32px;justify-content:center}
  .actions .chip{padding-inline:6px}
  .actions #account{padding:6px 9px;font-size:14px;min-height:36px}
  #mode span{display:none}
@@ -162,17 +171,31 @@ html{scroll-padding-top:86px}
 @media(max-width:365px){.layout,.header-inner{padding-inline:8px}.brandbox>a{font-size:16px}.actions{gap:3px}}
 @media (max-width:600px){.search-btn kbd{display:none}}
 @media (max-width:820px){.hero{grid-template-columns:1fr!important}.hero h1{font-size:52px!important}}
+@media(min-width:821px){.hero h1{font-size:min(6.25vw,76px)!important}}
+#status:empty{display:none}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1140px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ #cards{grid-template-columns:minmax(0,1fr)}
+ #loops>div:first-child{flex-wrap:wrap;gap:6px}
+ .hero h1{font-size:clamp(36px,11.8vw,52px)!important}
+ #next{padding:10px 16px;font-size:clamp(14px,4.6vw,20px)}
+ .layout h2.d{font-size:clamp(22px,6.4vw,30px)!important}
+}
+@media(prefers-reduced-motion:reduce){.bw{transition:none}}
+::view-transition-old(root),::view-transition-new(root) {animation:none;mix-blend-mode:normal}
+::view-transition-new(root) {z-index:1}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Daily Loops", "url": "https://dailyloops.net/", "inLanguage": "en"}, {"@type": "ItemList", "name": "Daily Loops games", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://dailyloops.net/AniLoop/", "name": "AniLoop · daily anime quiz"}, {"@type": "ListItem", "position": 2, "url": "https://dailyloops.net/GameLoop/", "name": "GameLoop · daily video game quiz"}, {"@type": "ListItem", "position": 3, "url": "https://dailyloops.net/ToonLoop/", "name": "ToonLoop · daily cartoon quiz"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Daily Loops", "url": "https://dailyloops.net/", "inLanguage": "en"}, {"@type": "ItemList", "name": "Daily Loops games", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://dailyloops.net/AniLoop/", "name": "AniLoop · daily anime quiz"}, {"@type": "ListItem", "position": 2, "url": "https://dailyloops.net/GameLoop/", "name": "GameLoop · daily video game quiz"}, {"@type": "ListItem", "position": 3, "url": "https://dailyloops.net/ToonLoop/", "name": "ToonLoop · daily cartoon quiz"}, {"@type": "ListItem", "position": 4, "url": "https://dailyloops.net/GeoLoop/", "name": "GeoLoop · daily geography quiz"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#loops">Skip to the games</a>
 <div id="root" class="dark">
 <div class="s-hub root" style="min-height:100vh;background-color:var(--bg);font-size:17px;line-height:1.5">
-<dialog id="search" class="search" aria-label="Search titles">
+<dialog id="search" class="search" aria-label="Search titles and countries">
   <div class="search-bar">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <input type="search" placeholder="Search an anime, game or cartoon" aria-label="Title" autocomplete="off" spellcheck="false">
+    <input type="search" placeholder="Find a title or country" aria-label="Title or country" autocomplete="off" spellcheck="false">
     <button type="button" class="search-close" aria-label="Close search">Esc</button>
   </div>
   <p id="search-status" class="search-status" role="status"></p>
@@ -180,9 +203,9 @@ html{scroll-padding-top:86px}
 </dialog>
 <header>
 <div class="header-inner">
-<div class="brandbox"><a href="./" class="d">DAILY<span class="acc">LOOPS</span></a><button type="button" class="loops-btn" aria-haspopup="true" aria-expanded="false" aria-controls="loops-menu" aria-label="Switch Loop" title="Switch Loop"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="loops-menu" id="loops-menu" role="menu" hidden><a href="./" role="menuitem" class="on" style="--dot:#9a9a9a"><i></i>Daily Loops <span class="here">· here</span></a><a href="/AniLoop/" role="menuitem" style="--dot:#e5223f"><i></i>AniLoop</a><a href="/GameLoop/" role="menuitem" style="--dot:#39a0ff"><i></i>GameLoop</a><a href="/ToonLoop/" role="menuitem" style="--dot:#ffa23a"><i></i>ToonLoop</a><a href="#loops" role="menuitem" class="soon">+ more soon</a></div></div>
+<div class="brandbox"><a href="./" class="d">DAILY<span class="acc">LOOPS</span></a><button type="button" class="loops-btn" aria-haspopup="true" aria-expanded="false" aria-controls="loops-menu" aria-label="Switch Loop" title="Switch Loop"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="loops-menu" id="loops-menu" role="menu" hidden><a href="./" role="menuitem" class="on" style="--dot:#9a9a9a"><i></i>Daily Loops <span class="here">· here</span></a><a href="#loops" role="menuitem" class="soon">+ more soon</a></div></div>
 <div class="actions">
-<button type="button" class="chip search-btn" data-search aria-label="Search titles" title="Search titles (/)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
+<button type="button" class="chip search-btn" data-search aria-label="Search titles and countries" title="Search titles and countries (/)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
 <button type="button" class="chip" id="mode" style="font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:transparent;cursor:pointer;min-height:36px" title="Dark → Colour"></button>
 <a href="/AniLoop/#account" class="btn" id="account">Sign in</a>
 </div>
@@ -193,7 +216,7 @@ html{scroll-padding-top:86px}
 <div style="display:flex;flex-direction:column;gap:16px">
 <span class="lbl">Today · <span id="date"></span></span>
 <h1 class="d" style="margin:0;font-size:76px;line-height:1">Daily loops.<br><span class="acc">Pick</span> <span class="acc2">one.</span></h1>
-<p style="margin:0;font-size:18px;color:var(--muted);max-width:42ch">Every loop has a new Daily: five categories, up to 100,000 points. One account, one set of Loop Shards.</p>
+<p style="margin:0;font-size:18px;color:var(--muted);max-width:42ch">A fresh quiz in every Loop, every day. Score up to 100,000 points per quiz. One login works for all four games.</p>
 </div>
 <div class="card frm" style="clip-path:none;padding:22px;display:flex;flex-direction:column;gap:16px;overflow:visible">
 <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="d" style="font-size:24px">Today</span><span class="lbl">Resets in <span id="reset-time">--:--:--</span></span></div>
@@ -209,14 +232,14 @@ html{scroll-padding-top:86px}
 </section>
 <section id="loops" style="display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="d" style="margin:0;font-size:30px">Select loop</h2><span class="lbl"><span data-v="total">0</span> loops · more soon</span></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px" id="cards"></div>
+<div id="cards"></div>
 </section>
 <section id="how" style="display:flex;flex-direction:column;gap:14px">
 <h2 class="d" style="margin:0;font-size:30px">How the Daily works</h2>
 <div class="steps">
-<div class="card"><h3 class="d">Play five categories</h3><p>Everyone gets the same clues. Compare scores with friends or play as a guest. Each game resets at midnight UTC.</p></div>
-<div class="card"><h3 class="d">Earn 100 Loop Shards</h3><p>Finish all five categories to earn 100 shards and extend your streak. Every score counts, even zero.</p></div>
-<div class="card"><h3 class="d">Try the optional bonus</h3><p>Sign in to earn up to 150 extra shards. You can skip the bonus and keep your streak and Daily score.</p></div>
+<div class="card"><h3 class="d">Choose a Loop</h3><p>Everyone gets the same clues. Compare scores with friends or play as a guest. Each game resets at midnight UTC.</p></div>
+<div class="card"><h3 class="d">Earn 100 Loop Shards</h3><p>Finish every category in a Daily to earn 100 shards and extend your streak. Every score counts, even zero.</p></div>
+<div class="card"><h3 class="d">Try a bonus</h3><p>In AniLoop, GameLoop and ToonLoop, sign in for a bonus worth up to 150 extra shards. You can skip the bonus and keep your streak and Daily score.</p></div>
 </div>
 </section>
 <section id="faq" style="display:flex;flex-direction:column;gap:14px">
@@ -224,7 +247,7 @@ html{scroll-padding-top:86px}
 <div class="faq">
       <details class="card">
         <summary>Is Daily Loops free?</summary>
-        <p>Yes. All three games are free, non-commercial hobby projects. There are no ads and nothing to buy. Loop Shards are earned only by playing.</p>
+        <p>Yes. All four games are free, non-commercial hobby projects. There are no ads and nothing to buy. Loop Shards are earned only by playing.</p>
       </details>
       <details class="card">
         <summary>Do I need an account?</summary>
@@ -235,8 +258,8 @@ html{scroll-padding-top:86px}
         <p>Every day at midnight UTC. With an account you get one scored attempt per day in each game.</p>
       </details>
       <details class="card">
-        <summary>Can I use one account for all three games?</summary>
-        <p>Yes. AniLoop, GameLoop and ToonLoop share one login. Each game keeps its own streak, scores and cosmetics.</p>
+        <summary>Can I use one account for all four games?</summary>
+        <p>Yes. AniLoop, GameLoop, ToonLoop and GeoLoop share one login. Each game keeps its own scores and streak.</p>
       </details>
       <details class="card">
         <summary>What can I do with Loop Shards?</summary>
@@ -248,13 +271,13 @@ html{scroll-padding-top:86px}
       </details>
       <details class="card">
         <summary>I found a bug or a wrong answer.</summary>
-        <p>Every game has a report button. You can also email <a href="mailto:contact@dailyloops.net">contact@dailyloops.net</a>.</p>
+        <p>Email <a href="mailto:contact@dailyloops.net">contact@dailyloops.net</a>.</p>
       </details>
     </div>
 </section>
 <footer class="foot">
 <div><a href="./" class="d" style="font-size:24px;text-decoration:none;line-height:1">DAILY<span class="acc">LOOPS</span></a><p>Free daily guessing games. A non-commercial hobby project from Vienna.</p></div>
-<nav aria-label="Games"><h2 class="lbl">Games</h2><a href="AniLoop/">AniLoop</a><a href="GameLoop/">GameLoop</a><a href="ToonLoop/">ToonLoop</a></nav>
+<nav aria-label="Games"><h2 class="lbl">Games</h2><a href="AniLoop/">AniLoop</a><a href="GameLoop/">GameLoop</a><a href="ToonLoop/">ToonLoop</a><a href="GeoLoop/">GeoLoop</a></nav>
 <nav aria-label="Legal"><h2 class="lbl">Legal</h2><a href="legal.html">Legal notice</a><a href="privacy.html">Privacy policy</a><a href="mailto:contact@dailyloops.net">Contact</a></nav>
 </footer>
 <details class="credits">
@@ -262,13 +285,14 @@ html{scroll-padding-top:86px}
     <p>AniLoop · <a href="https://www.ghibli.jp/works/chihiro/">Spirited Away</a> · Film still © 2001 Hayao Miyazaki/Studio Ghibli, NDDTM.</p>
     <p>GameLoop · <a href="https://commons.wikimedia.org/wiki/File:Celeste_box_art_textless.png">Celeste cover art</a> by Maddy Makes Games. Original and cropped version licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     <p>ToonLoop · <a href="https://commons.wikimedia.org/wiki/File:John_Tenniel_-_Illustration_from_The_Nursery_Alice_(1890)_-_c06543_08.jpg">The Nursery Alice</a> (1890), illustrated by John Tenniel. Public domain.</p>
+    <p>GeoLoop · Globe illustration by Daily Loops, with map data from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
     <p>Images are optimized for the web and displayed with responsive cropping and a gradient overlay.</p>
   </details>
 <p class="copy">© 2026 Daily Loops. Names, images and music shown in the games belong to their respective owners.</p>
 </div>
 </div>
 </div>
-<script type="module" src="search.js?v=main-v3"></script>
-<script type="module" src="hub.js?v=1"></script>
+<script type="module" src="search.js?v=main-v4"></script>
+<script type="module" src="hub.js?v=2"></script>
 </body>
 </html>

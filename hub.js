@@ -1,15 +1,15 @@
 // Daily Loops hub: stats, theme covers and sign-in state (moved out of index.html for the Content-Security-Policy).
-// THE loop list: add a loop here and the switcher, the Today panel and the cards pick it up.
+// Source of truth for the Today panel, Loop switcher and cards.
 const LOOPS = [
   {id: 'aniloop', name: 'AniLoop', url: '/AniLoop/', color: '#ff3b4e', logo: 'ANI<span class="acc">LOOP</span>', img: 'branding/chihiro.webp', pos: '43% center'},
   {id: 'gameloop', name: 'GameLoop', url: '/GameLoop/', color: '#39d0ff', logo: 'GAME<span class="acc">LOOP</span>', img: 'branding/celeste.webp', pos: 'center 64%'},
   {id: 'toonloop', name: 'ToonLoop', url: '/ToonLoop/', color: '#ffa23a', logo: 'TOON<span class="acc">LOOP</span>', img: 'branding/alice.webp', pos: '90% center'},
+  {id: 'geoloop', name: 'GeoLoop', url: '/GeoLoop/', color: '#49e5ac', logo: 'GEO<span class="acc">LOOP</span>', img: 'branding/geoloop.svg', pos: 'center center'},
 ];
 const MAX = 100000;
 const $ = (s) => document.querySelector(s);
 const setAll = (k, v) => document.querySelectorAll('[data-v="' + k + '"]').forEach((n) => (n.textContent = v));
 const fmt = (n) => Number(n).toLocaleString('en');
-const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const progress = Object.fromEntries(LOOPS.map((l) => [l.id, {score: 0, finished: false}]));
 
 // mode: each Loop keeps its own; the old shared 'loop-design-mode' is read once as the start value
@@ -62,16 +62,47 @@ addEventListener('storage', (e) => {
 });
 
 function paintMode() { paintLooks(); $('#root').className = mode(); const [icon, label] = LABEL[mode()].split(' '); $('#mode').innerHTML = icon + '<span> ' + label + '</span>'; $('#mode').setAttribute('aria-label', 'Theme: ' + label); }
-$('#mode').addEventListener('click', () => { store.set(MODE_KEY, MODES[(MODES.indexOf(mode()) + 1) % MODES.length]); paintMode(); });
+// Reveal the next paint from the control, with an uneven ink edge that clears every corner.
+function inkTransition(origin, change) {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change();
+  const rect = origin?.getBoundingClientRect?.();
+  const x = rect ? rect.left + rect.width/2 : origin?.clientX || innerWidth/2;
+  const y = rect ? rect.top + rect.height/2 : origin?.clientY || innerHeight/2;
+  const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y)) * 1.24;
+  const edge = (r, phase) => 'polygon(' + Array.from({length:160}, (_,i) => {
+    const t = i*Math.PI/80;
+    const d = r * (1 + .07*Math.sin(5*t+phase) + .05*Math.cos(9*t-phase) + .035*Math.sin(17*t+phase));
+    return `${x + d*Math.cos(t)}px ${y + d*Math.sin(t)}px`;
+  }).join(',') + ')';
+  const transition = document.startViewTransition(change);
+  transition.ready.then(() => {
+    document.documentElement.animate([0,.18,.55,1].map((p) => ({clipPath:edge(radius*p, p*4), offset:p})),
+      {duration:680,easing:'cubic-bezier(.36,.06,.22,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
+  }).catch(() => {});
+  return transition.updateCallbackDone;
+}
+$('#mode').addEventListener('click', (e) => {
+  const next = MODES[(MODES.indexOf(mode()) + 1) % MODES.length];
+  store.set(MODE_KEY, next);
+  inkTransition(e.detail ? e : e.currentTarget, paintMode);
+});
 addEventListener('storage', (e) => { if (e.key === MODE_KEY || e.key === null) paintMode(); });
 paintMode();
 // Loop menu next to the name
 const loopsBtn = $('.loops-btn'), loopsMenu = $('#loops-menu');
+for (const loop of LOOPS) {
+  const link = document.createElement('a');
+  link.href = loop.url;
+  link.setAttribute('role', 'menuitem');
+  link.style.setProperty('--dot', loop.color);
+  link.append(document.createElement('i'), loop.name);
+  loopsMenu.insertBefore(link, loopsMenu.querySelector('.soon'));
+}
 loopsBtn.addEventListener('click', (e) => { e.stopPropagation(); loopsMenu.hidden = !loopsMenu.hidden; loopsBtn.setAttribute('aria-expanded', String(!loopsMenu.hidden)); });
 document.addEventListener('click', (e) => { if (!loopsMenu.hidden && !e.target.closest('#loops-menu')) { loopsMenu.hidden = true; loopsBtn.setAttribute('aria-expanded', 'false'); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !loopsMenu.hidden) { loopsMenu.hidden = true; loopsBtn.setAttribute('aria-expanded', 'false'); loopsBtn.focus(); } });
 
-$('#segments').innerHTML = LOOPS.map((l) => '<span class="dseg" data-seg="' + l.id + '" title="' + l.name + '"></span>').join('');
+$('#segments').innerHTML = LOOPS.map((l) => '<span class="dseg" style="--segment:' + l.color + '" data-seg="' + l.id + '" title="' + l.name + '"></span>').join('');
 await loadLooks(800);
 $('#cards').innerHTML = LOOPS.map((l, i) => '<div class="s-' + l.id + '" style="display:contents"><a href="' + l.url + '" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:360px">'
   // The picture fills the whole card and fades out toward the text; AniLoop's dots cover the whole card.
@@ -80,8 +111,7 @@ $('#cards').innerHTML = LOOPS.map((l, i) => '<div class="s-' + l.id + '" style="
   + '<span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 0' + (i + 1) + '</span>'
   + '<div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">' + l.logo + '</div>'
   + '<div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="' + l.id + '">0 / 100,000</span></div><div class="bar"><i data-bar="' + l.id + '" style="width:0"></i></div>'
-  + '<span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="' + l.id + '">▶ Play</span></div></a></div>').join('')
-  + '<div class="card" style="border:2px dashed var(--muted);background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:340px;text-align:center"><span class="d" style="font-size:44px;color:var(--muted)">+</span><span class="d" style="font-size:22px">Next loop</span><span class="lbl">Coming soon</span></div>';
+  + '<span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="' + l.id + '">▶ Play</span></div></a></div>').join('');
 paintLooks();
 setAll('total', LOOPS.length);
 
@@ -101,8 +131,7 @@ function paintProgress() {
   $('#next-label').textContent = next ? '▶ Next: ' + next.name : '✓ All Dailies done';
 }
 function tick() {
-  const now = new Date(), end = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
-  const s = Math.max(0, Math.floor((end - now) / 1000));
+  const now = new Date();
   $('#date').textContent = now.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC'}).toUpperCase();
 }
 tick(); setInterval(tick, 1000); paintProgress();
@@ -117,6 +146,7 @@ try {
   signedIn = !!account?.user;
   if (account?.user) {
     $('#account').textContent = account.user.username;
+    $('#account').title = account.user.username;
     const base = runtimeConfig.supabaseUrl.replace(/\/$/, '');
     const call = (fn, p) => fetch(base + '/functions/v1/' + fn, {method: 'POST', headers: {apikey: runtimeConfig.publishableKey, Authorization: 'Bearer ' + cloud.accessToken, 'Content-Type': 'application/json'}, body: JSON.stringify({path: p, method: 'GET'})}).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const [rewards, ...dailies] = await Promise.all([cloud.api('/api/rewards').catch(() => null), ...LOOPS.map((l) => call(l.id, '/api/daily'))]);

@@ -1,8 +1,9 @@
-// Title search across all three loops. The index (search.json) loads on first open.
+// Title search across all loops. The index (search.json) loads on first open.
 const LOOP_INFO = {
   AniLoop: {href: 'AniLoop/', accent: '#e5223f'},
   GameLoop: {href: 'GameLoop/', accent: '#2f80ed'},
   ToonLoop: {href: 'ToonLoop/', accent: '#e8870e'},
+  GeoLoop: {href: 'GeoLoop/', accent: '#49e5ac'},
 };
 const MAX = 30;
 const dialog = document.querySelector('#search');
@@ -21,7 +22,7 @@ const fold = (s) =>
     .trim();
 
 function load() {
-  loading ||= fetch('search.json')
+  loading ||= fetch('search.json?v=4')
     .then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.json();
@@ -68,7 +69,7 @@ function render() {
   const q = fold(input.value);
   list.replaceChildren();
   if (!q) {
-    status.textContent = index ? `Search ${index.length.toLocaleString('en')} anime, games and cartoons.` : 'Loading…';
+    status.textContent = index ? `Search ${index.length.toLocaleString('en')} anime, games, cartoons and countries.` : 'Loading…';
     return;
   }
   if (!index) {
@@ -87,13 +88,14 @@ function render() {
     : 'Not in any loop yet.';
   for (const [, item] of hits.slice(0, MAX)) {
     const info = LOOP_INFO[item.loop];
+    if (!info) continue;
     const a = el('a', 'result');
     a.href = info.href;
     a.style.setProperty('--accent', info.accent);
     const text = el('span', 'result-text');
     text.append(el('strong', null, item.title));
-    const alias = item.aliases.find((x) => x !== item.title);
-    const meta = [alias, item.year].filter(Boolean).join(' · ');
+    const alias = item.loop === 'GeoLoop' ? item.aliases[0] : item.aliases.find((x) => x !== item.title);
+    const meta = item.loop === 'GeoLoop' && alias ? 'Capital · ' + alias : [alias, item.year].filter(Boolean).join(' · ');
     if (meta) text.append(el('small', null, meta));
     a.append(text, el('span', 'result-loop', item.loop));
     const li = el('li');
