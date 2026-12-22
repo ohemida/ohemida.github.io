@@ -66,27 +66,28 @@ addEventListener('storage', (e) => {
 function paintMode() { paintLooks(); $('#root').className = mode(); const [icon, label] = LABEL[mode()].split(' '); $('#mode').innerHTML = icon + '<span> ' + label + '</span>'; $('#mode').setAttribute('aria-label', 'Theme: ' + label); }
 /** Ink outlines with matching points, so the browser can blend them natively without rebuilding a path per frame. */
 function inkFrames(x, y, reach) {
-  const POINTS = 280, DROP = 18, TURN = Math.PI * 2, random = (a, b) => a + Math.random() * (b - a);
+  const POINTS = 64, DROP = 8, SAMPLES = 160, TURN = Math.PI * 2, random = (a, b) => a + Math.random() * (b - a);
   // The control often sits in a corner. Spend the detail on directions that have page in front of them.
-  const room = Array.from({length: 720}, (_, i) => {
-    const c = Math.cos((i / 720) * TURN), d = Math.sin((i / 720) * TURN);
+  const room = Array.from({length: SAMPLES}, (_, i) => {
+    const c = Math.cos((i / SAMPLES) * TURN), d = Math.sin((i / SAMPLES) * TURN);
     return Math.min(c > 0 ? (innerWidth - x) / c : c < 0 ? -x / c : Infinity, d > 0 ? (innerHeight - y) / d : d < 0 ? -y / d : Infinity) + reach * 0.06;
   });
   const sum = room.reduce((a, b) => a + b, 0), angles = [];
-  for (let i = 0, seen = 0; i < 720; i++) {
+  for (let i = 0, seen = 0; i < SAMPLES; i++) {
     seen += room[i] / sum;
-    while (angles.length < POINTS && angles.length / POINTS < seen) angles.push((i / 720) * TURN + (angles.length % 5) * 1e-4);
+    while (angles.length < POINTS && angles.length / POINTS < seen) angles.push((i / SAMPLES) * TURN + (angles.length % 5) * 1e-4);
   }
   angles.push(TURN);
   const toward = (share) => angles[Math.min(POINTS - 1, Math.floor(share * POINTS))];
   // Slow swells give the blot its shape. Fingers run ahead of it and droplets fly further still.
-  const waves = [2, 3, 5, 8, 13, 21].map((n) => ({n, size: random(0.6, 1) * 0.26 / Math.sqrt(n), at: random(0, TURN), drift: random(-1.6, 1.6)}));
-  const fingers = Array.from({length: 13}, (_, i) => ({at: toward((i + random(0.1, 0.9)) / 13), width: random(0.035, 0.075), size: random(0.12, 0.5)}));
-  const drops = Array.from({length: 16}, (_, i) => ({at: toward((i + random(0, 1)) / 16), far: random(1.25, 1.75), size: random(0.008, 0.038), from: random(0.03, 0.5)}));
+  const waves = [2, 3, 5, 8].map((n) => ({n, size: random(0.6, 1) * 0.26 / Math.sqrt(n), at: random(0, TURN), drift: random(-1.6, 1.6)}));
+  const fingers = Array.from({length: 6}, (_, i) => ({at: toward((i + random(0.1, 0.9)) / 6), width: random(0.035, 0.075), size: random(0.12, 0.5)}));
+  const drops = Array.from({length: 5}, (_, i) => ({at: toward((i + random(0, 1)) / 5), far: random(1.25, 1.75), size: random(0.008, 0.038), from: random(0.03, 0.5)}));
   const point = (angle, r) => `${(x + Math.cos(angle) * r).toFixed(1)}px ${(y + Math.sin(angle) * r).toFixed(1)}px`;
-  const steps = [0, 0.1, 0.22, 0.36, 0.52, 0.7, 0.86, 1];
+  const order = [...drops].sort((a, b) => a.at - b.at);
+  const steps = [0, 0.28, 0.58, 0.82, 1];
   return steps.map((t) => {
-    const last = t === 1, body = reach * (0.02 + 0.98 * Math.pow(t, 1.5)) * (last ? 1.05 : 1);
+    const last = t === 1, body = reach * (0.02 + 0.98 * t) * (last ? 1.15 : 1);
     const edge = (angle) => {
       if (last) return body;
       let r = 1;
@@ -99,7 +100,6 @@ function inkFrames(x, y, reach) {
     };
     const outline = [];
     let next = 0;
-    const order = [...drops].sort((a, b) => a.at - b.at);
     for (let i = 0; i <= POINTS; i++) {
       const angle = angles[i];
       outline.push(point(angle, edge(angle)));
@@ -159,7 +159,7 @@ function inkTransition(origin, change) {
   transition.ready.then(() => {
     if (activeInk !== transition) return;
     document.documentElement.animate(inkFrames(x, y, radius), {
-      duration: 820, easing: 'cubic-bezier(.3,.4,.6,1)', pseudoElement: '::view-transition-new(root)',
+      duration: 250, easing: 'cubic-bezier(.23,1,.32,1)', pseudoElement: '::view-transition-new(root)',
     });
   }).catch(() => transition.skipTransition());
   return transition.updateCallbackDone;
