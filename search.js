@@ -4,6 +4,7 @@ const LOOP_INFO = {
   GameLoop: {href: 'GameLoop/', accent: '#2f80ed'},
   ToonLoop: {href: 'ToonLoop/', accent: '#e8870e'},
   GeoLoop: {href: 'GeoLoop/', accent: '#49e5ac'},
+  PokeLoop: {href: 'PokeLoop/', accent: '#b493ff'},
 };
 const MAX = 30;
 const dialog = document.querySelector('#search');
@@ -22,7 +23,7 @@ const fold = (s) =>
     .trim();
 
 function load() {
-  loading ||= fetch('search.json?v=5')
+  loading ||= fetch('search.json?v=6')
     .then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.json();

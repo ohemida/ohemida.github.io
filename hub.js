@@ -5,6 +5,7 @@ const LOOPS = [
   {id: 'gameloop', name: 'GameLoop', url: '/GameLoop/', color: '#39d0ff', logo: 'GAME<span class="acc">LOOP</span>', img: 'branding/celeste.webp', pos: 'center 64%'},
   {id: 'toonloop', name: 'ToonLoop', url: '/ToonLoop/', color: '#ffa23a', logo: 'TOON<span class="acc">LOOP</span>', img: 'branding/alice.webp', pos: '90% center'},
   {id: 'geoloop', name: 'GeoLoop', url: '/GeoLoop/', color: '#49e5ac', logo: 'GEO<span class="acc">LOOP</span>', img: 'branding/geoloop.svg', pos: 'center center'},
+  {id: 'pokeloop', name: 'PokeLoop', url: '/PokeLoop/', color: '#b493ff', logo: 'POKE<span class="acc">LOOP</span>', img: 'branding/pokeloop.svg', pos: 'center 60%'},
 ];
 const MAX = 100000;
 const $ = (s) => document.querySelector(s);
@@ -63,7 +64,61 @@ addEventListener('storage', (e) => {
 });
 
 function paintMode() { paintLooks(); $('#root').className = mode(); const [icon, label] = LABEL[mode()].split(' '); $('#mode').innerHTML = icon + '<span> ' + label + '</span>'; $('#mode').setAttribute('aria-label', 'Theme: ' + label); }
-// A native two-keyframe clip avoids rebuilding an irregular path on every frame.
+/** Ink outlines with matching points, so the browser can blend them natively without rebuilding a path per frame. */
+function inkFrames(x, y, reach) {
+  const POINTS = 280, DROP = 18, TURN = Math.PI * 2, random = (a, b) => a + Math.random() * (b - a);
+  // The control often sits in a corner. Spend the detail on directions that have page in front of them.
+  const room = Array.from({length: 720}, (_, i) => {
+    const c = Math.cos((i / 720) * TURN), d = Math.sin((i / 720) * TURN);
+    return Math.min(c > 0 ? (innerWidth - x) / c : c < 0 ? -x / c : Infinity, d > 0 ? (innerHeight - y) / d : d < 0 ? -y / d : Infinity) + reach * 0.06;
+  });
+  const sum = room.reduce((a, b) => a + b, 0), angles = [];
+  for (let i = 0, seen = 0; i < 720; i++) {
+    seen += room[i] / sum;
+    while (angles.length < POINTS && angles.length / POINTS < seen) angles.push((i / 720) * TURN + (angles.length % 5) * 1e-4);
+  }
+  angles.push(TURN);
+  const toward = (share) => angles[Math.min(POINTS - 1, Math.floor(share * POINTS))];
+  // Slow swells give the blot its shape. Fingers run ahead of it and droplets fly further still.
+  const waves = [2, 3, 5, 8, 13, 21].map((n) => ({n, size: random(0.6, 1) * 0.26 / Math.sqrt(n), at: random(0, TURN), drift: random(-1.6, 1.6)}));
+  const fingers = Array.from({length: 13}, (_, i) => ({at: toward((i + random(0.1, 0.9)) / 13), width: random(0.035, 0.075), size: random(0.12, 0.5)}));
+  const drops = Array.from({length: 16}, (_, i) => ({at: toward((i + random(0, 1)) / 16), far: random(1.25, 1.75), size: random(0.008, 0.038), from: random(0.03, 0.5)}));
+  const point = (angle, r) => `${(x + Math.cos(angle) * r).toFixed(1)}px ${(y + Math.sin(angle) * r).toFixed(1)}px`;
+  const steps = [0, 0.1, 0.22, 0.36, 0.52, 0.7, 0.86, 1];
+  return steps.map((t) => {
+    const last = t === 1, body = reach * (0.02 + 0.98 * Math.pow(t, 1.5)) * (last ? 1.05 : 1);
+    const edge = (angle) => {
+      if (last) return body;
+      let r = 1;
+      for (const w of waves) r += w.size * Math.sin(w.n * angle + w.at + w.drift * t * 3);
+      for (const f of fingers) {
+        const off = Math.atan2(Math.sin(angle - f.at), Math.cos(angle - f.at)) / f.width;
+        r += f.size * Math.exp(-off * off) * Math.sin(Math.PI * Math.min(1, t + 0.15));
+      }
+      return body * Math.max(0.35, r) * (t ? 1 : 0);
+    };
+    const outline = [];
+    let next = 0;
+    const order = [...drops].sort((a, b) => a.at - b.at);
+    for (let i = 0; i <= POINTS; i++) {
+      const angle = angles[i];
+      outline.push(point(angle, edge(angle)));
+      // A droplet hangs on a zero-width line, so it looks separate from the blot.
+      while (next < order.length && i < POINTS && order[next].at < angles[i + 1]) {
+        const d = order[next++], here = point(angle, edge(angle));
+        const shown = last ? 0 : Math.max(0, Math.min(1, (t - d.from) / 0.15));
+        const far = shown ? body * d.far : edge(d.at), size = reach * d.size * shown;
+        const cx = Math.cos(d.at) * far, cy = Math.sin(d.at) * far;
+        for (let k = 0; k <= DROP; k++) {
+          const a = d.at + Math.PI + (k / DROP) * TURN, stretch = 1 + 0.25 * Math.cos(2 * (a - d.at));
+          outline.push(`${(x + cx + Math.cos(a) * size * stretch).toFixed(1)}px ${(y + cy + Math.sin(a) * size * stretch).toFixed(1)}px`);
+        }
+        outline.push(here);
+      }
+    }
+    return {offset: t, clipPath: `polygon(${outline.join(',')})`};
+  });
+}
 let activeInk;
 function inkTransition(origin, change) {
   if (activeInk) {
@@ -77,7 +132,6 @@ function inkTransition(origin, change) {
   const x = rect ? rect.left + rect.width / 2 : origin?.clientX ?? innerWidth / 2;
   const y = rect ? rect.top + rect.height / 2 : origin?.clientY ?? innerHeight / 2;
   const radius = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 1;
-  const circle = r => `circle(${r}px at ${x}px ${y}px)`;
   let transition;
   try {
     transition = document.startViewTransition(change);
@@ -104,8 +158,8 @@ function inkTransition(origin, change) {
   transition.finished.then(release, release);
   transition.ready.then(() => {
     if (activeInk !== transition) return;
-    document.documentElement.animate({clipPath: [circle(0), circle(radius)]}, {
-      duration: 340, easing: 'cubic-bezier(.18,.62,.32,1)', pseudoElement: '::view-transition-new(root)',
+    document.documentElement.animate(inkFrames(x, y, radius), {
+      duration: 820, easing: 'cubic-bezier(.3,.4,.6,1)', pseudoElement: '::view-transition-new(root)',
     });
   }).catch(() => transition.skipTransition());
   return transition.updateCallbackDone;
