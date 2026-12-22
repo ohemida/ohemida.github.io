@@ -5,9 +5,9 @@ const LOOPS = [
   {id: 'gameloop', name: 'GameLoop', url: '/GameLoop/', color: '#39d0ff', logo: 'GAME<span class="acc">LOOP</span>', img: 'branding/celeste.webp', pos: 'center 64%'},
   {id: 'toonloop', name: 'ToonLoop', url: '/ToonLoop/', color: '#ffa23a', logo: 'TOON<span class="acc">LOOP</span>', img: 'branding/alice.webp', pos: '90% center'},
   {id: 'geoloop', name: 'GeoLoop', url: '/GeoLoop/', color: '#49e5ac', logo: 'GEO<span class="acc">LOOP</span>', img: 'branding/geoloop.svg', pos: 'center center'},
-  {id: 'pokeloop', name: 'PokeLoop', url: '/PokeLoop/', color: '#b493ff', logo: 'POKE<span class="acc">LOOP</span>', img: 'branding/pokeloop.svg', pos: 'center 60%'},
+  {id: 'pokeloop', name: 'PokeLoop', url: '/PokeLoop/', color: '#b493ff', logo: 'POKE<span class="acc">LOOP</span>', img: 'branding/pokeloop.svg', pos: 'center 60%', max: 50000},
 ];
-const MAX = 100000;
+const maxOf = (loop) => loop.max || 100000;
 const $ = (s) => document.querySelector(s);
 const setAll = (k, v) => document.querySelectorAll('[data-v="' + k + '"]').forEach((n) => (n.textContent = v));
 const fmt = (n) => Number(n).toLocaleString('en');
@@ -198,7 +198,7 @@ $('#cards').innerHTML = LOOPS.map((l, i) => '<div class="s-' + l.id + '" style="
   + '<div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 25%,color-mix(in srgb,var(--surface) 70%,transparent) 58%,var(--surface) 92%)"></div><div class="scan"></div><div class="tone" style="opacity:.5"></div>'
   + '<span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 0' + (i + 1) + '</span>'
   + '<div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">' + l.logo + '</div>'
-  + '<div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="' + l.id + '">0 / 100,000</span></div><div class="bar"><i data-bar="' + l.id + '" style="width:0"></i></div>'
+  + '<div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="' + l.id + '">0 / ' + maxOf(l).toLocaleString('en') + '</span></div><div class="bar"><i data-bar="' + l.id + '" style="width:0"></i></div>'
   + '<span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="' + l.id + '">▶ Play</span></div></a></div>').join('');
 paintLooks();
 setAll('total', LOOPS.length);
@@ -210,8 +210,8 @@ function paintProgress() {
   for (const l of LOOPS) {
     const p = progress[l.id];
     document.querySelector('[data-seg="' + l.id + '"]').classList.toggle('done', p.finished);
-    document.querySelector('[data-score="' + l.id + '"]').textContent = fmt(p.score) + ' / 100,000';
-    document.querySelector('[data-bar="' + l.id + '"]').style.width = Math.min(100, (p.score / MAX) * 100) + '%';
+    document.querySelector('[data-score="' + l.id + '"]').textContent = fmt(p.score) + ' / ' + fmt(maxOf(l));
+    document.querySelector('[data-bar="' + l.id + '"]').style.width = Math.min(100, (p.score / maxOf(l)) * 100) + '%';
     document.querySelector('[data-play="' + l.id + '"]').textContent = p.finished ? '✓ Done' : p.score ? '▶ Continue' : '▶ Play';
   }
   const next = LOOPS.find((l) => !progress[l.id].finished);
