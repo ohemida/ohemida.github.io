@@ -70,7 +70,7 @@ function render() {
   const q = fold(input.value);
   list.replaceChildren();
   if (!q) {
-    status.textContent = index ? `Search ${index.length.toLocaleString('en')} anime, games, cartoons and countries.` : 'Loading…';
+    status.textContent = index ? `Search ${index.length.toLocaleString('en')} anime, games, cartoons, countries and Pokémon.` : 'Loading…';
     return;
   }
   if (!index) {
@@ -91,7 +91,7 @@ function render() {
     const info = LOOP_INFO[item.loop];
     if (!info) continue;
     const a = el('a', 'result');
-    a.href = item.loop === 'GeoLoop' ? info.href + '#library?q=' + encodeURIComponent(item.title) : info.href;
+    a.href = info.href + '#library?q=' + encodeURIComponent(item.title);
     a.style.setProperty('--accent', info.accent);
     const text = el('span', 'result-text');
     text.append(el('strong', null, item.title));
