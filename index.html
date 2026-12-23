@@ -34,8 +34,8 @@
 
 body{margin:0;background:#0e0e0e}
 a{color:inherit}a:hover{opacity:.9}
-.bw{filter:grayscale(1);opacity:.55;transition:filter .35s,opacity .35s}
-.hv:hover .bw{filter:none;opacity:.95}
+.bw{filter:grayscale(1);opacity:.55;transition:filter .2s,opacity .2s}
+.hv:hover .bw,.hv:focus-visible .bw{filter:none;opacity:.95}
 .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .card{position:relative;overflow:hidden;isolation:isolate}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:12px 26px;font-size:20px;min-height:48px;box-sizing:border-box}
@@ -197,7 +197,13 @@ html{scroll-padding-top:86px}
  #next{padding:10px 16px;font-size:clamp(14px,4.6vw,20px)}
  .layout h2.d{font-size:clamp(22px,6.4vw,30px)!important}
 }
-@media(prefers-reduced-motion:reduce){.bw{transition:none}}
+/* Button motion: small lift on hover or keyboard focus, quick press. Nothing around a button shifts. */
+.btn,button.chip,.loops-btn,.hv{transition:translate 140ms cubic-bezier(.22,1,.36,1),scale 140ms cubic-bezier(.22,1,.36,1)}
+@media(hover:hover) and (pointer:fine){.btn:hover,button.chip:hover,.hv:hover{translate:0 -1px}}
+.btn:focus-visible,button.chip:focus-visible,.hv:focus-visible{translate:0 -1px}
+.btn:active,button.chip:active,.loops-btn:active{translate:none;scale:.96}
+.hv:active{translate:none;scale:.98}
+@media(prefers-reduced-motion:reduce){.bw,.btn,button.chip,.loops-btn,.hv{transition:none;translate:none!important;scale:none!important}}
 ::view-transition {pointer-events:none}
 ::view-transition-group(root),::view-transition-image-pair(root) {animation:none}
 ::view-transition-old(root),::view-transition-new(root) {animation:none;mix-blend-mode:normal}
