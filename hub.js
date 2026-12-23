@@ -79,10 +79,10 @@ addEventListener('storage', (e) => {
   if (e.key === null || LOOPS.some((l) => e.key === LOOK_KEY(l))) loadLooks(0).then(paintLooks);
 });
 
-function paintMode() { $('#root').className = mode(); store.set('loop-accent:', getComputedStyle($('.s-hub')).getPropertyValue('--accent')); paintLooks(); const [icon, label] = LABEL[mode()].split(' '); $('#mode').innerHTML = icon + '<span> ' + label + '</span>'; $('#mode').setAttribute('aria-label', 'Theme: ' + label); }
+function paintMode() { $('#root').className = mode(); store.set('loop-accent:', getComputedStyle($('.s-hub')).getPropertyValue('--accent')); paintLooks(); const [icon, label] = LABEL[mode()].split(' '); $('#mode').textContent = icon; $('#mode').setAttribute('aria-label', 'Theme: ' + label); }
 /** Ink outlines with matching points, so the browser can blend them natively without rebuilding a path per frame. */
 function inkFrames(x, y, reach) {
-  const POINTS = 64, DROP = 8, SAMPLES = 160, TURN = Math.PI * 2, random = (a, b) => a + Math.random() * (b - a);
+  const POINTS = 140, DROP = 12, SAMPLES = 360, TURN = Math.PI * 2, random = (a, b) => a + Math.random() * (b - a);
   // The control often sits in a corner. Spend the detail on directions that have page in front of them.
   const room = Array.from({length: SAMPLES}, (_, i) => {
     const c = Math.cos((i / SAMPLES) * TURN), d = Math.sin((i / SAMPLES) * TURN);
@@ -96,14 +96,14 @@ function inkFrames(x, y, reach) {
   angles.push(TURN);
   const toward = (share) => angles[Math.min(POINTS - 1, Math.floor(share * POINTS))];
   // Slow swells give the blot its shape. Fingers run ahead of it and droplets fly further still.
-  const waves = [2, 3, 5, 8].map((n) => ({n, size: random(0.6, 1) * 0.26 / Math.sqrt(n), at: random(0, TURN), drift: random(-1.6, 1.6)}));
-  const fingers = Array.from({length: 6}, (_, i) => ({at: toward((i + random(0.1, 0.9)) / 6), width: random(0.035, 0.075), size: random(0.12, 0.5)}));
-  const drops = Array.from({length: 5}, (_, i) => ({at: toward((i + random(0, 1)) / 5), far: random(1.25, 1.75), size: random(0.008, 0.038), from: random(0.03, 0.5)}));
+  const waves = [2, 3, 5, 8, 13, 21].map((n) => ({n, size: random(0.6, 1) * 0.26 / Math.sqrt(n), at: random(0, TURN), drift: random(-1.6, 1.6)}));
+  const fingers = Array.from({length: 13}, (_, i) => ({at: toward((i + random(0.1, 0.9)) / 13), width: random(0.035, 0.075), size: random(0.12, 0.5)}));
+  const drops = Array.from({length: 14}, (_, i) => ({at: toward((i + random(0, 1)) / 14), far: random(1.25, 1.75), size: random(0.008, 0.038), from: random(0.03, 0.5)}));
   const point = (angle, r) => `${(x + Math.cos(angle) * r).toFixed(1)}px ${(y + Math.sin(angle) * r).toFixed(1)}px`;
   const order = [...drops].sort((a, b) => a.at - b.at);
-  const steps = [0, 0.28, 0.58, 0.82, 1];
+  const steps = [0, 0.1, 0.22, 0.36, 0.52, 0.7, 0.86, 1];
   return steps.map((t) => {
-    const last = t === 1, body = reach * (0.02 + 0.98 * t) * (last ? 1.15 : 1);
+    const last = t === 1, body = reach * (0.02 + 0.98 * Math.pow(t, 1.5)) * (last ? 1.05 : 1);
     const edge = (angle) => {
       if (last) return body;
       let r = 1;
@@ -175,7 +175,8 @@ function inkTransition(origin, change) {
   transition.ready.then(() => {
     if (activeInk !== transition) return;
     document.documentElement.animate(inkFrames(x, y, radius), {
-      duration: 250, easing: 'cubic-bezier(.23,1,.32,1)', pseudoElement: '::view-transition-new(root)',
+      // Long enough to see the blot spread. At 250 ms with a strong ease-out it was only a flash.
+      duration: 650, easing: 'cubic-bezier(.3,.4,.6,1)', pseudoElement: '::view-transition-new(root)',
     });
   }).catch(() => transition.skipTransition());
   return transition.updateCallbackDone;

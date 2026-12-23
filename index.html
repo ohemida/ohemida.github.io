@@ -179,7 +179,6 @@ html{scroll-padding-top:86px}
  .actions #mode,.search-btn{min-width:32px;justify-content:center}
  .actions .chip{padding-inline:6px}
  .actions #account{padding:6px 9px;font-size:14px;min-height:36px}
- #mode span{display:none}
 }
 @media(max-width:365px){.layout,.header-inner{padding-inline:8px}.brandbox>a{font-size:16px}.actions{gap:3px}}
 @media (max-width:600px){.search-btn kbd{display:none}}
@@ -224,7 +223,7 @@ html{scroll-padding-top:86px}
 <div class="brandbox"><a href="./" class="d">DAILY<span class="acc">LOOPS</span></a><button type="button" class="loops-btn" aria-haspopup="true" aria-expanded="false" aria-controls="loops-menu" aria-label="Switch Loop" title="Switch Loop"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="loops-menu" id="loops-menu" role="menu" hidden><a href="./" role="menuitem" class="on" style="--dot:var(--accent)"><i></i>Daily Loops <span class="here">· here</span></a><a href="#loops" role="menuitem" class="soon">+ more soon</a></div></div>
 <div class="actions">
 <button type="button" class="chip search-btn" data-search aria-label="Search titles and countries" title="Search titles and countries (/)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
-<button type="button" class="chip" id="mode" style="font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:transparent;cursor:pointer;min-height:36px" title="Dark → Colour"></button>
+<button type="button" class="chip" id="mode" style="font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:transparent;cursor:pointer;min-width:44px;min-height:36px;justify-content:center" title="Dark → Colour"></button>
 <a href="/AniLoop/#account" class="btn" id="account">Sign in</a>
 </div>
 </div>
@@ -312,6 +311,6 @@ html{scroll-padding-top:86px}
 </div>
 </div>
 <script type="module" src="search.js?v=main-v6"></script>
-<script type="module" src="hub.js?v=7"></script>
+<script type="module" src="hub.js?v=8"></script>
 </body>
 </html>
