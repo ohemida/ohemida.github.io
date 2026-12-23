@@ -4,8 +4,8 @@ const LOOPS = [
   {id: 'aniloop', name: 'AniLoop', url: '/AniLoop/', color: '#ff3b4e', logo: 'ANI<span class="acc">LOOP</span>', img: 'branding/chihiro.webp', pos: '43% center'},
   {id: 'gameloop', name: 'GameLoop', url: '/GameLoop/', color: '#39d0ff', logo: 'GAME<span class="acc">LOOP</span>', img: 'branding/celeste.webp', pos: 'center 64%'},
   {id: 'toonloop', name: 'ToonLoop', url: '/ToonLoop/', color: '#ffa23a', logo: 'TOON<span class="acc">LOOP</span>', img: 'branding/alice.webp', pos: '90% center'},
-  {id: 'geoloop', name: 'GeoLoop', url: '/GeoLoop/', color: '#49e5ac', logo: 'GEO<span class="acc">LOOP</span>', img: 'branding/geoloop.svg', pos: 'center center'},
-  {id: 'pokeloop', name: 'PokeLoop', url: '/PokeLoop/', color: '#b493ff', logo: 'POKE<span class="acc">LOOP</span>', img: 'branding/pokeloop.svg', pos: 'center 60%', max: 50000},
+  {id: 'geoloop', name: 'GeoLoop', url: '/GeoLoop/', color: '#49e5ac', logo: 'GEO<span class="acc">LOOP</span>', img: 'branding/geoloop.svg', pos: 'center center', css: true},
+  {id: 'pokeloop', name: 'PokeLoop', url: '/PokeLoop/', color: '#b493ff', logo: 'POKE<span class="acc">LOOP</span>', img: 'branding/pokeloop.svg', pos: 'center 60%', max: 50000, css: true},
 ];
 const maxOf = (loop) => loop.max || 100000;
 const $ = (s) => document.querySelector(s);
@@ -22,22 +22,34 @@ let requestedMode = store.get(MODE_KEY);
 const mode = () => MODES.includes(requestedMode) ? requestedMode : 'dark';
 
 // Each cover wears the theme picked in that Loop's Shop → Appearance (same origin, so same localStorage).
-// Colours come from /<Loop>/assets/theme-tokens.json; anything missing or broken leaves the default cover.
-const LOOK_KEY = (l) => l.id + '-appearance-v1';
+// Colours come from /<Loop>/assets/theme-tokens.json, for GeoLoop and PokeLoop from their themes.css; anything missing
+// or broken leaves the default cover.
+const LOOK_KEY = (l) => (l.css ? 'loop-theme:' + l.id : l.id + '-appearance-v1');
 // a look saved before the Loop colour themes arrived that still says 'mauve' means 'original' (as in each app)
 const ORIGINAL_SINCE = {aniloop: Date.UTC(2026, 11, 19, 3, 0), gameloop: Date.UTC(2026, 11, 19, 4), toonloop: Date.UTC(2026, 11, 19, 4)};
 const HEX = /^#[0-9a-f]{6}$/i;
 const tokenFiles = {}, tokenData = {};
 function lookTheme(l) {
+  if (l.css) return store.get(LOOK_KEY(l)) || 'original';
   try {
     const v = JSON.parse(store.get(LOOK_KEY(l)));
     const theme = v && typeof v === 'object' && typeof v.theme === 'string' ? v.theme : 'original';
     return theme === 'mauve' && !(Number(v.savedAt) >= (ORIGINAL_SINCE[l.id] || 0)) ? 'original' : theme;
   } catch { return 'original'; }
 }
+// themes.css → {theme: {dark: {accent, accentFg, accentInk}, color: {…}}}
+function readThemes(css) {
+  const themes = {};
+  for (const [, theme, dmode, rules] of css.matchAll(/\[data-theme='(\w+)'\]\[data-dmode='(\w+)'\]\s*\{([^}]*)\}/g)) {
+    const colour = (name) => rules.match(new RegExp(name + ':\\s*(#[0-9a-f]{6})', 'i'))?.[1];
+    const accent = colour('--dn-accent');
+    (themes[theme] ||= {})[dmode] = {accent, accentFg: colour('--dn-accent-fg'), accentInk: accent};
+  }
+  return {themes};
+}
 function loadTokens(l) {
-  return (tokenFiles[l.id] ||= fetch(l.url + 'assets/theme-tokens.json')
-    .then((r) => (r.ok ? r.json() : null))
+  return (tokenFiles[l.id] ||= fetch(l.url + (l.css ? 'assets/themes.css' : 'assets/theme-tokens.json'))
+    .then((r) => (!r.ok ? null : l.css ? r.text().then(readThemes) : r.json()))
     .catch(() => null)
     .then((j) => (tokenData[l.id] = j && typeof j === 'object' && j.themes && typeof j.themes === 'object' ? j.themes : {})));
 }
@@ -57,13 +69,17 @@ function paintLooks() {
       if (ok) el.style.setProperty(prop, t[key]); else el.style.removeProperty(prop);
     }
     if (ok) el.dataset.look = theme; else delete el.dataset.look;
+    // The dot in the menu and the bar under "Today" follow the cover.
+    const accent = getComputedStyle(el).getPropertyValue('--accent');
+    document.querySelector('#loops-menu [data-dot="' + l.id + '"]').style.setProperty('--dot', accent);
+    document.querySelector('[data-seg="' + l.id + '"]').style.setProperty('--segment', accent);
   }
 }
 addEventListener('storage', (e) => {
   if (e.key === null || LOOPS.some((l) => e.key === LOOK_KEY(l))) loadLooks(0).then(paintLooks);
 });
 
-function paintMode() { paintLooks(); $('#root').className = mode(); const [icon, label] = LABEL[mode()].split(' '); $('#mode').innerHTML = icon + '<span> ' + label + '</span>'; $('#mode').setAttribute('aria-label', 'Theme: ' + label); }
+function paintMode() { $('#root').className = mode(); store.set('loop-accent:', getComputedStyle($('.s-hub')).getPropertyValue('--accent')); paintLooks(); const [icon, label] = LABEL[mode()].split(' '); $('#mode').innerHTML = icon + '<span> ' + label + '</span>'; $('#mode').setAttribute('aria-label', 'Theme: ' + label); }
 /** Ink outlines with matching points, so the browser can blend them natively without rebuilding a path per frame. */
 function inkFrames(x, y, reach) {
   const POINTS = 64, DROP = 8, SAMPLES = 160, TURN = Math.PI * 2, random = (a, b) => a + Math.random() * (b - a);
@@ -182,6 +198,7 @@ for (const loop of LOOPS) {
   const link = document.createElement('a');
   link.href = loop.url;
   link.setAttribute('role', 'menuitem');
+  link.dataset.dot = loop.id;
   link.style.setProperty('--dot', loop.color);
   link.append(document.createElement('i'), loop.name);
   loopsMenu.insertBefore(link, loopsMenu.querySelector('.soon'));
@@ -199,7 +216,8 @@ $('#cards').innerHTML = LOOPS.map((l, i) => '<div class="s-' + l.id + '" style="
   + '<span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 0' + (i + 1) + '</span>'
   + '<div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">' + l.logo + '</div>'
   + '<div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="' + l.id + '">0 / ' + maxOf(l).toLocaleString('en') + '</span></div><div class="bar"><i data-bar="' + l.id + '" style="width:0"></i></div>'
-  + '<span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="' + l.id + '">▶ Play</span></div></a></div>').join('');
+  + '<span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="' + l.id + '">▶ Play</span></div></a></div>').join('')
+  + '<div class="card more"><span class="d" aria-hidden="true">+</span><span class="d">More Loops coming</span></div>';
 paintLooks();
 setAll('total', LOOPS.length);
 
