@@ -36,6 +36,10 @@ body{margin:0;background:#0e0e0e}
 a{color:inherit}a:hover{opacity:.9}
 .bw{filter:grayscale(1);opacity:.55;transition:filter .2s,opacity .2s}
 .hv:hover .bw,.hv:focus-visible .bw{filter:none;opacity:.95}
+.card.hv{transition:translate .18s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover) and (pointer:fine){.card.hv:hover:not(:active){translate:0 -4px}}
+.card.hv:focus-visible:not(:active){translate:0 -4px}
+@media(prefers-reduced-motion:reduce){.card.hv{translate:none!important}}
 .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .card{position:relative;overflow:hidden;isolation:isolate}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:12px 26px;font-size:20px;min-height:48px;box-sizing:border-box}
