@@ -1,11 +1,11 @@
 // Daily Loops hub: stats, theme covers and sign-in state (moved out of index.html for the Content-Security-Policy).
 // Source of truth for the Today panel, Loop switcher and cards.
 const LOOPS = [
-  {id: 'aniloop', category: 'Anime', challenge: 'Name the anime from a music clip.', name: 'AniLoop', url: '/AniLoop/', color: '#ff3b4e', logo: 'ANI<span class="acc">LOOP</span>', img: 'branding/chihiro.webp', pos: '43% center'},
-  {id: 'gameloop', category: 'Video games', challenge: 'Name the game from a screenshot.', name: 'GameLoop', url: '/GameLoop/', color: '#39d0ff', logo: 'GAME<span class="acc">LOOP</span>', img: 'branding/celeste.webp', pos: 'center 64%'},
-  {id: 'toonloop', category: 'Cartoons', challenge: 'Guess the cartoon from a single scene.', name: 'ToonLoop', url: '/ToonLoop/', color: '#ffa23a', logo: 'TOON<span class="acc">LOOP</span>', img: 'branding/alice.webp', pos: '90% center'},
-  {id: 'geoloop', category: 'Geography', challenge: 'Identify a country by its flag or outline.', name: 'GeoLoop', url: '/GeoLoop/', color: '#49e5ac', logo: 'GEO<span class="acc">LOOP</span>', img: 'branding/geoloop.svg', pos: 'center center', css: true},
-  {id: 'pokeloop', category: 'Pokémon', challenge: 'Guess the Pokémon from its stats.', name: 'PokeLoop', url: '/PokeLoop/', color: '#b493ff', logo: 'POKE<span class="acc">LOOP</span>', img: 'branding/pokeloop.svg', pos: 'center 60%', max: 50000, css: true},
+  {id: 'aniloop', name: 'AniLoop', url: '/AniLoop/', color: '#ff3b4e', logo: 'ANI<span class="acc">LOOP</span>', img: 'branding/chihiro.webp', pos: '43% center'},
+  {id: 'gameloop', name: 'GameLoop', url: '/GameLoop/', color: '#39d0ff', logo: 'GAME<span class="acc">LOOP</span>', img: 'branding/celeste.webp', pos: 'center 64%'},
+  {id: 'toonloop', name: 'ToonLoop', url: '/ToonLoop/', color: '#ffa23a', logo: 'TOON<span class="acc">LOOP</span>', img: 'branding/alice.webp', pos: '90% center'},
+  {id: 'geoloop', name: 'GeoLoop', url: '/GeoLoop/', color: '#49e5ac', logo: 'GEO<span class="acc">LOOP</span>', img: 'branding/geoloop.svg', pos: 'center center', css: true},
+  {id: 'pokeloop', name: 'PokeLoop', url: '/PokeLoop/', color: '#b493ff', logo: 'POKE<span class="acc">LOOP</span>', img: 'branding/pokeloop.svg', pos: 'center 60%', max: 50000, css: true},
 ];
 const maxOf = (loop) => loop.max || 100000;
 const $ = (s) => document.querySelector(s);
@@ -210,13 +210,12 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !loopsMe
 
 $('#segments').innerHTML = LOOPS.map((l) => '<span class="dseg" style="--segment:' + l.color + '" data-seg="' + l.id + '" title="' + l.name + '"></span>').join('');
 await loadLooks(800);
-$('#cards').innerHTML = LOOPS.map((l) => '<div class="s-' + l.id + '" style="display:contents"><a href="' + l.url + '" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:390px">'
+$('#cards').innerHTML = LOOPS.map((l, i) => '<div class="s-' + l.id + '" style="display:contents"><a href="' + l.url + '" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:360px">'
   // The picture fills the whole card and fades out toward the text; AniLoop's dots cover the whole card.
   + '<img class="bw" src="' + l.img + '" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:' + l.pos + ';z-index:-2">'
-  + '<div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 24%,color-mix(in srgb,var(--surface) 92%,transparent) 49%,var(--surface) 67%)"></div><div class="scan"></div><div class="tone" style="opacity:.5"></div>'
-  + '<span class="lbl cover-category">' + l.category + '</span>'
+  + '<div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 25%,color-mix(in srgb,var(--surface) 70%,transparent) 58%,var(--surface) 92%)"></div><div class="scan"></div><div class="tone" style="opacity:.5"></div>'
+  + '<span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 0' + (i + 1) + '</span>'
   + '<div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">' + l.logo + '</div>'
-  + '<div class="cover-challenge">' + l.challenge + '</div>'
   + '<div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="' + l.id + '">0 / ' + maxOf(l).toLocaleString('en') + '</span></div><div class="bar"><i data-bar="' + l.id + '" style="width:0"></i></div>'
   + '<span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="' + l.id + '">▶ Play</span></div></a></div>').join('')
   + '<div class="card more"><span class="d" aria-hidden="true">+</span><span class="d">More Loops coming</span></div>';
