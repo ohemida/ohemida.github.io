@@ -68,7 +68,7 @@ html{scroll-padding-top:86px;background:var(--bg)}
 @media(max-width:820px){.dn-brand{font-size:20.5px}}
 @media(max-width:600px){.dn-brand{font-size:17px}}
 @media(max-width:365px){.dn-brand{font-size:13.5px}}
-.dn-end>.dn-search{width:52px;min-width:0;padding:0}
+.dn-end>.dn-search{width:44px;min-width:0;padding:0}
 .dn-nav .on{text-decoration:underline 2px;text-underline-offset:7px}
 /* Like the language list in the Loops: a button in the header, on phones a line in the menu. */
 .dn-nav .search-row{display:none}
