@@ -2,7 +2,7 @@
 //   node scripts/loops.mjs check          names every shared file that is no longer the same
 //   node scripts/loops.mjs sync GeoLoop   copies GeoLoop's version of those files to the Loops that share them
 //   node scripts/loops.mjs test           stamps the assets and runs every test, all five at once
-//   node scripts/loops.mjs learn          adds files that are the same in several Loops to shared-files.json
+//   node scripts/loops.mjs learn          adds files that are the same in several Loops to shared-files.json and forgets the ones that are gone
 import {execFile} from 'node:child_process';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
 
 const run = promisify(execFile), here = dirname(fileURLToPath(import.meta.url)), root = join(here, '../..');
-const LOOPS = ['AniLoop', 'GameLoop', 'ToonLoop', 'GeoLoop', 'PokeLoop'], LIST = join(here, 'shared-files.json');
+const LOOPS = (await import('../../AniLoop/shared/assets/loops.js')).LOOPS.map(({name}) => name), LIST = join(here, 'shared-files.json');
 // Git may store line ends differently on each computer, so they do not count as a difference.
 const read = (loop, file) => (existsSync(join(root, loop, file)) ? readFileSync(join(root, loop, file), 'utf8').replaceAll('\r\n', '\n') : null);
 /** {"assets/shared.css": ["AniLoop", …]}: which Loops must hold the same file. */
@@ -18,9 +18,9 @@ const shared = () => JSON.parse(readFileSync(LIST, 'utf8'));
 const different = () => Object.entries(shared()).filter(([file, loops]) => new Set(loops.map((loop) => read(loop, file))).size > 1);
 
 async function learn() {
-  const found = shared(), seen = new Map();
+  const found = Object.fromEntries(Object.entries(shared()).filter(([file, loops]) => loops.every((loop) => read(loop, file) !== null))), seen = new Map();
   for (const loop of LOOPS) {
-    const {stdout} = await run('git', ['ls-files', 'assets/*.js', 'assets/*.css', 'cloud/*.js', 'scripts/*.mjs', 'tests/*.js'], {cwd: join(root, loop)});
+    const {stdout} = await run('git', ['ls-files', 'assets/*.js', 'assets/*.css', 'cloud/*.js', 'scripts/*.mjs', 'tests/*.js', 'shared/**'], {cwd: join(root, loop)});
     for (const file of stdout.trim().split('\n')) {
       const text = read(loop, file);
       if (text && text.length > 200) seen.set(file, [...(seen.get(file) || []), [loop, text]]);

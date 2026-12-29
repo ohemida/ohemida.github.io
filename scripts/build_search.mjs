@@ -4,7 +4,7 @@ import {readFileSync, writeFileSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const LOOPS = ['AniLoop', 'GameLoop', 'ToonLoop', 'GeoLoop', 'PokeLoop'];
+const LOOPS = (await import('../../AniLoop/shared/assets/loops.js')).LOOPS.map(({name}) => name);
 const items = [];
 LOOPS.forEach((loop, l) => {
   const pool = JSON.parse(readFileSync(join(root, '..', loop, 'data', ['GeoLoop', 'PokeLoop'].includes(loop) ? 'pool.json' : 'pool-lite.json'), 'utf8'));

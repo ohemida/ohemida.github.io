@@ -1,13 +1,15 @@
 // Title search across all loops. The index (search.json) loads on first open.
-const LOOP_INFO = {
-  AniLoop: {href: 'AniLoop/', accent: '#e5223f'},
-  GameLoop: {href: 'GameLoop/', accent: '#2f80ed'},
-  ToonLoop: {href: 'ToonLoop/', accent: '#e8870e'},
-  GeoLoop: {href: 'GeoLoop/', accent: '#49e5ac'},
-  PokeLoop: {href: 'PokeLoop/', accent: '#b493ff'},
-};
+import {LOOPS} from '/GeoLoop/shared/assets/loops.js';
 const MAX = 30;
-const dialog = document.querySelector('#search');
+const dialog = document.createElement('dialog');
+dialog.className = 'search';
+dialog.setAttribute('aria-label', 'Search titles and countries');
+dialog.innerHTML = `<div class="search-bar">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" placeholder="Find a title or country" aria-label="Title or country" autocomplete="off" spellcheck="false">
+    <button type="button" class="search-close" aria-label="Close search">Esc</button>
+  </div><p id="search-status" class="search-status" role="status"></p><ul id="search-results" class="search-results"></ul>`;
+document.body.append(dialog);
 const input = dialog.querySelector('input');
 const list = dialog.querySelector('#search-results');
 const status = dialog.querySelector('#search-status');
@@ -23,7 +25,7 @@ const fold = (s) =>
     .trim();
 
 function load() {
-  loading ||= fetch('search.json?v=6')
+  loading ||= fetch('/search.json?v=6')
     .then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.json();
@@ -88,11 +90,11 @@ function render() {
     ? `${hits.length.toLocaleString('en')} result${hits.length === 1 ? '' : 's'}${hits.length > MAX ? `, showing the first ${MAX}` : ''}.`
     : 'Not in any loop yet.';
   for (const [, item] of hits.slice(0, MAX)) {
-    const info = LOOP_INFO[item.loop];
+    const info = LOOPS.find(({name}) => name === item.loop);
     if (!info) continue;
     const a = el('a', 'result');
-    a.href = info.href + '#library?q=' + encodeURIComponent(item.title);
-    a.style.setProperty('--accent', info.accent);
+    a.href = `/${info.name}/#library?q=${encodeURIComponent(item.title)}`;
+    a.style.setProperty('--result', info.accent);
     const text = el('span', 'result-text');
     text.append(el('strong', null, item.title));
     const alias = item.loop === 'GeoLoop' ? item.aliases[0] : item.aliases.find((x) => x !== item.title);
@@ -105,7 +107,7 @@ function render() {
   }
 }
 
-export function openSearch() {
+function openSearch() {
   if (!dialog.open) dialog.showModal();
   input.focus();
   input.select();
@@ -127,7 +129,7 @@ dialog.addEventListener('keydown', (event) => {
 dialog.addEventListener('click', (e) => {
   if (e.target === dialog) dialog.close();
 });
-document.querySelectorAll('[data-search]').forEach((b) => b.addEventListener('click', openSearch));
+document.addEventListener('click', (e) => { if (e.target.closest('[data-search]')) openSearch(); });
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
   if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
@@ -135,12 +137,3 @@ document.addEventListener('keydown', (e) => {
     openSearch();
   }
 });
-
-const resetTime = document.querySelector('#reset-time');
-function updateResetTime() {
-  const remaining = 86400 - Math.floor(Date.now() / 1000) % 86400;
-  const parts = [Math.floor(remaining / 3600), Math.floor(remaining / 60) % 60, remaining % 60];
-  resetTime.textContent = parts.map((n) => String(n).padStart(2, '0')).join(':');
-}
-updateResetTime();
-setInterval(updateResetTime, 1000);

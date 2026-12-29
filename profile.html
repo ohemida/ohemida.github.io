@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-page="profile" data-design="next" data-loop="dailyloops" data-dmode="dark" data-theme="original">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://adxwsbaztwgjzvynobad.supabase.co; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0f10">
+<title>Your profile · Daily Loops</title>
+<meta name="description" content="Your streaks, Loop Shards, achievements and themes from AniLoop, GameLoop, ToonLoop, GeoLoop and PokeLoop on one page.">
+<link rel="canonical" href="https://dailyloops.net/profile.html">
+<link rel="icon" href="/branding/dailyloops-pfp.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/branding/dailyloops-pfp-400.png">
+<script src="/look.js?v=1"></script>
+<link rel="stylesheet" href="/GeoLoop/shared/assets/common-design.css">
+<link rel="stylesheet" href="/GeoLoop/shared/assets/shared.css">
+<link rel="stylesheet" href="/hub.css?v=9">
+<script type="module" src="/hub.js?v=9"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="dn-header"><div class="dn-wrap dn-bar"><div class="dn-brandbox"><a class="dn-brand" href="/">Daily<span>Loops</span></a></div></div></header>
+<main class="layout" id="main">
+<section class="card me" id="me"><h1>Your profile</h1></section>
+<section class="stats" id="stats" aria-label="All Loops together" hidden>
+<div class="chip"><div class="lbl">Dailies today</div><div class="d" data-v="today">–</div></div>
+<div class="chip"><div class="lbl">Best streak</div><div class="d" data-v="streak">–</div></div>
+<div class="chip"><div class="lbl">Loop Shards</div><div class="d" data-v="shards">–</div></div>
+<div class="chip"><div class="lbl">Achievements</div><div class="d" data-v="achievements">–</div></div>
+</section>
+<p class="note" id="status" role="status"></p>
+<section class="section">
+<div class="section-head"><h2>Your Loops</h2></div>
+<div id="my-loops"></div>
+</section>
+<section class="section" id="themes">
+<h2>Themes</h2>
+<p>Pick the colours of this site and of every Loop. Each keeps its own theme. Your choices are saved in this browser.</p>
+<div class="tabs" id="theme-tabs" role="group" aria-label="Which site to change"></div>
+<div id="theme-panel"></div>
+<p class="note" id="theme-status" role="status"></p>
+</section>
+<footer class="foot">
+<div><a href="/" class="d">DAILY<span class="acc">LOOPS</span></a><p>Free daily guessing games. A non-commercial hobby project from Vienna.</p></div>
+<nav aria-label="Games"><h2 class="lbl">Games</h2><a href="/AniLoop/">AniLoop</a><a href="/GameLoop/">GameLoop</a><a href="/ToonLoop/">ToonLoop</a><a href="/GeoLoop/">GeoLoop</a><a href="/PokeLoop/">PokeLoop</a></nav>
+<nav aria-label="Legal"><h2 class="lbl">Legal</h2><a href="/legal.html">Legal notice</a><a href="/privacy.html">Privacy policy</a><a href="mailto:contact@dailyloops.net">Contact</a></nav>
+</footer>
+<p class="copy">© 2026 Daily Loops. Names, images and music shown in the games belong to their respective owners.</p>
+</main>
+</body>
+</html>

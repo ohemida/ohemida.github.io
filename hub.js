@@ -1,267 +1,235 @@
-// Daily Loops hub: stats, theme covers and sign-in state (moved out of index.html for the Content-Security-Policy).
-// Source of truth for the Today panel, Loop switcher and cards.
-const LOOPS = [
-  {id: 'aniloop', name: 'AniLoop', url: '/AniLoop/', color: '#ff3b4e', logo: 'ANI<span class="acc">LOOP</span>', img: 'branding/chihiro.webp', pos: '43% center'},
-  {id: 'gameloop', name: 'GameLoop', url: '/GameLoop/', color: '#39d0ff', logo: 'GAME<span class="acc">LOOP</span>', img: 'branding/celeste.webp', pos: 'center 64%'},
-  {id: 'toonloop', name: 'ToonLoop', url: '/ToonLoop/', color: '#ffa23a', logo: 'TOON<span class="acc">LOOP</span>', img: 'branding/alice.webp', pos: '90% center'},
-  {id: 'geoloop', name: 'GeoLoop', url: '/GeoLoop/', color: '#49e5ac', logo: 'GEO<span class="acc">LOOP</span>', img: 'branding/geoloop.svg', pos: 'center center', css: true},
-  {id: 'pokeloop', name: 'PokeLoop', url: '/PokeLoop/', color: '#b493ff', logo: 'POKE<span class="acc">LOOP</span>', img: 'branding/pokeloop.svg', pos: 'center 60%', max: 50000, css: true},
-];
-const maxOf = (loop) => loop.max || 100000;
-const $ = (s) => document.querySelector(s);
-const setAll = (k, v) => document.querySelectorAll('[data-v="' + k + '"]').forEach((n) => (n.textContent = v));
-const fmt = (n) => Number(n).toLocaleString('en');
-const progress = Object.fromEntries(LOOPS.map((l) => [l.id, {score: 0, finished: false}]));
+// Every page of dailyloops.net: header, account, Daily progress and the looks of all Loops.
+// The header and the list of Loops are the Loops' own shared files, so both are the same everywhere.
+import {LOOPS} from '/GeoLoop/shared/assets/loops.js';
+import {designButton, dnHeader, initDesign} from '/GeoLoop/shared/assets/design-next.js';
+import './search.js';
 
-// mode: each Loop keeps its own; the old shared 'loop-design-mode' is read once as the start value
-const MODES = ['dark', 'color'], LABEL = {dark: '☾ Dark', color: '◐ Colour'};
-const MODE_KEY = 'loop-design-mode:dailyloops';
+const $ = (selector) => document.querySelector(selector), root = document.documentElement;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt()};`);
+const fmt = (n) => Number(n || 0).toLocaleString('en');
 const store = {get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
-if (store.get(MODE_KEY) == null && MODES.includes(store.get('loop-design-mode'))) store.set(MODE_KEY, store.get('loop-design-mode'));
-let requestedMode = store.get(MODE_KEY);
-const mode = () => MODES.includes(requestedMode) ? requestedMode : 'dark';
 
-// Each cover wears the theme picked in that Loop's Shop → Appearance (same origin, so same localStorage).
-// Colours come from /<Loop>/assets/theme-tokens.json, for GeoLoop and PokeLoop from their themes.css; anything missing
-// or broken leaves the default cover.
-const LOOK_KEY = (l) => (l.css ? 'loop-theme:' + l.id : l.id + '-appearance-v1');
-// a look saved before the Loop colour themes arrived that still says 'mauve' means 'original' (as in each app)
-const ORIGINAL_SINCE = {aniloop: Date.UTC(2026, 11, 19, 3, 0), gameloop: Date.UTC(2026, 11, 19, 4), toonloop: Date.UTC(2026, 11, 19, 4)};
-const HEX = /^#[0-9a-f]{6}$/i;
-const tokenFiles = {}, tokenData = {};
-function lookTheme(l) {
-  if (l.css) return store.get(LOOK_KEY(l)) || 'original';
-  try {
-    const v = JSON.parse(store.get(LOOK_KEY(l)));
-    const theme = v && typeof v === 'object' && typeof v.theme === 'string' ? v.theme : 'original';
-    return theme === 'mauve' && !(Number(v.savedAt) >= (ORIGINAL_SINCE[l.id] || 0)) ? 'original' : theme;
-  } catch { return 'original'; }
+// What only this site needs to know about a Loop: its cover, and the points of a perfect Daily if they are not 100,000.
+const COVERS = {
+  aniloop: {img: 'branding/chihiro.webp', pos: '43% center'},
+  gameloop: {img: 'branding/celeste.webp', pos: 'center 64%'},
+  toonloop: {img: 'branding/alice.webp', pos: '90% center'},
+  geoloop: {img: 'branding/geoloop.svg', pos: 'center'},
+  pokeloop: {img: 'branding/pokeloop.svg', pos: 'center 60%', max: 50000},
+};
+const path = (loop) => `/${loop.name}/`, maxOf = (loop) => COVERS[loop.id].max || 100000;
+const logo = ({name}) => `${name.slice(0, -4)}<span class="acc">${name.slice(-4)}</span>`;
+
+// ---------- address of a page that moved ----------
+// 404.html is the only page for old addresses such as /aniloop.html and /next/.
+if (root.dataset.page === '404') {
+  const asked = location.pathname.toLowerCase().replace(/^\/|\.html$|\/$/g, '');
+  const loop = LOOPS.find(({id}) => id === asked);
+  if (loop || asked === 'next') location.replace((loop ? path(loop) : '/') + location.search + location.hash);
 }
-// themes.css → {theme: {dark: {accent, accentFg, accentInk}, color: {…}}}
+
+// ---------- header ----------
+initDesign('dailyloops', ['original', ...LOOPS.map(({id}) => id)]);
+const face = (user) => `<span class="face">${/^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(user.pictureUrl) ? `<img src="${user.pictureUrl}" alt="">` : esc([...user.username].slice(0, 2).join('').toUpperCase())}</span>`;
+function paintHeader(user) {
+  const here = root.dataset.page;
+  const links = [['Play', '/', 'home'], ['Profile', '/profile.html', 'profile'], ['Themes', '/profile.html#themes'], ['How it works', '/#how'], ['Help', '/#faq']];
+  $('.dn-header').outerHTML = dnHeader({
+    home: '/', brand: ['Daily', 'Loops'], nav: [],
+    extra: links.map(([text, href, page]) => `<a href="${href}"${page === here ? ' class="on" aria-current="page"' : ''}>${text}</a>`).join('') + '<button type="button" class="search-row" data-search>Search</button>',
+    design: `<button type="button" class="dn-chip dn-search" data-search aria-label="Search titles and countries" title="Search titles and countries (/)"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>` + designButton(),
+    account: user ? `<a class="dn-account" href="/profile.html" aria-label="${esc(user.username)}, your profile" title="${esc(user.username)}">${face(user)}</a>` : '<a class="btn dn-signin" href="/AniLoop/#account">Sign in</a>',
+  });
+}
+// Someone with a saved sign-in gets the picture's place at once, so nothing moves when the account has loaded.
+const waiting = [store.get('loops-cloud-auth-v1'), store.get('aniloop-cloud-auth-v1')].some(Boolean) && store.get('aniloop-cloud-auth-mode') !== 'out' ? {username: '…'} : null;
+paintHeader(waiting);
+
+// ---------- looks: every Loop keeps its theme and Dark/Colour in this browser ----------
+// AniLoop, GameLoop and ToonLoop save a whole look and list their colours in theme-tokens.json. GeoLoop and PokeLoop save
+// only the theme's id and write the colours in themes.css.
+const isCss = ({id}) => id === 'geoloop' || id === 'pokeloop';
+const lookKey = (loop) => (isCss(loop) ? 'loop-theme:' + loop.id : loop.id + '-appearance-v1');
+// A look saved before the colour themes arrived that still says 'mauve' means 'original', as in each Loop (ORIGINAL_THEME_SINCE).
+const ORIGINAL_SINCE = {aniloop: Date.UTC(2026, 11, 19, 3), gameloop: Date.UTC(2026, 11, 19, 4), toonloop: Date.UTC(2026, 11, 19, 4)};
+function savedLook(loop) {
+  try {
+    const look = JSON.parse(store.get(lookKey(loop)));
+    return look && typeof look === 'object' ? look : {};
+  } catch { return {}; }
+}
+function themeOf(loop) {
+  if (isCss(loop)) return store.get(lookKey(loop)) || 'original';
+  const {theme, savedAt} = savedLook(loop);
+  return typeof theme !== 'string' || (theme === 'mauve' && !(Number(savedAt) >= ORIGINAL_SINCE[loop.id])) ? 'original' : theme;
+}
+const modeOf = (id) => (store.get('loop-design-mode:' + id) ?? store.get('loop-design-mode')) === 'color' ? 'color' : 'dark';
+function saveTheme(loop, theme) {
+  store.set(lookKey(loop), isCss(loop) ? theme : JSON.stringify({...savedLook(loop), theme, savedAt: Date.now()}));
+}
+/** themes.css → {desert: {dark: {bg, surface, fg, muted, accent, accentFg}, color: {…}}} */
 function readThemes(css) {
   const themes = {};
-  for (const [, theme, dmode, rules] of css.matchAll(/\[data-theme='(\w+)'\]\[data-dmode='(\w+)'\]\s*\{([^}]*)\}/g)) {
-    const colour = (name) => rules.match(new RegExp(name + ':\\s*(#[0-9a-f]{6})', 'i'))?.[1];
-    const accent = colour('--dn-accent');
-    (themes[theme] ||= {})[dmode] = {accent, accentFg: colour('--dn-accent-fg'), accentInk: accent};
+  for (const [, theme, mode, rules] of css.matchAll(/\[data-theme='(\w+)'\]\[data-dmode='(\w+)'\]\s*\{([^}]*)\}/g)) {
+    const colour = (name) => rules.match(new RegExp(`--dn-${name}:\\s*(#[0-9a-f]{3,6})`, 'i'))?.[1];
+    (themes[theme] ||= {})[mode] = {bg: colour('bg'), surface: colour('surface'), fg: colour('fg'), muted: colour('muted'), accent: colour('accent'), accentFg: colour('accent-fg')};
   }
-  return {themes};
+  return themes;
 }
-function loadTokens(l) {
-  return (tokenFiles[l.id] ||= fetch(l.url + (l.css ? 'assets/themes.css' : 'assets/theme-tokens.json'))
-    .then((r) => (!r.ok ? null : l.css ? r.text().then(readThemes) : r.json()))
-    .catch(() => null)
-    .then((j) => (tokenData[l.id] = j && typeof j === 'object' && j.themes && typeof j.themes === 'object' ? j.themes : {})));
+const files = {}, palettes = {};
+const loadPalettes = (loop) => (files[loop.id] ||= fetch(path(loop) + 'assets/' + (isCss(loop) ? 'themes.css' : 'theme-tokens.json'))
+  .then((r) => { if (!r.ok) throw new Error(r.status); return isCss(loop) ? r.text().then(readThemes) : r.json().then((j) => j.themes); })
+  .then((themes) => { palettes[loop.id] = themes; })
+  .catch(() => { delete files[loop.id]; }));
+/** The colours of a theme as inline style. 'original', or a file that did not load, leaves the palette in hub.css. */
+function paletteStyle(loop, theme, mode, names = ['bg', 'surface', 'fg', 'muted', 'accent', 'accentFg']) {
+  const palette = theme !== 'original' && palettes[loop.id]?.[theme]?.[mode];
+  return palette ? names.filter((n) => /^#[0-9a-f]{3,6}$/i.test(palette[n])).map((n) => `--${n}:${palette[n]}`).join(';') : '';
 }
-// waits for the needed token files (at most ms), so covers usually appear in their colours straight away
-function loadLooks(ms) {
-  const need = LOOPS.filter((l) => lookTheme(l) !== 'original').map((l) => loadTokens(l).then(() => paintLooks()));
-  return need.length ? Promise.race([Promise.all(need), new Promise((ok) => setTimeout(ok, ms))]) : Promise.resolve();
-}
+/** A cover wears the theme picked for that Loop. Its picture stays, only the accent changes. */
 function paintLooks() {
-  for (const l of LOOPS) {
-    const el = document.querySelector('#cards > .s-' + l.id);
-    if (!el) continue;
-    const theme = lookTheme(l);
-    const t = theme !== 'original' && tokenData[l.id] && Object.hasOwn(tokenData[l.id], theme) ? tokenData[l.id][theme]?.[mode()] : null;
-    const ok = t && HEX.test(t.accent) && HEX.test(t.accentFg) && HEX.test(t.accentInk);
-    for (const [prop, key] of [['--accent', 'accent'], ['--accentFg', 'accentFg'], ['--accentInk', 'accentInk']]) {
-      if (ok) el.style.setProperty(prop, t[key]); else el.style.removeProperty(prop);
-    }
-    if (ok) el.dataset.look = theme; else delete el.dataset.look;
-    // The dot in the menu and the bar under "Today" follow the cover.
-    const accent = getComputedStyle(el).getPropertyValue('--accent');
-    document.querySelector('#loops-menu [data-dot="' + l.id + '"]').style.setProperty('--dot', accent);
-    document.querySelector('[data-seg="' + l.id + '"]').style.setProperty('--segment', accent);
-  }
+  for (const loop of LOOPS) for (const el of document.querySelectorAll(`#cards>.s-${loop.id},#my-loops>.s-${loop.id},#segments>.s-${loop.id}`))
+    el.style.cssText = paletteStyle(loop, themeOf(loop), root.dataset.dmode, ['accent', 'accentFg']);
 }
-addEventListener('storage', (e) => {
-  if (e.key === null || LOOPS.some((l) => e.key === LOOK_KEY(l))) loadLooks(0).then(paintLooks);
-});
+new MutationObserver(paintLooks).observe(root, {attributeFilter: ['data-dmode']});
+addEventListener('storage', () => { paintLooks(); paintThemes(); });
 
-function paintMode() { $('#root').className = mode(); store.set('loop-accent:', getComputedStyle($('.s-hub')).getPropertyValue('--accent')); paintLooks(); const [icon, label] = LABEL[mode()].split(' '); $('#mode').textContent = icon; $('#mode').setAttribute('aria-label', 'Theme: ' + label); }
-/** Ink outlines with matching points, so the browser can blend them natively without rebuilding a path per frame. */
-function inkFrames(x, y, reach) {
-  const POINTS = 140, DROP = 12, SAMPLES = 360, TURN = Math.PI * 2, random = (a, b) => a + Math.random() * (b - a);
-  // The control often sits in a corner. Spend the detail on directions that have page in front of them.
-  const room = Array.from({length: SAMPLES}, (_, i) => {
-    const c = Math.cos((i / SAMPLES) * TURN), d = Math.sin((i / SAMPLES) * TURN);
-    return Math.min(c > 0 ? (innerWidth - x) / c : c < 0 ? -x / c : Infinity, d > 0 ? (innerHeight - y) / d : d < 0 ? -y / d : Infinity) + reach * 0.06;
-  });
-  const sum = room.reduce((a, b) => a + b, 0), angles = [];
-  for (let i = 0, seen = 0; i < SAMPLES; i++) {
-    seen += room[i] / sum;
-    while (angles.length < POINTS && angles.length / POINTS < seen) angles.push((i / SAMPLES) * TURN + (angles.length % 5) * 1e-4);
-  }
-  angles.push(TURN);
-  const toward = (share) => angles[Math.min(POINTS - 1, Math.floor(share * POINTS))];
-  // Slow swells give the blot its shape. Fingers run ahead of it and droplets fly further still.
-  const waves = [2, 3, 5, 8, 13, 21].map((n) => ({n, size: random(0.6, 1) * 0.26 / Math.sqrt(n), at: random(0, TURN), drift: random(-1.6, 1.6)}));
-  const fingers = Array.from({length: 13}, (_, i) => ({at: toward((i + random(0.1, 0.9)) / 13), width: random(0.035, 0.075), size: random(0.12, 0.5)}));
-  const drops = Array.from({length: 14}, (_, i) => ({at: toward((i + random(0, 1)) / 14), far: random(1.25, 1.75), size: random(0.008, 0.038), from: random(0.03, 0.5)}));
-  const point = (angle, r) => `${(x + Math.cos(angle) * r).toFixed(1)}px ${(y + Math.sin(angle) * r).toFixed(1)}px`;
-  const order = [...drops].sort((a, b) => a.at - b.at);
-  const steps = [0, 0.1, 0.22, 0.36, 0.52, 0.7, 0.86, 1];
-  return steps.map((t) => {
-    const last = t === 1, body = reach * (0.02 + 0.98 * Math.pow(t, 1.5)) * (last ? 1.05 : 1);
-    const edge = (angle) => {
-      if (last) return body;
-      let r = 1;
-      for (const w of waves) r += w.size * Math.sin(w.n * angle + w.at + w.drift * t * 3);
-      for (const f of fingers) {
-        const off = Math.atan2(Math.sin(angle - f.at), Math.cos(angle - f.at)) / f.width;
-        r += f.size * Math.exp(-off * off) * Math.sin(Math.PI * Math.min(1, t + 0.15));
-      }
-      return body * Math.max(0.35, r) * (t ? 1 : 0);
-    };
-    const outline = [];
-    let next = 0;
-    for (let i = 0; i <= POINTS; i++) {
-      const angle = angles[i];
-      outline.push(point(angle, edge(angle)));
-      // A droplet hangs on a zero-width line, so it looks separate from the blot.
-      while (next < order.length && i < POINTS && order[next].at < angles[i + 1]) {
-        const d = order[next++], here = point(angle, edge(angle));
-        const shown = last ? 0 : Math.max(0, Math.min(1, (t - d.from) / 0.15));
-        const far = shown ? body * d.far : edge(d.at), size = reach * d.size * shown;
-        const cx = Math.cos(d.at) * far, cy = Math.sin(d.at) * far;
-        for (let k = 0; k <= DROP; k++) {
-          const a = d.at + Math.PI + (k / DROP) * TURN, stretch = 1 + 0.25 * Math.cos(2 * (a - d.at));
-          outline.push(`${(x + cx + Math.cos(a) * size * stretch).toFixed(1)}px ${(y + cy + Math.sin(a) * size * stretch).toFixed(1)}px`);
-        }
-        outline.push(here);
-      }
-    }
-    return {offset: t, clipPath: `polygon(${outline.join(',')})`};
-  });
-}
-let activeInk;
-function inkTransition(origin, change) {
-  if (activeInk) {
-    // The running reveal shows the live page, so apply this click under it. Cancelling it here crashed Chromium.
-    return activeInk.updateCallbackDone.then(change, change);
-  }
-  if (!document.startViewTransition || !window.KeyframeEffect ||
-      !('pseudoElement' in KeyframeEffect.prototype) || matchMedia('(prefers-reduced-motion: reduce)').matches)
-    return change();
-  const rect = origin?.getBoundingClientRect?.();
-  const x = rect ? rect.left + rect.width / 2 : origin?.clientX ?? innerWidth / 2;
-  const y = rect ? rect.top + rect.height / 2 : origin?.clientY ?? innerHeight / 2;
-  const radius = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 1;
-  let transition;
-  try {
-    transition = document.startViewTransition(change);
-  } catch {
-    return change();
-  }
-  activeInk = transition;
-  // Some engines send taps on a live snapshot to <html>. Forward only taps on theme controls.
-  const retap = event => {
-    if (!event.detail || event.target !== document.documentElement) return;
-    for (const button of document.querySelectorAll('#mode')) {
-      const r = button.getBoundingClientRect();
-      if (event.clientX >= r.left && event.clientX < r.right && event.clientY >= r.top && event.clientY < r.bottom) {
-        button.click();
-        return;
-      }
-    }
+// ---------- start page ----------
+const progress = Object.fromEntries(LOOPS.map(({id}) => [id, {score: 0, finished: false}]));
+const set = (name, value) => document.querySelectorAll(`[data-v="${name}"]`).forEach((el) => { el.textContent = value; });
+function buildHome() {
+  $('#segments').innerHTML = LOOPS.map((l) => `<span class="s-${l.id}" title="${l.name}"></span>`).join('');
+  $('#cards').innerHTML = LOOPS.map((l, i) => `<div class="s-${l.id}"><a href="${path(l)}" class="card cover"><img src="${COVERS[l.id].img}" alt="" loading="lazy" style="object-position:${COVERS[l.id].pos}">
+    <span class="lbl slot">Slot 0${i + 1}</span><div class="cover-text"><div class="d logo">${logo(l)}</div>
+    <div class="row"><span class="lbl">Today</span><span data-score="${l.id}"></span></div><div class="bar"><i data-bar="${l.id}"></i></div>
+    <span class="btn" data-play="${l.id}"></span></div></a></div>`).join('') + '<div class="card more"><span class="d" aria-hidden="true">+</span><span class="d">More Loops coming</span></div>';
+  set('total', LOOPS.length);
+  const tick = () => {
+    const now = new Date(), left = 86400 - Math.floor(now / 1000) % 86400;
+    $('#date').textContent = now.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC'});
+    $('#reset-time').textContent = [Math.floor(left / 3600), Math.floor(left / 60) % 60, left % 60].map((n) => String(n).padStart(2, '0')).join(':');
   };
-  document.addEventListener('click', retap, true);
-  const release = () => {
-    document.removeEventListener('click', retap, true);
-    if (activeInk === transition) activeInk = null;
-  };
-  transition.finished.then(release, release);
-  transition.ready.then(() => {
-    if (activeInk !== transition) return;
-    document.documentElement.animate(inkFrames(x, y, radius), {
-      // Long enough to see the blot spread. At 250 ms with a strong ease-out it was only a flash.
-      duration: 650, easing: 'cubic-bezier(.3,.4,.6,1)', pseudoElement: '::view-transition-new(root)',
-    });
-  }).catch(() => transition.skipTransition());
-  return transition.updateCallbackDone;
+  tick();
+  setInterval(tick, 1000);
+  paintProgress();
 }
-$('#mode').addEventListener('click', (e) => {
-  requestedMode = MODES[(MODES.indexOf(mode()) + 1) % MODES.length];
-  store.set(MODE_KEY, requestedMode);
-  inkTransition(e.detail ? e : e.currentTarget, paintMode);
-});
-addEventListener('storage', (e) => {
-  if (e.key === MODE_KEY || e.key === null) {
-    requestedMode = e.newValue;
-    paintMode();
-  }
-});
-paintMode();
-// Loop menu next to the name
-const loopsBtn = $('.loops-btn'), loopsMenu = $('#loops-menu');
-for (const loop of LOOPS) {
-  const link = document.createElement('a');
-  link.href = loop.url;
-  link.setAttribute('role', 'menuitem');
-  link.dataset.dot = loop.id;
-  link.style.setProperty('--dot', loop.color);
-  link.append(document.createElement('i'), loop.name);
-  loopsMenu.insertBefore(link, loopsMenu.querySelector('.soon'));
-}
-loopsBtn.addEventListener('click', (e) => { e.stopPropagation(); loopsMenu.hidden = !loopsMenu.hidden; loopsBtn.setAttribute('aria-expanded', String(!loopsMenu.hidden)); });
-document.addEventListener('click', (e) => { if (!loopsMenu.hidden && !e.target.closest('#loops-menu')) { loopsMenu.hidden = true; loopsBtn.setAttribute('aria-expanded', 'false'); } });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !loopsMenu.hidden) { loopsMenu.hidden = true; loopsBtn.setAttribute('aria-expanded', 'false'); loopsBtn.focus(); } });
-
-$('#segments').innerHTML = LOOPS.map((l) => '<span class="dseg" style="--segment:' + l.color + '" data-seg="' + l.id + '" title="' + l.name + '"></span>').join('');
-await loadLooks(800);
-$('#cards').innerHTML = LOOPS.map((l, i) => '<div class="s-' + l.id + '" style="display:contents"><a href="' + l.url + '" class="card hv" style="color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:360px">'
-  // The picture fills the whole card and fades out toward the text; AniLoop's dots cover the whole card.
-  + '<img class="bw" src="' + l.img + '" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:' + l.pos + ';z-index:-2">'
-  + '<div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 25%,color-mix(in srgb,var(--surface) 70%,transparent) 58%,var(--surface) 92%)"></div><div class="scan"></div><div class="tone" style="opacity:.5"></div>'
-  + '<span class="lbl" style="position:absolute;left:12px;top:10px;color:#fff;background:#000;padding:2px 8px">Slot 0' + (i + 1) + '</span>'
-  + '<div style="padding:12px 18px 18px;display:flex;flex-direction:column;gap:6px;position:relative"><div class="d" style="font-size:32px;line-height:1.05">' + l.logo + '</div>'
-  + '<div style="display:flex;justify-content:space-between"><span class="lbl">Today</span><span style="font-size:14px" data-score="' + l.id + '">0 / ' + maxOf(l).toLocaleString('en') + '</span></div><div class="bar"><i data-bar="' + l.id + '" style="width:0"></i></div>'
-  + '<span class="btn" style="margin-top:8px;align-self:flex-start;font-size:17px;padding:7px 20px;min-height:40px" data-play="' + l.id + '">▶ Play</span></div></a></div>').join('')
-  + '<div class="card more"><span class="d" aria-hidden="true">+</span><span class="d">More Loops coming</span></div>';
-paintLooks();
-setAll('total', LOOPS.length);
-
 function paintProgress() {
-  const done = LOOPS.filter((l) => progress[l.id].finished);
-  setAll('done', done.length);
-  setAll('points', fmt(LOOPS.reduce((n, l) => n + progress[l.id].score, 0)));
-  for (const l of LOOPS) {
-    const p = progress[l.id];
-    document.querySelector('[data-seg="' + l.id + '"]').classList.toggle('done', p.finished);
-    document.querySelector('[data-score="' + l.id + '"]').textContent = fmt(p.score) + ' / ' + fmt(maxOf(l));
-    document.querySelector('[data-bar="' + l.id + '"]').style.width = Math.min(100, (p.score / maxOf(l)) * 100) + '%';
-    document.querySelector('[data-play="' + l.id + '"]').textContent = p.finished ? '✓ Done' : p.score ? '▶ Continue' : '▶ Play';
-  }
-  const next = LOOPS.find((l) => !progress[l.id].finished);
-  $('#next').href = next ? next.url : '#loops';
+  LOOPS.forEach((l, i) => {
+    const {score, finished} = progress[l.id];
+    $('#segments').children[i].classList.toggle('done', finished);
+    $(`[data-score="${l.id}"]`).textContent = `${fmt(score)} / ${fmt(maxOf(l))}`;
+    $(`[data-bar="${l.id}"]`).style.width = Math.min(100, (score / maxOf(l)) * 100) + '%';
+    $(`[data-play="${l.id}"]`).textContent = finished ? '✓ Done' : score ? '▶ Continue' : '▶ Play';
+  });
+  set('done', LOOPS.filter(({id}) => progress[id].finished).length);
+  set('points', fmt(LOOPS.reduce((n, {id}) => n + progress[id].score, 0)));
+  const next = LOOPS.find(({id}) => !progress[id].finished);
+  $('#next').href = next ? path(next) : '#loops';
   $('#next-label').textContent = next ? '▶ Next: ' + next.name : '✓ All Dailies done';
 }
-function tick() {
-  const now = new Date();
-  $('#date').textContent = now.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC'}).toUpperCase();
-}
-tick(); setInterval(tick, 1000); paintProgress();
 
-let signedIn = false;
-// account: streak, shards and today's Dailies (same Supabase login as the apps)
+// ---------- profile ----------
+function paintProfile(user, results) {
+  const {rewards, streaks, achievements, catalogues} = results || {};
+  $('#me').innerHTML = user
+    ? `${face(user)}<div><h1>${esc(user.username)}</h1><p>One account for all ${LOOPS.length} Loops.</p></div><a class="btn small ghost" href="/AniLoop/#account">Account settings</a>`
+    : '<div><h1>Your profile</h1><p>Sign in to see your streaks, Loop Shards and achievements from every Loop in one place.</p></div><a class="btn" href="/AniLoop/#account">Sign in</a>';
+  $('#stats').hidden = !user;
+  // null: that Loop did not answer. It shows a dash and is left out of the totals.
+  const rows = LOOPS.map((l, i) => ({
+    l, streak: streaks?.[i]?.daily?.current ?? null, shards: rewards?.[i]?.rewards?.balance ?? null,
+    unlocked: achievements?.[i]?.unlocked ? Object.keys(achievements[i].unlocked).length : null, all: catalogues?.[i]?.length,
+  }));
+  const known = (key) => rows.map((r) => r[key]).filter((n) => n !== null), sum = (key) => (known(key).length ? fmt(known(key).reduce((a, b) => a + b, 0)) : '–');
+  set('streak', known('streak').length ? fmt(Math.max(...known('streak'))) + ' d' : '–');
+  set('shards', sum('shards'));
+  set('achievements', sum('unlocked'));
+  set('today', results ? `${LOOPS.filter(({id}) => progress[id].finished).length} / ${LOOPS.length}` : '–');
+  const value = (n, unit = '') => (n === null ? '–' : fmt(n) + unit);
+  $('#my-loops').innerHTML = rows.map(({l, streak, shards, unlocked, all}) => `<div class="s-${l.id}"><article class="card"><h3 class="d logo" style="margin:0">${logo(l)}</h3>
+    ${user ? `<div><div class="row"><span class="lbl">Today</span><span>${fmt(progress[l.id].score)} / ${fmt(maxOf(l))}</span></div><div class="bar"><i style="width:${Math.min(100, (progress[l.id].score / maxOf(l)) * 100)}%"></i></div></div>
+    <dl><div><dt class="lbl">Streak</dt><dd>${value(streak, ' d')}</dd></div><div><dt class="lbl">Shards</dt><dd>${value(shards)}</dd></div><div><dt class="lbl">Awards</dt><dd>${value(unlocked)}${unlocked !== null && all ? ` / ${all}` : ''}</dd></div></dl>` : `<p style="margin:0;color:var(--muted)">${esc(l.description)}</p>`}
+    <div class="buttons"><a class="btn small" href="${path(l)}">${progress[l.id].finished ? '✓ Done' : '▶ Play'}</a><a class="btn small ghost" href="${path(l)}#shop">Shop</a></div></article></div>`).join('');
+  paintLooks();
+}
+
+// Themes: one tab for this site, one for each Loop. This site wears the colours of the Loops.
+const SITE = {id: 'dailyloops', name: 'Daily Loops'};
+const SITE_THEMES = [{id: 'original', name: 'Original', description: 'Black and white, or mint in Colour.'}, ...LOOPS.map(({id, name, tagline}) => ({id, name, description: `The colours of ${name}. ${tagline}!`}))];
+const lists = {dailyloops: SITE_THEMES};
+let tab = SITE;
+/** The theme names come from each Loop, so a new theme there shows up here. */
+async function loadThemes(loop) {
+  if (lists[loop.id]) return;
+  const [{THEMES}] = await Promise.all([import(`${path(loop)}assets/${isCss(loop) ? 'cosmetics' : 'loop'}.js`), loadPalettes(loop)]);
+  lists[loop.id] = THEMES.map((theme) => (Array.isArray(theme) ? {id: theme[0], name: theme[1], description: theme[2]} : theme));
+}
+function paintThemes() {
+  const panel = $('#theme-panel');
+  if (!panel || !lists[tab.id]) return;
+  const site = tab === SITE, chosen = site ? root.dataset.theme : themeOf(tab), mode = site ? root.dataset.dmode : modeOf(tab.id), [first, second] = [tab.name.slice(0, -4 - site).trim(), site ? 'Loops' : 'Loop'];
+  const half = (id, m) => `<span class="s-${site && id !== 'original' ? id : tab.id}" data-dmode="${m}" style="display:contents;${site ? '' : paletteStyle(tab, id, m)}"><span class="theme-half" style="color:var(--fg);background:linear-gradient(100deg,var(--bg) 58%,var(--surface) 58.5%)"><span class="theme-word" style="color:var(--fg)">${first}<span style="color:var(--accent)">${second}</span></span><i style="color:var(--accentFg);background:var(--accent)">Aa</i></span></span>`;
+  // Only this site's own controls carry data-…-target: design-next.js handles those, with the ink animation.
+  panel.innerHTML = `<div class="tabs" role="group" aria-label="${tab.name}: Dark or Colour">${[['dark', '☾ Dark'], ['color', '◐ Colour']].map(([m, text]) => `<button type="button" class="tab" ${site ? 'data-design-toggle-target' : 'data-loop-mode'}="${m}" aria-pressed="${m === mode}">${text}</button>`).join('')}</div>
+    <div class="theme-tiles${site ? ' is-site' : ''}">${lists[tab.id].map(({id, name, description}) => `<button type="button" class="theme-tile" ${site ? 'data-theme-target' : 'data-loop-theme'}="${id}" aria-pressed="${id === chosen}">${half(id, 'dark')}${half(id, 'color')}<strong>${esc(name)}</strong><small>${esc(description)}</small></button>`).join('')}</div>`;
+}
+function buildThemes() {
+  const tabs = $('#theme-tabs');
+  tabs.innerHTML = [SITE, ...LOOPS].map((l) => `<button type="button" class="tab" data-tab="${l.id}" aria-pressed="${l === tab}">${l.name}</button>`).join('');
+  tabs.addEventListener('click', async ({target}) => {
+    const id = target.closest('[data-tab]')?.dataset.tab;
+    if (!id) return;
+    const loop = LOOPS.find((l) => l.id === id) || SITE;
+    tab = loop;
+    for (const button of tabs.children) button.setAttribute('aria-pressed', String(button.dataset.tab === id));
+    $('#theme-status').textContent = '';
+    await loadThemes(loop).then(paintThemes, () => {
+      if (tab === loop) { $('#theme-panel').replaceChildren(); $('#theme-status').textContent = `The themes of ${loop.name} could not load. Try again later.`; }
+    });
+  });
+  $('#theme-panel').addEventListener('click', ({target}) => {
+    const {loopTheme, loopMode} = target.closest('button')?.dataset || {};
+    if (loopTheme) saveTheme(tab, loopTheme);
+    else if (loopMode) store.set('loop-design-mode:' + tab.id, loopMode);
+    else return;
+    // The buttons stay, so the keyboard focus stays too.
+    for (const button of $('#theme-panel').querySelectorAll(loopTheme ? '[data-loop-theme]' : '[data-loop-mode]')) button.setAttribute('aria-pressed', String(button === target.closest('button')));
+    const accent = palettes[tab.id]?.[themeOf(tab)]?.[modeOf(tab.id)]?.accent || getComputedStyle($(`#my-loops>.s-${tab.id}`)).getPropertyValue('--accent').trim();
+    store.set('loop-accent:' + tab.id, accent);
+    paintLooks();
+    $('#theme-status').textContent = `Saved for ${tab.name} in this browser.`;
+  });
+  paintThemes();
+}
+
+const home = $('#cards'), profile = $('#me');
+if (home) buildHome();
+if (profile) { paintProfile(waiting); buildThemes(); }
+paintLooks();
+Promise.all(LOOPS.filter((l) => themeOf(l) !== 'original').map(loadPalettes)).then(paintLooks);
+
+// ---------- account: one Supabase sign-in for this site and all Loops ----------
 try {
-  const [{runtimeConfig}, {createCloudRuntime}] = await Promise.all([import('/AniLoop/assets/runtime-config.js'), import('/AniLoop/assets/cloud-runtime.js')]);
+  const [{runtimeConfig}, {createCloudRuntime}, {across}] = await Promise.all(['assets/runtime-config', 'shared/assets/cloud-runtime', 'shared/assets/across'].map((file) => import(`/AniLoop/${file}.js`)));
   const cloud = createCloudRuntime(runtimeConfig);
   await cloud.start();
-  const account = cloud.signedIn ? await cloud.api('/api/account') : null;
-  signedIn = !!account?.user;
-  if (account?.user) {
-    $('#account').textContent = account.user.username;
-    $('#account').title = account.user.username;
-    const base = runtimeConfig.supabaseUrl.replace(/\/$/, '');
-    const call = (fn, p) => fetch(base + '/functions/v1/' + fn, {method: 'POST', headers: {apikey: runtimeConfig.publishableKey, Authorization: 'Bearer ' + cloud.accessToken, 'Content-Type': 'application/json'}, body: JSON.stringify({path: p, method: 'GET'})}).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const [rewards, ...dailies] = await Promise.all([cloud.api('/api/rewards').catch(() => null), ...LOOPS.map((l) => call(l.id, '/api/daily'))]);
-    const r = rewards?.rewards;
-    if (r) { setAll('streak', fmt(r.streak || 0)); setAll('shards', fmt(r.balance || 0)); }
-    LOOPS.forEach((l, i) => { const d = dailies[i]; if (d) progress[l.id] = {score: d.score || 0, finished: !!d.finished}; });
-    paintProgress();
-  } else { $('#account').textContent = 'Sign in'; }
-} catch (e) {
-  if (signedIn) $('#status').textContent = 'Could not load your Dailies right now.';
+  const {user} = cloud.signedIn ? await cloud.api('/api/account') : {};
+  if (user || waiting) {
+    paintHeader(user);
+    if (profile) paintProfile(user);
+  }
+  if (user) {
+    if (home || profile) {
+      const all = (route) => across(cloud.accessToken, route).then((rows) => rows.map(({data}) => data));
+      const [dailies, streaks, rewards, achievements, catalogues] = await Promise.all([all('/api/daily'), all('/api/streaks'), ...(profile ? [all('/api/rewards'), all('/api/achievements'),
+        Promise.all(LOOPS.map((l) => fetch(path(l) + 'assets/achievement-catalogue.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)))] : [])]);
+      LOOPS.forEach(({id}, i) => { if (dailies[i]) progress[id] = {score: dailies[i].score || 0, finished: !!dailies[i].finished}; });
+      if (home) { paintProgress(); set('streak', Math.max(0, ...streaks.map((s) => s?.daily?.current || 0))); }
+      if (profile) paintProfile(user, {rewards, streaks, achievements, catalogues});
+      if (dailies.includes(null)) $('#status').textContent = 'Some Loops did not answer. Reload the page to try again.';
+    }
+  }
+} catch {
+  if (waiting) { paintHeader(); if (profile) paintProfile(null); }
+  if ($('#status')) $('#status').textContent = 'Could not load your account right now.';
 }
