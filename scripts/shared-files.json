@@ -48,6 +48,7 @@
   "shared/assets/daily-model.js": ["AniLoop","GameLoop","ToonLoop"],
   "shared/assets/daily-navigation.js": ["AniLoop","GameLoop","ToonLoop"],
   "shared/assets/daily-stats.js": ["AniLoop","GameLoop","ToonLoop"],
+  "shared/assets/unique-board.js": ["AniLoop","GameLoop","ToonLoop","GeoLoop","PokeLoop"],
   "shared/assets/daily-ui.js": ["AniLoop","GameLoop","ToonLoop","GeoLoop","PokeLoop"],
   "shared/assets/design-next.after.css": ["AniLoop","GameLoop","ToonLoop"],
   "shared/assets/design-next.css": ["AniLoop","GameLoop","ToonLoop"],
