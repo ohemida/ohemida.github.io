@@ -16,7 +16,7 @@ const COVERS = {
   gameloop: {img: 'branding/celeste.webp', pos: 'center 64%'},
   toonloop: {img: 'branding/alice.webp', pos: '90% center'},
   geoloop: {img: 'branding/geoloop.svg', pos: 'center'},
-  pokeloop: {img: 'branding/pokeloop.svg', pos: 'center 60%', max: 50000},
+  pokeloop: {img: 'branding/pokeloop.svg', pos: 'center 60%', max: 100000},
 };
 const path = (loop) => `/${loop.name}/`, maxOf = (loop) => COVERS[loop.id].max || 100000;
 const logo = ({name}) => `${name.slice(0, -4)}<span class="acc">${name.slice(-4)}</span>`;
@@ -97,7 +97,7 @@ new MutationObserver(paintLooks).observe(root, {attributeFilter: ['data-dmode']}
 addEventListener('storage', () => { paintLooks(); paintThemes(); });
 
 // ---------- start page ----------
-const progress = Object.fromEntries(LOOPS.map(({id}) => [id, {score: 0, finished: false}]));
+const progress = Object.fromEntries(LOOPS.map(({id}) => [id, {score: null, finished: false}]));
 const set = (name, value) => document.querySelectorAll(`[data-v="${name}"]`).forEach((el) => { el.textContent = value; });
 function buildHome() {
   $('#segments').innerHTML = LOOPS.map((l) => `<span class="s-${l.id}" title="${l.name}"></span>`).join('');
@@ -120,37 +120,38 @@ function paintProgress() {
   LOOPS.forEach((l, i) => {
     const {score, finished} = progress[l.id];
     $('#segments').children[i].classList.toggle('done', finished);
-    $(`[data-score="${l.id}"]`).textContent = `${fmt(score)} / ${fmt(maxOf(l))}`;
+    $(`[data-score="${l.id}"]`).textContent = score == null ? '–' : `${fmt(score)} / ${fmt(maxOf(l))}`;
     $(`[data-bar="${l.id}"]`).style.width = Math.min(100, (score / maxOf(l)) * 100) + '%';
-    $(`[data-play="${l.id}"]`).textContent = t(finished ? '✓ Done' : score ? '▶ Continue' : '▶ Play');
+    $(`[data-play="${l.id}"]`).textContent = score == null && waiting ? '–' : t(finished ? '✓ Done' : score ? '▶ Continue' : '▶ Play');
   });
-  set('done', LOOPS.filter(({id}) => progress[id].finished).length);
-  set('points', fmt(LOOPS.reduce((n, {id}) => n + progress[id].score, 0)));
-  const next = LOOPS.find(({id}) => !progress[id].finished);
+  set('done', waiting && LOOPS.some(({id}) => progress[id].score == null) ? '–' : LOOPS.filter(({id}) => progress[id].finished).length);
+  set('points', waiting && LOOPS.some(({id}) => progress[id].score == null) ? '–' : fmt(LOOPS.reduce((n, {id}) => n + progress[id].score, 0)));
+  const next = LOOPS.find(({id}) => progress[id].score != null && !progress[id].finished) ||
+    LOOPS.find(({id}) => !progress[id].finished);
   $('#next').href = next ? path(next) : '#loops';
   $('#next-label').textContent = next ? t('▶ Next: {name}', next) : t('✓ All Dailies done');
 }
 
 // ---------- profile ----------
 function paintProfile(user, results) {
-  const {rewards, streaks, achievements, catalogues} = results || {};
+  const summaries = results || [];
   $('#me').innerHTML = user
     ? `${face(user)}<div><h1>${esc(user.username)}</h1><p>${t('One account for all {n} Loops.', {n: LOOPS.length})}</p></div><a class="btn small ghost" href="/AniLoop/#account">Account settings</a>`
     : '<div><h1>Your profile</h1><p>Sign in to see your streaks, Loop Shards and achievements from every Loop in one place.</p></div><a class="btn" href="/AniLoop/#account">Sign in</a>';
   $('#stats').hidden = !user;
   // null: that Loop did not answer. It shows a dash and is left out of the totals.
   const rows = LOOPS.map((l, i) => ({
-    l, streak: streaks?.[i]?.daily?.current ?? null, shards: rewards?.[i]?.rewards?.balance ?? null,
-    unlocked: achievements?.[i]?.unlocked ? Object.keys(achievements[i].unlocked).length : null, all: catalogues?.[i]?.length,
+    l, streak: summaries[i]?.daily?.current ?? null, shards: summaries[i]?.balance ?? null,
+    unlocked: summaries[i]?.unlocked ?? null, all: summaries[i]?.awardCount,
   }));
   const known = (key) => rows.map((r) => r[key]).filter((n) => n !== null), sum = (key) => (known(key).length ? fmt(known(key).reduce((a, b) => a + b, 0)) : '–');
   set('streak', known('streak').length ? t('{n} d', {n: fmt(Math.max(...known('streak')))}) : '–');
   set('shards', sum('shards'));
   set('achievements', sum('unlocked'));
-  set('today', results ? `${LOOPS.filter(({id}) => progress[id].finished).length} / ${LOOPS.length}` : '–');
+  set('today', results && summaries.every(Boolean) ? `${LOOPS.filter(({id}) => progress[id].finished).length} / ${LOOPS.length}` : '–');
   const value = (n, text = '{n}') => (n === null ? '–' : t(text, {n: fmt(n)}));
   $('#my-loops').innerHTML = rows.map(({l, streak, shards, unlocked, all}) => `<div class="s-${l.id}"><article class="card"><h3 class="d logo" style="margin:0">${logo(l)}</h3>
-    ${user ? `<div><div class="row"><span class="lbl">Today</span><span>${fmt(progress[l.id].score)} / ${fmt(maxOf(l))}</span></div><div class="bar"><i style="width:${Math.min(100, (progress[l.id].score / maxOf(l)) * 100)}%"></i></div></div>
+    ${user ? `<div><div class="row"><span class="lbl">Today</span><span>${progress[l.id].score == null ? '–' : fmt(progress[l.id].score)} / ${fmt(maxOf(l))}</span></div><div class="bar"><i style="width:${Math.min(100, (progress[l.id].score / maxOf(l)) * 100)}%"></i></div></div>
     <dl><div><dt class="lbl">Streak</dt><dd>${value(streak, '{n} d')}</dd></div><div><dt class="lbl">Shards</dt><dd>${value(shards)}</dd></div><div><dt class="lbl">Awards</dt><dd>${value(unlocked)}${unlocked !== null && all ? ` / ${all}` : ''}</dd></div></dl>` : `<p style="margin:0;color:var(--muted)">${esc(l.description)}</p>`}
     <div class="buttons"><a class="btn small" href="${path(l)}">${progress[l.id].finished ? '✓ Done' : '▶ Play'}</a><a class="btn small ghost" href="${path(l)}#shop">Shop</a></div></article></div>`).join('');
   translate($('#me'));
@@ -220,6 +221,7 @@ function buildThemes() {
 }
 
 const home = $('#cards'), profile = $('#me');
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 if (home) buildHome();
 if (profile) { paintProfile(waiting); buildThemes(); }
 paintLooks();
@@ -227,7 +229,7 @@ Promise.all(LOOPS.filter((l) => themeOf(l) !== 'original').map(loadPalettes)).th
 
 // ---------- account: one Supabase sign-in for this site and all Loops ----------
 try {
-  const [{runtimeConfig}, {createCloudRuntime}, {across}] = await Promise.all(['assets/runtime-config', 'shared/assets/cloud-runtime', 'shared/assets/across'].map((file) => import(`/AniLoop/${file}.js`)));
+  const [{runtimeConfig}, {createCloudRuntime}, {across}] = await Promise.all(['assets/runtime-config', 'shared/assets/cloud-runtime', 'shared/assets/across'].map((file) => import(`/AniLoop/${file}.js?v=launch12`)));
   const cloud = createCloudRuntime(runtimeConfig);
   await cloud.start();
   const {user} = cloud.signedIn ? await cloud.api('/api/account') : {};
@@ -237,13 +239,57 @@ try {
   }
   if (user) {
     if (home || profile) {
-      const all = (route) => across(cloud.accessToken, route).then((rows) => rows.map(({data}) => data));
-      const [dailies, streaks, rewards, achievements, catalogues] = await Promise.all([all('/api/daily'), all('/api/streaks'), ...(profile ? [all('/api/rewards'), all('/api/achievements'),
-        Promise.all(LOOPS.map((l) => fetch(path(l) + 'assets/achievement-catalogue.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)))] : [])]);
-      LOOPS.forEach(({id}, i) => { if (dailies[i]) progress[id] = {score: dailies[i].score || 0, finished: !!dailies[i].finished}; });
-      if (home) { paintProgress(); set('streak', Math.max(0, ...streaks.map((s) => s?.daily?.current || 0))); }
-      if (profile) paintProfile(user, {rewards, streaks, achievements, catalogues});
-      if (dailies.includes(null)) $('#status').textContent = t('Some Loops did not answer. Reload the page to try again.');
+      let generation = 0, pending, lastDay = new Date().toISOString().slice(0,10);
+      const summaries = Array(LOOPS.length).fill(null);
+      let active = false;
+      async function refresh(only) {
+        active = true;
+        const mine = ++generation;
+        if (mine > 1) await cloud.start();
+        if (mine !== generation) return;
+        $('#status').textContent = '';
+        await across(cloud.accessToken, '/api/streaks?hub=' + (profile ? 'profile' : 'home'), (data,i) => {
+          if (mine !== generation) return;
+          const id = LOOPS[i].id;
+          summaries[i] = data;
+          progress[id] = {score:data?.score ?? null,finished:!!data?.finished};
+          if (home) {
+            paintProgress();
+            const known = summaries.filter(Boolean);
+            set('streak',known.length ? Math.max(...known.map(s => s.daily?.current || 0)) : '–');
+          }
+          if (profile) paintProfile(user,summaries);
+        },only);
+        active = false;
+        if (mine === generation && summaries.includes(null))
+          $('#status').textContent = t('Some Loops did not answer. Reload the page to try again.');
+      }
+      const changed = new Set();
+      const schedule = () => {
+        clearTimeout(pending);
+        pending = setTimeout(() => {
+          if (active) return schedule();
+          const only = changed.size ? new Set(changed) : undefined;
+          changed.clear();
+          refresh(only).catch(() => { active=false; $('#status').textContent=t('Could not load your account right now.'); });
+        },800);
+      };
+      addEventListener('storage', e => {
+        if (e.key === 'loops:progress') {
+          const id = e.newValue?.split(':')[0];
+          if (Object.hasOwn(progress,id)) changed.add(id);
+          if (!document.hidden) schedule();
+        }
+        if (e.key?.includes('cloud-auth') && (!e.oldValue || !e.newValue || e.key.endsWith('-mode'))) location.reload();
+      });
+
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && changed.size) schedule(); });
+      addEventListener('online',schedule);
+      setInterval(() => {
+        const day = new Date().toISOString().slice(0,10);
+        if (lastDay !== day) location.reload();
+      },1000);
+      await refresh();
     }
   }
 } catch {
