@@ -144,8 +144,8 @@ function paintProfile(user, results) {
     l, streak: summaries[i]?.daily?.current ?? null, shards: summaries[i]?.balance ?? null,
     unlocked: summaries[i]?.unlocked ?? null, all: summaries[i]?.awardCount,
   }));
-  const known = (key) => rows.map((r) => r[key]).filter((n) => n !== null), sum = (key) => (known(key).length ? fmt(known(key).reduce((a, b) => a + b, 0)) : '–');
-  set('streak', known('streak').length ? t('{n} d', {n: fmt(Math.max(...known('streak')))}) : '–');
+  const known = (key) => rows.map((r) => r[key]).filter((n) => n !== null), sum = (key) => (known(key).length === LOOPS.length ? fmt(known(key).reduce((a, b) => a + b, 0)) : '–');
+  set('streak', known('streak').length === LOOPS.length ? t('{n} d', {n: fmt(Math.max(...known('streak')))}) : '–');
   set('shards', sum('shards'));
   set('achievements', sum('unlocked'));
   set('today', results && summaries.every(Boolean) ? `${LOOPS.filter(({id}) => progress[id].finished).length} / ${LOOPS.length}` : '–');
@@ -153,7 +153,7 @@ function paintProfile(user, results) {
   $('#my-loops').innerHTML = rows.map(({l, streak, shards, unlocked, all}) => `<div class="s-${l.id}"><article class="card"><h3 class="d logo" style="margin:0">${logo(l)}</h3>
     ${user ? `<div><div class="row"><span class="lbl">Today</span><span>${progress[l.id].score == null ? '–' : fmt(progress[l.id].score)} / ${fmt(maxOf(l))}</span></div><div class="bar"><i style="width:${Math.min(100, (progress[l.id].score / maxOf(l)) * 100)}%"></i></div></div>
     <dl><div><dt class="lbl">Streak</dt><dd>${value(streak, '{n} d')}</dd></div><div><dt class="lbl">Shards</dt><dd>${value(shards)}</dd></div><div><dt class="lbl">Awards</dt><dd>${value(unlocked)}${unlocked !== null && all ? ` / ${all}` : ''}</dd></div></dl>` : `<p style="margin:0;color:var(--muted)">${esc(l.description)}</p>`}
-    <div class="buttons"><a class="btn small" href="${path(l)}">${progress[l.id].finished ? '✓ Done' : '▶ Play'}</a><a class="btn small ghost" href="${path(l)}#shop">Shop</a></div></article></div>`).join('');
+    <div class="buttons"><a class="btn small" href="${path(l)}">${user && progress[l.id].score == null ? l.name : progress[l.id].finished ? '✓ Done' : progress[l.id].score ? '▶ Continue' : '▶ Play'}</a><a class="btn small ghost" href="${path(l)}#shop">Shop</a></div></article></div>`).join('');
   translate($('#me'));
   translate($('#my-loops'));
   paintLooks();
@@ -245,7 +245,10 @@ try {
       async function refresh(only) {
         active = true;
         const mine = ++generation;
-        if (mine > 1) await cloud.start();
+        if (mine > 1) {
+          await cloud.start();
+          if (!cloud.signedIn) return location.reload();
+        }
         if (mine !== generation) return;
         $('#status').textContent = '';
         await across(cloud.accessToken, '/api/streaks?hub=' + (profile ? 'profile' : 'home'), (data,i) => {
@@ -256,7 +259,7 @@ try {
           if (home) {
             paintProgress();
             const known = summaries.filter(Boolean);
-            set('streak',known.length ? Math.max(...known.map(s => s.daily?.current || 0)) : '–');
+            set('streak',known.length === LOOPS.length ? Math.max(...known.map(s => s.daily?.current || 0)) : '–');
           }
           if (profile) paintProfile(user,summaries);
         },only);
