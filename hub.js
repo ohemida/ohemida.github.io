@@ -3,7 +3,7 @@
 import {LOOPS} from '/GeoLoop/shared/assets/loops.js';
 import {designButton, dnHeader, initDesign} from '/GeoLoop/shared/assets/design-next.js';
 import {lang, t, translate} from './lang.js';
-import './search.js';
+import './search.js?v=7';
 
 const $ = (selector) => document.querySelector(selector), root = document.documentElement;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt()};`);

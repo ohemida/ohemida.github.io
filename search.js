@@ -1,4 +1,5 @@
 // Title search across all loops. The index (search.json) loads on first open.
+import {packedData} from '/GeoLoop/shared/assets/packed-data.js';
 import {LOOPS} from '/GeoLoop/shared/assets/loops.js';
 import {lang, t, translate} from './lang.js';
 const MAX = 30;
@@ -28,11 +29,7 @@ const fold = (s) =>
     .trim();
 
 function load() {
-  loading ||= fetch('/search.json?v=6')
-    .then((r) => {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    })
+  loading ||= packedData('/search.json.gz?v=f4cef5dc6a', url => fetch(url, {cache:'force-cache'}))
     .then((data) => {
       index = data.items.map(([loop, title, aliases = [], year]) => ({
         loop: data.loops[loop],

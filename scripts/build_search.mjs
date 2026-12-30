@@ -1,5 +1,7 @@
 // Builds search.json from the sibling loop repos (../AniLoop, ../GameLoop, ../ToonLoop, ../GeoLoop, ../PokeLoop).
 // Run: node scripts/build_search.mjs
+import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -19,5 +21,10 @@ LOOPS.forEach((loop, l) => {
     items.push(year ? [l, title, aliases, year] : [l, title, aliases]);
   }
 });
-writeFileSync(join(root, 'search.json'), JSON.stringify({loops: LOOPS, items}));
+const json = JSON.stringify({loops: LOOPS, items});
+writeFileSync(join(root, 'search.json'), json);
+writeFileSync(join(root, 'search.json.gz'), gzipSync(json, {level:9}));
+const version = createHash('sha256').update(json).digest('hex').slice(0,10);
+const script = join(root, 'search.js');
+writeFileSync(script, readFileSync(script, 'utf8').replace(/search.json.gz\?v=[a-f0-9]+/, 'search.json.gz?v=' + version));
 console.log(items.length, 'titles');
