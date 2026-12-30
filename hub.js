@@ -44,7 +44,8 @@ function paintHeader(user) {
   translate($('.dn-header'));
 }
 // Someone with a saved sign-in gets the picture's place at once, so nothing moves when the account has loaded.
-const waiting = [store.get('loops-cloud-auth-v1'), store.get('aniloop-cloud-auth-v1')].some(Boolean) && store.get('aniloop-cloud-auth-mode') !== 'out' ? {username: '…'} : null;
+const savedAccount = () => [store.get('loops-cloud-auth-v1'), store.get('aniloop-cloud-auth-v1')].some(Boolean) && store.get('aniloop-cloud-auth-mode') !== 'out' ? {username: '…'} : null;
+let waiting = savedAccount();
 paintHeader(waiting);
 
 // ---------- looks: every Loop keeps its theme and Dark/Colour in this browser ----------
@@ -118,11 +119,11 @@ function buildHome() {
 }
 function paintProgress() {
   LOOPS.forEach((l, i) => {
-    const {score, finished} = progress[l.id];
+    const {score, finished, started} = progress[l.id];
     $('#segments').children[i].classList.toggle('done', finished);
     $(`[data-score="${l.id}"]`).textContent = score == null ? '–' : `${fmt(score)} / ${fmt(maxOf(l))}`;
     $(`[data-bar="${l.id}"]`).style.width = Math.min(100, (score / maxOf(l)) * 100) + '%';
-    $(`[data-play="${l.id}"]`).textContent = score == null && waiting ? '–' : t(finished ? '✓ Done' : score ? '▶ Continue' : '▶ Play');
+    $(`[data-play="${l.id}"]`).textContent = score == null && waiting ? '–' : t(finished ? '✓ Done' : started ? '▶ Continue' : '▶ Play');
   });
   set('done', waiting && LOOPS.some(({id}) => progress[id].score == null) ? '–' : LOOPS.filter(({id}) => progress[id].finished).length);
   set('points', waiting && LOOPS.some(({id}) => progress[id].score == null) ? '–' : fmt(LOOPS.reduce((n, {id}) => n + progress[id].score, 0)));
@@ -136,7 +137,7 @@ function paintProgress() {
 function paintProfile(user, results) {
   const summaries = results || [];
   $('#me').innerHTML = user
-    ? `${face(user)}<div><h1>${esc(user.username)}</h1><p>${t('One account for all {n} Loops.', {n: LOOPS.length})}</p></div><a class="btn small ghost" href="/AniLoop/#account">Account settings</a>`
+    ? `${face(user)}<div><h1>${esc(user.username)}</h1><p>${t('One account for all {n} Loops.', {n: LOOPS.length})}</p></div><a class="btn small ghost" href="${path(LOOPS.find(l => l.id === user.loop) || LOOPS[0])}#account">Account settings</a>`
     : '<div><h1>Your profile</h1><p>Sign in to see your streaks, Loop Shards and achievements from every Loop in one place.</p></div><a class="btn" href="/AniLoop/#account">Sign in</a>';
   $('#stats').hidden = !user;
   // null: that Loop did not answer. It shows a dash and is left out of the totals.
@@ -153,7 +154,7 @@ function paintProfile(user, results) {
   $('#my-loops').innerHTML = rows.map(({l, streak, shards, unlocked, all}) => `<div class="s-${l.id}"><article class="card"><h3 class="d logo" style="margin:0">${logo(l)}</h3>
     ${user ? `<div><div class="row"><span class="lbl">Today</span><span>${progress[l.id].score == null ? '–' : fmt(progress[l.id].score)} / ${fmt(maxOf(l))}</span></div><div class="bar"><i style="width:${Math.min(100, (progress[l.id].score / maxOf(l)) * 100)}%"></i></div></div>
     <dl><div><dt class="lbl">Streak</dt><dd>${value(streak, '{n} d')}</dd></div><div><dt class="lbl">Shards</dt><dd>${value(shards)}</dd></div><div><dt class="lbl">Awards</dt><dd>${value(unlocked)}${unlocked !== null && all ? ` / ${all}` : ''}</dd></div></dl>` : `<p style="margin:0;color:var(--muted)">${esc(l.description)}</p>`}
-    <div class="buttons"><a class="btn small" href="${path(l)}">${user && progress[l.id].score == null ? l.name : progress[l.id].finished ? '✓ Done' : progress[l.id].score ? '▶ Continue' : '▶ Play'}</a><a class="btn small ghost" href="${path(l)}#shop">Shop</a></div></article></div>`).join('');
+    <div class="buttons"><a class="btn small" href="${path(l)}">${user && progress[l.id].score == null ? l.name : progress[l.id].finished ? '✓ Done' : progress[l.id].started ? '▶ Continue' : '▶ Play'}</a><a class="btn small ghost" href="${path(l)}#shop">Shop</a></div></article></div>`).join('');
   translate($('#me'));
   translate($('#my-loops'));
   paintLooks();
@@ -229,73 +230,67 @@ Promise.all(LOOPS.filter((l) => themeOf(l) !== 'original').map(loadPalettes)).th
 
 // ---------- account: one Supabase sign-in for this site and all Loops ----------
 try {
-  const [{runtimeConfig}, {createCloudRuntime}, {across}] = await Promise.all(['assets/runtime-config', 'shared/assets/cloud-runtime', 'shared/assets/across'].map((file) => import(`/AniLoop/${file}.js?v=launch12`)));
+  const [{runtimeConfig}, {createCloudRuntime}] = await Promise.all(['assets/runtime-config', 'shared/assets/cloud-runtime'].map(file => import(`/AniLoop/${file}.js?v=scale13`)));
   const cloud = createCloudRuntime(runtimeConfig);
-  await cloud.start();
-  const {user} = cloud.signedIn ? await cloud.api('/api/account') : {};
-  if (user || waiting) {
-    paintHeader(user);
-    if (profile) paintProfile(user);
+  const utcDay = () => new Date().toISOString().slice(0,10);
+  let active = false, dirty = false, pending, lastDay = utcDay();
+  const status = text => { if ($('#status')) $('#status').textContent = text; };
+  function schedule(delay = 800) {
+    dirty = true;
+    clearTimeout(pending);
+    if (!document.hidden && !active) pending = setTimeout(refresh, delay);
   }
-  if (user) {
-    if (home || profile) {
-      let generation = 0, pending, lastDay = new Date().toISOString().slice(0,10);
-      const summaries = Array(LOOPS.length).fill(null);
-      let active = false;
-      async function refresh(only) {
-        active = true;
-        const mine = ++generation;
-        if (mine > 1) {
-          await cloud.start();
-          if (!cloud.signedIn) return location.reload();
-        }
-        if (mine !== generation) return;
-        $('#status').textContent = '';
-        await across(cloud.accessToken, '/api/streaks?hub=' + (profile ? 'profile' : 'home'), (data,i) => {
-          if (mine !== generation) return;
-          const id = LOOPS[i].id;
-          summaries[i] = data;
-          progress[id] = {score:data?.score ?? null,finished:!!data?.finished};
-          if (home) {
-            paintProgress();
-            const known = summaries.filter(Boolean);
-            set('streak',known.length === LOOPS.length ? Math.max(...known.map(s => s.daily?.current || 0)) : '–');
-          }
-          if (profile) paintProfile(user,summaries);
-        },only);
-        active = false;
-        if (mine === generation && summaries.includes(null))
-          $('#status').textContent = t('Some Loops did not answer. Reload the page to try again.');
+  async function refresh() {
+    active = true;
+    dirty = false;
+    try {
+      await cloud.start();
+      const {user, summaries, day} = cloud.signedIn ? await cloud.api('/api/hub') : {};
+      if (day && day !== lastDay && day === utcDay()) lastDay = day;
+      waiting = user || null;
+      paintHeader(user);
+      const rows = LOOPS.map(l => summaries?.[l.id] || null);
+      LOOPS.forEach(({id}, i) => { progress[id] = rows[i] || {score:null,finished:false}; });
+      if (home) {
+        paintProgress();
+        set('streak',rows.every(Boolean) ? Math.max(...rows.map(s => s.daily.current)) : '–');
       }
-      const changed = new Set();
-      const schedule = () => {
-        clearTimeout(pending);
-        pending = setTimeout(() => {
-          if (active) return schedule();
-          const only = changed.size ? new Set(changed) : undefined;
-          changed.clear();
-          refresh(only).catch(() => { active=false; $('#status').textContent=t('Could not load your account right now.'); });
-        },800);
-      };
-      addEventListener('storage', e => {
-        if (e.key === 'loops:progress') {
-          const id = e.newValue?.split(':')[0];
-          if (Object.hasOwn(progress,id)) changed.add(id);
-          if (!document.hidden) schedule();
-        }
-        if (e.key?.includes('cloud-auth') && (!e.oldValue || !e.newValue || e.key.endsWith('-mode'))) location.reload();
-      });
-
-      document.addEventListener('visibilitychange', () => { if (!document.hidden && changed.size) schedule(); });
-      addEventListener('online',schedule);
-      setInterval(() => {
-        const day = new Date().toISOString().slice(0,10);
-        if (lastDay !== day) location.reload();
-      },1000);
-      await refresh();
+      if (profile) paintProfile(user, user ? rows : undefined);
+      status(user && rows.includes(null) ? t('Some Loops did not answer. Reload the page to try again.') : '');
+    } catch {
+      status(t('Could not load your account right now.'));
+    } finally {
+      active = false;
+      if (dirty) schedule();
     }
   }
+  function clearProgress() {
+    for (const l of LOOPS) progress[l.id] = {score:null,finished:false};
+    if (home) { paintProgress(); set('streak','–'); }
+    if (profile) paintProfile(waiting);
+  }
+  addEventListener('storage', e => {
+    if (e.key === 'loops:progress') schedule();
+    if (e.key === null || ['loops-cloud-auth-v1','aniloop-cloud-auth-v1','aniloop-cloud-auth-mode'].includes(e.key)) {
+      waiting = savedAccount();
+      paintHeader(waiting);
+      clearProgress();
+      schedule();
+    }
+  });
+  const rollover = () => {
+    if (lastDay === utcDay()) return;
+    lastDay = utcDay();
+    if (!cloud.signedIn) return;
+    clearProgress();
+    schedule(500 + Math.random() * 30000);
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { if (dirty) schedule(); rollover(); }
+  });
+  addEventListener('online', () => schedule());
+  if (home || profile) setInterval(rollover, 1000);
+  await refresh();
 } catch {
-  if (waiting) { paintHeader(); if (profile) paintProfile(null); }
   if ($('#status')) $('#status').textContent = t('Could not load your account right now.');
 }
