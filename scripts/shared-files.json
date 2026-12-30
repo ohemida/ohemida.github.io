@@ -44,7 +44,6 @@
   "shared/assets/connections-ui.js": ["AniLoop","GameLoop","ToonLoop"],
   "shared/assets/copyright-report.js": ["AniLoop","GameLoop","ToonLoop"],
   "shared/assets/core.js": ["AniLoop","GameLoop","ToonLoop"],
-  "shared/assets/daily-award.js": ["AniLoop","GameLoop","ToonLoop","GeoLoop","PokeLoop"],
   "shared/assets/daily-comparison.js": ["AniLoop","GameLoop","ToonLoop"],
   "shared/assets/daily-model.js": ["AniLoop","GameLoop","ToonLoop"],
   "shared/assets/daily-navigation.js": ["AniLoop","GameLoop","ToonLoop"],
