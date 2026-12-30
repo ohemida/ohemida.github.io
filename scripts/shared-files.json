@@ -91,6 +91,7 @@
   "shared/assets/session-rules.js": ["AniLoop","GameLoop","ToonLoop"],
   "shared/assets/share.js": ["AniLoop","GameLoop","ToonLoop"],
   "shared/assets/shared.css": ["AniLoop","GameLoop","ToonLoop"],
+  "shared/assets/skeleton.js": ["AniLoop","GameLoop","ToonLoop","GeoLoop","PokeLoop"],
   "shared/assets/shortcuts.js": ["AniLoop","GameLoop","ToonLoop","GeoLoop","PokeLoop"],
   "shared/assets/silhouette-round.js": ["GameLoop","ToonLoop"],
   "shared/assets/social-ui.js": ["AniLoop","GameLoop","ToonLoop"],
