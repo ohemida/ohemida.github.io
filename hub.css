@@ -17,18 +17,18 @@
 /* ---------- colours ----------
    Each palette is written once: a Loop's cover wears it (.s-aniloop) and so does this site when it is the chosen theme
    (data-theme="aniloop"). An element with its own data-dmode, such as half a theme tile, ignores the page's mode. */
-:root[data-dmode=dark][data-theme=original],[data-dmode=dark] .s-dailyloops,.s-dailyloops.s-dailyloops[data-dmode=dark]{--bg:#0f0f10;--fg:#f2f2f2;--muted:#a3a3a3;--surface:#18181a;--line:#2e2e31;--accent:#f2f2f2;--accentFg:#0f0f10}
-:root[data-dmode=color][data-theme=original],[data-dmode=color] .s-dailyloops,.s-dailyloops.s-dailyloops[data-dmode=color]{--bg:#0e2b2a;--fg:#effaf6;--muted:#a8cfc6;--surface:#143a38;--line:#2d5f5a;--accent:#7ef0c8;--accentFg:#0e2b2a}
-:root[data-dmode=dark][data-theme=aniloop],[data-dmode=dark] .s-aniloop,.s-aniloop.s-aniloop[data-dmode=dark]{--bg:#0c0c0c;--fg:#f4f1e8;--muted:#b8b3a6;--surface:#161616;--line:#f4f1e8;--accent:#ff3b4e;--accentFg:#fff}
-:root[data-dmode=color][data-theme=aniloop],[data-dmode=color] .s-aniloop,.s-aniloop.s-aniloop[data-dmode=color]{--bg:#3a0c17;--fg:#fff1e6;--muted:#e6c3c2;--surface:#4c1120;--line:#fff1e6;--accent:#ff8fb3;--accentFg:#2a0810}
-:root[data-dmode=dark][data-theme=gameloop],[data-dmode=dark] .s-gameloop,.s-gameloop.s-gameloop[data-dmode=dark]{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#39d0ff;--accentFg:#06121a}
-:root[data-dmode=color][data-theme=gameloop],[data-dmode=color] .s-gameloop,.s-gameloop.s-gameloop[data-dmode=color]{--bg:#0a1642;--fg:#e8f0ff;--muted:#a9b8e6;--surface:#12215c;--line:#3552ad;--accent:#39d0ff;--accentFg:#06121a}
-:root[data-dmode=dark][data-theme=toonloop],[data-dmode=dark] .s-toonloop,.s-toonloop.s-toonloop[data-dmode=dark]{--bg:#0b0b0b;--fg:#fff8ec;--muted:#c4bfb6;--surface:#181818;--line:#fff8ec;--accent:#ffa23a;--accentFg:#111}
-:root[data-dmode=color][data-theme=toonloop],[data-dmode=color] .s-toonloop,.s-toonloop.s-toonloop[data-dmode=color]{--bg:#1d1a2e;--fg:#fff8ec;--muted:#cfc8e6;--surface:#2b2742;--line:#fff8ec;--accent:#ffa23a;--accentFg:#111}
-:root[data-dmode=dark][data-theme=geoloop],[data-dmode=dark] .s-geoloop,.s-geoloop.s-geoloop[data-dmode=dark]{--bg:#0b1310;--fg:#effff9;--muted:#a9c5bd;--surface:#101e21;--line:#316c5e;--accent:#49e5ac;--accentFg:#06261e}
-:root[data-dmode=color][data-theme=geoloop],[data-dmode=color] .s-geoloop,.s-geoloop.s-geoloop[data-dmode=color]{--bg:#06332a;--fg:#f0fff9;--muted:#ade2cd;--surface:#094236;--line:#419981;--accent:#75ffd0;--accentFg:#063024}
-:root[data-dmode=dark][data-theme=pokeloop],[data-dmode=dark] .s-pokeloop,.s-pokeloop.s-pokeloop[data-dmode=dark]{--bg:#0f0c17;--fg:#f7f3ff;--muted:#bdb3d1;--surface:#191524;--line:#efe6ff;--accent:#b493ff;--accentFg:#1a0b3a}
-:root[data-dmode=color][data-theme=pokeloop],[data-dmode=color] .s-pokeloop,.s-pokeloop.s-pokeloop[data-dmode=color]{--bg:#2a1756;--fg:#fbf7ff;--muted:#d9cbf5;--surface:#3a2272;--line:#fff0c9;--accent:#ffd36e;--accentFg:#2c1a05}
+:root[data-dmode=dark][data-theme=original],[data-dmode=dark] .s-dailyloops,.s-dailyloops.s-dailyloops[data-dmode=dark]{--bg:#0f0f10;--fg:#f2f2f2;--muted:#a3a3a3;--surface:#18181a;--line:#2e2e31;--accent:#f2f2f2;--fill:#f2f2f2;--accentFg:#0f0f10}
+:root[data-dmode=color][data-theme=original],[data-dmode=color] .s-dailyloops,.s-dailyloops.s-dailyloops[data-dmode=color]{--bg:#0e2b2a;--fg:#effaf6;--muted:#a8cfc6;--surface:#143a38;--line:#2d5f5a;--accent:#7ef0c8;--fill:#7ef0c8;--accentFg:#0e2b2a}
+:root[data-dmode=dark][data-theme=aniloop],[data-dmode=dark] .s-aniloop,.s-aniloop.s-aniloop[data-dmode=dark]{--bg:#0c0c0c;--fg:#f4f1e8;--muted:#b8b3a6;--surface:#161616;--line:#f4f1e8;--accent:#ff3b4e;--fill:#dc2a3e;--accentFg:#fff}
+:root[data-dmode=color][data-theme=aniloop],[data-dmode=color] .s-aniloop,.s-aniloop.s-aniloop[data-dmode=color]{--bg:#3a0c17;--fg:#fff1e6;--muted:#e6c3c2;--surface:#4c1120;--line:#fff1e6;--accent:#ff8fb3;--fill:#ff8fb3;--accentFg:#2a0810}
+:root[data-dmode=dark][data-theme=gameloop],[data-dmode=dark] .s-gameloop,.s-gameloop.s-gameloop[data-dmode=dark]{--bg:#0a0c10;--fg:#e9ecf2;--muted:#9aa3b5;--surface:#12161d;--line:#283041;--accent:#39d0ff;--fill:#39d0ff;--accentFg:#06121a}
+:root[data-dmode=color][data-theme=gameloop],[data-dmode=color] .s-gameloop,.s-gameloop.s-gameloop[data-dmode=color]{--bg:#0a1642;--fg:#e8f0ff;--muted:#a9b8e6;--surface:#12215c;--line:#3552ad;--accent:#39d0ff;--fill:#39d0ff;--accentFg:#06121a}
+:root[data-dmode=dark][data-theme=toonloop],[data-dmode=dark] .s-toonloop,.s-toonloop.s-toonloop[data-dmode=dark]{--bg:#0b0b0b;--fg:#fff8ec;--muted:#c4bfb6;--surface:#181818;--line:#fff8ec;--accent:#ffa23a;--fill:#ffa23a;--accentFg:#111}
+:root[data-dmode=color][data-theme=toonloop],[data-dmode=color] .s-toonloop,.s-toonloop.s-toonloop[data-dmode=color]{--bg:#1d1a2e;--fg:#fff8ec;--muted:#cfc8e6;--surface:#2b2742;--line:#fff8ec;--accent:#ffa23a;--fill:#ffa23a;--accentFg:#111}
+:root[data-dmode=dark][data-theme=geoloop],[data-dmode=dark] .s-geoloop,.s-geoloop.s-geoloop[data-dmode=dark]{--bg:#0b1310;--fg:#effff9;--muted:#a9c5bd;--surface:#101e21;--line:#316c5e;--accent:#49e5ac;--fill:#49e5ac;--accentFg:#06261e}
+:root[data-dmode=color][data-theme=geoloop],[data-dmode=color] .s-geoloop,.s-geoloop.s-geoloop[data-dmode=color]{--bg:#06332a;--fg:#f0fff9;--muted:#ade2cd;--surface:#094236;--line:#419981;--accent:#75ffd0;--fill:#75ffd0;--accentFg:#063024}
+:root[data-dmode=dark][data-theme=pokeloop],[data-dmode=dark] .s-pokeloop,.s-pokeloop.s-pokeloop[data-dmode=dark]{--bg:#0f0c17;--fg:#f7f3ff;--muted:#bdb3d1;--surface:#191524;--line:#efe6ff;--accent:#b493ff;--fill:#b493ff;--accentFg:#1a0b3a}
+:root[data-dmode=color][data-theme=pokeloop],[data-dmode=color] .s-pokeloop,.s-pokeloop.s-pokeloop[data-dmode=color]{--bg:#2a1756;--fg:#fbf7ff;--muted:#d9cbf5;--surface:#3a2272;--line:#fff0c9;--accent:#ffd36e;--fill:#ffd36e;--accentFg:#2c1a05}
 /* As a theme of the whole site the outlines stay quiet. */
 :root:is([data-theme=aniloop],[data-theme=toonloop],[data-theme=pokeloop]){--line:color-mix(in srgb,var(--fg) 24%,transparent)!important}
 /* The shared header, buttons and theme tiles read these names. */
@@ -54,7 +54,7 @@ html{scroll-padding-top:86px;background:var(--bg)}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
 .section>p{margin:0;color:var(--muted);max-width:66ch}
 .card{position:relative;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;isolation:isolate}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:10px 26px;border:0;border-radius:999px;background:var(--accent);color:var(--accentFg);font:400 20px/1.2 Bungee,sans-serif;text-transform:uppercase;letter-spacing:.01em;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:10px 26px;border:0;border-radius:999px;background:var(--fill);color:var(--accentFg);font:400 20px/1.2 Bungee,sans-serif;text-transform:uppercase;letter-spacing:.01em;text-decoration:none;cursor:pointer}
 :root[data-design] a.btn{color:var(--accentFg)}
 .btn.small{min-height:44px;padding:8px 18px;font-size:16px}
 .btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--line)!important}
@@ -75,7 +75,7 @@ html{scroll-padding-top:86px;background:var(--bg)}
 @media(max-width:600px){.dn-end>.dn-search{display:none}.dn-nav .search-row{display:block}}
 .dn-account .face{width:40px;height:40px;font-size:15px}
 @media(max-width:600px){.dn-account .face{width:34px;height:34px;font-size:13px}}
-.face{display:inline-grid;place-items:center;flex:none;overflow:hidden;border-radius:50%;background:var(--accent);color:var(--accentFg);font-family:Bungee,sans-serif;line-height:1}
+.face{display:inline-grid;place-items:center;flex:none;overflow:hidden;border-radius:50%;background:var(--fill);color:var(--accentFg);font-family:Bungee,sans-serif;line-height:1}
 .face img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- start page ---------- */
@@ -167,7 +167,7 @@ html{scroll-padding-top:86px;background:var(--bg)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
 .tab{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:700 16px var(--dn-body);cursor:pointer}
 .tab:hover{border-color:var(--fg)}
-.tab[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accentFg)}
+.tab[aria-pressed=true]{background:var(--fill);border-color:var(--accent);color:var(--accentFg)}
 #theme-panel{display:flex;flex-direction:column;gap:2px}
 #theme-panel .is-site .theme-word{font-size:13px}
 #theme-panel .theme-tile{font-family:inherit;border-color:color-mix(in srgb,var(--fg) 24%,transparent)}
@@ -217,3 +217,6 @@ html{scroll-padding-top:86px;background:var(--bg)}
  .me{flex-wrap:wrap;gap:14px;padding:18px}.me .face{width:64px;height:64px;font-size:24px}.me>div{flex-basis:60%}
 }
 @media(prefers-reduced-motion:reduce){.cover>img{transition:none}}
+[data-wait] body{visibility:hidden;animation:show 0s 1s forwards}
+@keyframes show{to{visibility:visible}}
+.foot select{min-height:44px;padding:0 10px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;font:inherit}

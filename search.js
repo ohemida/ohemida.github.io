@@ -1,5 +1,6 @@
 // Title search across all loops. The index (search.json) loads on first open.
 import {LOOPS} from '/GeoLoop/shared/assets/loops.js';
+import {lang, t, translate} from './lang.js';
 const MAX = 30;
 const dialog = document.createElement('dialog');
 dialog.className = 'search';
@@ -9,6 +10,8 @@ dialog.innerHTML = `<div class="search-bar">
     <input type="search" placeholder="Find a title or country" aria-label="Title or country" autocomplete="off" spellcheck="false">
     <button type="button" class="search-close" aria-label="Close search">Esc</button>
   </div><p id="search-status" class="search-status" role="status"></p><ul id="search-results" class="search-results"></ul>`;
+translate(dialog);
+dialog.setAttribute('aria-label', t('Search titles and countries'));
 document.body.append(dialog);
 const input = dialog.querySelector('input');
 const list = dialog.querySelector('#search-results');
@@ -42,7 +45,7 @@ function load() {
     })
     .catch(() => {
       loading = null;
-      status.textContent = 'The search could not load. Check your connection and try again.';
+      status.textContent = t('The search could not load. Check your connection and try again.');
     });
   return loading;
 }
@@ -72,11 +75,11 @@ function render() {
   const q = fold(input.value);
   list.replaceChildren();
   if (!q) {
-    status.textContent = index ? `Search ${index.length.toLocaleString('en')} anime, games, cartoons, countries and Pokémon.` : 'Loading…';
+    status.textContent = index ? t('Search {n} anime, games, cartoons, countries and Pokémon.', {n: index.length.toLocaleString(lang)}) : t('Loading…');
     return;
   }
   if (!index) {
-    status.textContent = 'Loading…';
+    status.textContent = t('Loading…');
     return;
   }
   const words = q.split(' ');
@@ -87,8 +90,8 @@ function render() {
   }
   hits.sort((a, b) => b[0] - a[0] || a[1].title.localeCompare(b[1].title));
   status.textContent = hits.length
-    ? `${hits.length.toLocaleString('en')} result${hits.length === 1 ? '' : 's'}${hits.length > MAX ? `, showing the first ${MAX}` : ''}.`
-    : 'Not in any loop yet.';
+    ? t(hits.length === 1 ? '1 result.' : hits.length > MAX ? '{n} results, showing the first {max}.' : '{n} results.', {n: hits.length.toLocaleString(lang), max: MAX})
+    : t('Not in any loop yet.');
   for (const [, item] of hits.slice(0, MAX)) {
     const info = LOOPS.find(({name}) => name === item.loop);
     if (!info) continue;
@@ -98,7 +101,7 @@ function render() {
     const text = el('span', 'result-text');
     text.append(el('strong', null, item.title));
     const alias = item.loop === 'GeoLoop' ? item.aliases[0] : item.aliases.find((x) => x !== item.title);
-    const meta = item.loop === 'GeoLoop' && alias ? 'Capital · ' + alias : [alias, item.year].filter(Boolean).join(' · ');
+    const meta = item.loop === 'GeoLoop' && alias ? t('Capital · {name}', {name: alias}) : [alias, item.year].filter(Boolean).join(' · ');
     if (meta) text.append(el('small', null, meta));
     a.append(text, el('span', 'result-loop', item.loop));
     const li = el('li');

@@ -2,11 +2,12 @@
 // The header and the list of Loops are the Loops' own shared files, so both are the same everywhere.
 import {LOOPS} from '/GeoLoop/shared/assets/loops.js';
 import {designButton, dnHeader, initDesign} from '/GeoLoop/shared/assets/design-next.js';
+import {lang, t, translate} from './lang.js';
 import './search.js';
 
 const $ = (selector) => document.querySelector(selector), root = document.documentElement;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt()};`);
-const fmt = (n) => Number(n || 0).toLocaleString('en');
+const fmt = (n) => Number(n || 0).toLocaleString(lang);
 const store = {get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
 
 // What only this site needs to know about a Loop: its cover, and the points of a perfect Daily if they are not 100,000.
@@ -38,8 +39,9 @@ function paintHeader(user) {
     home: '/', brand: ['Daily', 'Loops'], nav: [],
     extra: links.map(([text, href, page]) => `<a href="${href}"${page === here ? ' class="on" aria-current="page"' : ''}>${text}</a>`).join('') + '<button type="button" class="search-row" data-search>Search</button>',
     design: `<button type="button" class="dn-chip dn-search" data-search aria-label="Search titles and countries" title="Search titles and countries (/)"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>` + designButton(),
-    account: user ? `<a class="dn-account" href="/profile.html" aria-label="${esc(user.username)}, your profile" title="${esc(user.username)}">${face(user)}</a>` : '<a class="btn dn-signin" href="/AniLoop/#account">Sign in</a>',
+    account: user ? `<a class="dn-account" href="/profile.html" aria-label="${esc(t('{name}, your profile', {name: user.username}))}" title="${esc(user.username)}">${face(user)}</a>` : '<a class="btn dn-signin" href="/AniLoop/#account">Sign in</a>',
   });
+  translate($('.dn-header'));
 }
 // Someone with a saved sign-in gets the picture's place at once, so nothing moves when the account has loaded.
 const waiting = [store.get('loops-cloud-auth-v1'), store.get('aniloop-cloud-auth-v1')].some(Boolean) && store.get('aniloop-cloud-auth-mode') !== 'out' ? {username: '…'} : null;
@@ -84,7 +86,7 @@ const loadPalettes = (loop) => (files[loop.id] ||= fetch(path(loop) + 'assets/' 
 /** The colours of a theme as inline style. 'original', or a file that did not load, leaves the palette in hub.css. */
 function paletteStyle(loop, theme, mode, names = ['bg', 'surface', 'fg', 'muted', 'accent', 'accentFg']) {
   const palette = theme !== 'original' && palettes[loop.id]?.[theme]?.[mode];
-  return palette ? names.filter((n) => /^#[0-9a-f]{3,6}$/i.test(palette[n])).map((n) => `--${n}:${palette[n]}`).join(';') : '';
+  return palette ? names.filter((n) => /^#[0-9a-f]{3,6}$/i.test(palette[n])).map((n) => `--${n}:${palette[n]}${n === 'accent' ? `;--fill:${palette[n]}` : ''}`).join(';') : '';
 }
 /** A cover wears the theme picked for that Loop. Its picture stays, only the accent changes. */
 function paintLooks() {
@@ -100,13 +102,14 @@ const set = (name, value) => document.querySelectorAll(`[data-v="${name}"]`).for
 function buildHome() {
   $('#segments').innerHTML = LOOPS.map((l) => `<span class="s-${l.id}" title="${l.name}"></span>`).join('');
   $('#cards').innerHTML = LOOPS.map((l, i) => `<div class="s-${l.id}"><a href="${path(l)}" class="card cover"><img src="${COVERS[l.id].img}" alt="" loading="lazy" style="object-position:${COVERS[l.id].pos}">
-    <span class="lbl slot">Slot 0${i + 1}</span><div class="cover-text"><div class="d logo">${logo(l)}</div>
+    <span class="lbl slot">${t('Slot {n}', {n: '0' + (i + 1)})}</span><div class="cover-text"><div class="d logo">${logo(l)}</div>
     <div class="row"><span class="lbl">Today</span><span data-score="${l.id}"></span></div><div class="bar"><i data-bar="${l.id}"></i></div>
     <span class="btn" data-play="${l.id}"></span></div></a></div>`).join('') + '<div class="card more"><span class="d" aria-hidden="true">+</span><span class="d">More Loops coming</span></div>';
+  translate($('#cards'));
   set('total', LOOPS.length);
   const tick = () => {
     const now = new Date(), left = 86400 - Math.floor(now / 1000) % 86400;
-    $('#date').textContent = now.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC'});
+    $('#date').textContent = now.toLocaleDateString(lang === 'en' ? 'en-GB' : lang, {weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC'});
     $('#reset-time').textContent = [Math.floor(left / 3600), Math.floor(left / 60) % 60, left % 60].map((n) => String(n).padStart(2, '0')).join(':');
   };
   tick();
@@ -119,20 +122,20 @@ function paintProgress() {
     $('#segments').children[i].classList.toggle('done', finished);
     $(`[data-score="${l.id}"]`).textContent = `${fmt(score)} / ${fmt(maxOf(l))}`;
     $(`[data-bar="${l.id}"]`).style.width = Math.min(100, (score / maxOf(l)) * 100) + '%';
-    $(`[data-play="${l.id}"]`).textContent = finished ? '✓ Done' : score ? '▶ Continue' : '▶ Play';
+    $(`[data-play="${l.id}"]`).textContent = t(finished ? '✓ Done' : score ? '▶ Continue' : '▶ Play');
   });
   set('done', LOOPS.filter(({id}) => progress[id].finished).length);
   set('points', fmt(LOOPS.reduce((n, {id}) => n + progress[id].score, 0)));
   const next = LOOPS.find(({id}) => !progress[id].finished);
   $('#next').href = next ? path(next) : '#loops';
-  $('#next-label').textContent = next ? '▶ Next: ' + next.name : '✓ All Dailies done';
+  $('#next-label').textContent = next ? t('▶ Next: {name}', next) : t('✓ All Dailies done');
 }
 
 // ---------- profile ----------
 function paintProfile(user, results) {
   const {rewards, streaks, achievements, catalogues} = results || {};
   $('#me').innerHTML = user
-    ? `${face(user)}<div><h1>${esc(user.username)}</h1><p>One account for all ${LOOPS.length} Loops.</p></div><a class="btn small ghost" href="/AniLoop/#account">Account settings</a>`
+    ? `${face(user)}<div><h1>${esc(user.username)}</h1><p>${t('One account for all {n} Loops.', {n: LOOPS.length})}</p></div><a class="btn small ghost" href="/AniLoop/#account">Account settings</a>`
     : '<div><h1>Your profile</h1><p>Sign in to see your streaks, Loop Shards and achievements from every Loop in one place.</p></div><a class="btn" href="/AniLoop/#account">Sign in</a>';
   $('#stats').hidden = !user;
   // null: that Loop did not answer. It shows a dash and is left out of the totals.
@@ -141,37 +144,51 @@ function paintProfile(user, results) {
     unlocked: achievements?.[i]?.unlocked ? Object.keys(achievements[i].unlocked).length : null, all: catalogues?.[i]?.length,
   }));
   const known = (key) => rows.map((r) => r[key]).filter((n) => n !== null), sum = (key) => (known(key).length ? fmt(known(key).reduce((a, b) => a + b, 0)) : '–');
-  set('streak', known('streak').length ? fmt(Math.max(...known('streak'))) + ' d' : '–');
+  set('streak', known('streak').length ? t('{n} d', {n: fmt(Math.max(...known('streak')))}) : '–');
   set('shards', sum('shards'));
   set('achievements', sum('unlocked'));
   set('today', results ? `${LOOPS.filter(({id}) => progress[id].finished).length} / ${LOOPS.length}` : '–');
-  const value = (n, unit = '') => (n === null ? '–' : fmt(n) + unit);
+  const value = (n, text = '{n}') => (n === null ? '–' : t(text, {n: fmt(n)}));
   $('#my-loops').innerHTML = rows.map(({l, streak, shards, unlocked, all}) => `<div class="s-${l.id}"><article class="card"><h3 class="d logo" style="margin:0">${logo(l)}</h3>
     ${user ? `<div><div class="row"><span class="lbl">Today</span><span>${fmt(progress[l.id].score)} / ${fmt(maxOf(l))}</span></div><div class="bar"><i style="width:${Math.min(100, (progress[l.id].score / maxOf(l)) * 100)}%"></i></div></div>
-    <dl><div><dt class="lbl">Streak</dt><dd>${value(streak, ' d')}</dd></div><div><dt class="lbl">Shards</dt><dd>${value(shards)}</dd></div><div><dt class="lbl">Awards</dt><dd>${value(unlocked)}${unlocked !== null && all ? ` / ${all}` : ''}</dd></div></dl>` : `<p style="margin:0;color:var(--muted)">${esc(l.description)}</p>`}
+    <dl><div><dt class="lbl">Streak</dt><dd>${value(streak, '{n} d')}</dd></div><div><dt class="lbl">Shards</dt><dd>${value(shards)}</dd></div><div><dt class="lbl">Awards</dt><dd>${value(unlocked)}${unlocked !== null && all ? ` / ${all}` : ''}</dd></div></dl>` : `<p style="margin:0;color:var(--muted)">${esc(l.description)}</p>`}
     <div class="buttons"><a class="btn small" href="${path(l)}">${progress[l.id].finished ? '✓ Done' : '▶ Play'}</a><a class="btn small ghost" href="${path(l)}#shop">Shop</a></div></article></div>`).join('');
+  translate($('#me'));
+  translate($('#my-loops'));
   paintLooks();
 }
 
 // Themes: one tab for this site, one for each Loop. This site wears the colours of the Loops.
 const SITE = {id: 'dailyloops', name: 'Daily Loops'};
-const SITE_THEMES = [{id: 'original', name: 'Original', description: 'Black and white, or mint in Colour.'}, ...LOOPS.map(({id, name, tagline}) => ({id, name, description: `The colours of ${name}. ${tagline}!`}))];
+const SITE_THEMES = [{id: 'original', name: 'Original', description: 'Black and white, or mint in Colour.'}, ...LOOPS.map(({id, name, tagline}) => ({id, name, description: t('The colours of {name}. {tagline}!', {name, tagline: t(tagline)})}))];
 const lists = {dailyloops: SITE_THEMES};
 let tab = SITE;
+/** A Loop's own translations by their English text. A Loop without this language answers in English. */
+async function loopWords(loop) {
+  if (lang === 'en') return {};
+  try {
+    if (isCss(loop)) return lang === 'de' ? Object.assign({}, ...(await Promise.all(['assets/locale-de', 'shared/assets/locale-de-shared'].map((file) => import(`${path(loop)}${file}.js`)))).map((file) => file.default)) : {};
+    const [en, own] = await Promise.all(['en', lang].map((code) => fetch(`${path(loop)}assets/locale-${code}.json`).then((r) => r.json())));
+    return Object.fromEntries(Object.entries(en).map(([key, text]) => [text, own[key]]));
+  } catch { return {}; }
+}
 /** The theme names come from each Loop, so a new theme there shows up here. */
 async function loadThemes(loop) {
   if (lists[loop.id]) return;
   const [{THEMES}] = await Promise.all([import(`${path(loop)}assets/${isCss(loop) ? 'cosmetics' : 'loop'}.js`), loadPalettes(loop)]);
-  lists[loop.id] = THEMES.map((theme) => (Array.isArray(theme) ? {id: theme[0], name: theme[1], description: theme[2]} : theme));
+  const say = await loopWords(loop);
+  lists[loop.id] = THEMES.map((theme) => (Array.isArray(theme) ? {id: theme[0], name: theme[1], description: theme[2]} : theme))
+    .map(({id, name, description}) => ({id, name: say[name] || name, description: say[description] || description}));
 }
 function paintThemes() {
   const panel = $('#theme-panel');
   if (!panel || !lists[tab.id]) return;
   const site = tab === SITE, chosen = site ? root.dataset.theme : themeOf(tab), mode = site ? root.dataset.dmode : modeOf(tab.id), [first, second] = [tab.name.slice(0, -4 - site).trim(), site ? 'Loops' : 'Loop'];
-  const half = (id, m) => `<span class="s-${site && id !== 'original' ? id : tab.id}" data-dmode="${m}" style="display:contents;${site ? '' : paletteStyle(tab, id, m)}"><span class="theme-half" style="color:var(--fg);background:linear-gradient(100deg,var(--bg) 58%,var(--surface) 58.5%)"><span class="theme-word" style="color:var(--fg)">${first}<span style="color:var(--accent)">${second}</span></span><i style="color:var(--accentFg);background:var(--accent)">Aa</i></span></span>`;
+  const half = (id, m) => `<span class="s-${site && id !== 'original' ? id : tab.id}" data-dmode="${m}" style="display:contents;${site ? '' : paletteStyle(tab, id, m)}"><span class="theme-half" style="color:var(--fg);background:linear-gradient(100deg,var(--bg) 58%,var(--surface) 58.5%)"><span class="theme-word" style="color:var(--fg)">${first}<span style="color:var(--accent)">${second}</span></span><i style="color:var(--accentFg);background:var(--fill)">Aa</i></span></span>`;
   // Only this site's own controls carry data-…-target: design-next.js handles those, with the ink animation.
-  panel.innerHTML = `<div class="tabs" role="group" aria-label="${tab.name}: Dark or Colour">${[['dark', '☾ Dark'], ['color', '◐ Colour']].map(([m, text]) => `<button type="button" class="tab" ${site ? 'data-design-toggle-target' : 'data-loop-mode'}="${m}" aria-pressed="${m === mode}">${text}</button>`).join('')}</div>
+  panel.innerHTML = `<div class="tabs" role="group" aria-label="${t('{name}: Dark or Colour', tab)}">${[['dark', '☾ Dark'], ['color', '◐ Colour']].map(([m, text]) => `<button type="button" class="tab" ${site ? 'data-design-toggle-target' : 'data-loop-mode'}="${m}" aria-pressed="${m === mode}">${text}</button>`).join('')}</div>
     <div class="theme-tiles${site ? ' is-site' : ''}">${lists[tab.id].map(({id, name, description}) => `<button type="button" class="theme-tile" ${site ? 'data-theme-target' : 'data-loop-theme'}="${id}" aria-pressed="${id === chosen}">${half(id, 'dark')}${half(id, 'color')}<strong>${esc(name)}</strong><small>${esc(description)}</small></button>`).join('')}</div>`;
+  translate(panel);
 }
 function buildThemes() {
   const tabs = $('#theme-tabs');
@@ -184,7 +201,7 @@ function buildThemes() {
     for (const button of tabs.children) button.setAttribute('aria-pressed', String(button.dataset.tab === id));
     $('#theme-status').textContent = '';
     await loadThemes(loop).then(paintThemes, () => {
-      if (tab === loop) { $('#theme-panel').replaceChildren(); $('#theme-status').textContent = `The themes of ${loop.name} could not load. Try again later.`; }
+      if (tab === loop) { $('#theme-panel').replaceChildren(); $('#theme-status').textContent = t('The themes of {name} could not load. Try again later.', loop); }
     });
   });
   $('#theme-panel').addEventListener('click', ({target}) => {
@@ -197,7 +214,7 @@ function buildThemes() {
     const accent = palettes[tab.id]?.[themeOf(tab)]?.[modeOf(tab.id)]?.accent || getComputedStyle($(`#my-loops>.s-${tab.id}`)).getPropertyValue('--accent').trim();
     store.set('loop-accent:' + tab.id, accent);
     paintLooks();
-    $('#theme-status').textContent = `Saved for ${tab.name} in this browser.`;
+    $('#theme-status').textContent = t('Saved for {name} in this browser.', tab);
   });
   paintThemes();
 }
@@ -226,10 +243,10 @@ try {
       LOOPS.forEach(({id}, i) => { if (dailies[i]) progress[id] = {score: dailies[i].score || 0, finished: !!dailies[i].finished}; });
       if (home) { paintProgress(); set('streak', Math.max(0, ...streaks.map((s) => s?.daily?.current || 0))); }
       if (profile) paintProfile(user, {rewards, streaks, achievements, catalogues});
-      if (dailies.includes(null)) $('#status').textContent = 'Some Loops did not answer. Reload the page to try again.';
+      if (dailies.includes(null)) $('#status').textContent = t('Some Loops did not answer. Reload the page to try again.');
     }
   }
 } catch {
   if (waiting) { paintHeader(); if (profile) paintProfile(null); }
-  if ($('#status')) $('#status').textContent = 'Could not load your account right now.';
+  if ($('#status')) $('#status').textContent = t('Could not load your account right now.');
 }
