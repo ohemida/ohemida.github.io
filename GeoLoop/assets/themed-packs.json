@@ -1,0 +1,8 @@
+[
+  {"id":"europe","name":"Europe","description":"From Iceland to the Aegean.","ranked":true,"filters":{"continents":["Europe"]}},
+  {"id":"africa","name":"Africa","description":"The continent with the most countries.","ranked":true,"filters":{"continents":["Africa"]}},
+  {"id":"asia","name":"Asia","description":"From the Middle East to the Pacific coast.","ranked":true,"filters":{"continents":["Asia"]}},
+  {"id":"americas","name":"The Americas","description":"North, Central and South America plus the Caribbean.","ranked":true,"filters":{"continents":["North America","South America"]}},
+  {"id":"oceania","name":"Oceania","description":"Australia, New Zealand and the Pacific islands.","ranked":true,"filters":{"continents":["Oceania"]}},
+  {"id":"tiny","name":"Tiny nations","description":"Countries smaller than 1,000 km².","ranked":true,"filters":{"areaMax":1000}}
+]

@@ -1,0 +1,164 @@
+/* Shared game layout and Dark / Colour themes. */
+
+/* ---------- fonts (self-hosted, latin subset, SIL Open Font License) ---------- */
+@font-face { font-family: 'DN Dela'; src: url('fonts/next/dela-gothic-one-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DN Zen'; src: url('fonts/next/zen-kaku-gothic-new-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DN Zen'; src: url('fonts/next/zen-kaku-gothic-new-700.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: 'DN Zen'; src: url('fonts/next/zen-kaku-gothic-new-900.woff2') format('woff2'); font-weight: 800 900; font-display: swap; }
+@font-face { font-family: 'DN Rubik'; src: url('fonts/next/rubik.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+
+/* ---------- palettes ---------- */
+/* --dn-*: the skin's own tokens. The app's tokens (--paper, --ink, --line …) are mapped from them below. */
+:root[data-design='next'][data-loop='geoloop'] {
+  --dn-disp: 'DN Dela', 'Arial Black', sans-serif; --dn-disp-weight: 400; --dn-disp-case: none; --dn-disp-track: 0;
+  --dn-body: 'DN Zen', system-ui, sans-serif;
+  --dn-radius: 16px; --dn-pill: 10px; --dn-bw: 4px; --dn-shadow: none; --dn-btn-shadow: 4px 4px 0 var(--dn-line);
+  --dn-card-border: var(--dn-bw) solid var(--dn-accent);
+}
+:root[data-design='next'][data-loop='geoloop'][data-dmode='dark'] { --dn-bg: #0c0c0c; --dn-fg: #f4f1e8; --dn-muted: #b8b3a6; --dn-surface: #161616; --dn-line: #f4f1e8; --dn-accent: #ff3b4e; --dn-accent-fg: #fff; --dn-edge: color-mix(in srgb, var(--dn-fg) 18%, transparent); }
+:root[data-design='next'][data-loop='geoloop'][data-dmode='color'] { --dn-bg: #3a0c17; --dn-fg: #fff1e6; --dn-muted: #e6c3c2; --dn-surface: #4c1120; --dn-line: #fff1e6; --dn-accent: #ff8fb3; --dn-accent-fg: #2a0810; --dn-edge: color-mix(in srgb, var(--dn-fg) 18%, transparent); }
+
+/* ---------- map the skin onto the app's own tokens ---------- */
+:root[data-design='next'][data-dmode] {
+  --paper: var(--dn-bg);
+  --white: var(--dn-surface);
+  --surface: var(--dn-surface);
+  --surface-raised: color-mix(in srgb, var(--dn-surface) 88%, var(--dn-fg));
+  --ink: var(--dn-fg);
+  --muted: var(--dn-muted);
+  --line: color-mix(in srgb, var(--dn-fg) 16%, transparent);
+  --accent: var(--dn-accent);
+  --accent-hover: color-mix(in srgb, var(--dn-accent) 85%, var(--dn-fg));
+  --accent-soft: var(--dn-accent);
+  --accent-wash: color-mix(in srgb, var(--dn-accent) 16%, var(--dn-surface));
+  --purple: var(--dn-accent);
+  --tile: color-mix(in srgb, var(--dn-surface) 92%, var(--dn-fg));
+  --tile-2: color-mix(in srgb, var(--dn-surface) 84%, var(--dn-fg));
+  --press: color-mix(in srgb, var(--dn-accent) 60%, #000);
+  --cat: var(--dn-accent);
+  --radius: var(--dn-radius);
+  --radius-sm: min(var(--dn-radius), 12px);
+  color-scheme: dark;
+  font-family: var(--dn-body);
+  color: var(--dn-fg);
+  background: var(--dn-bg);
+}
+:root[data-design='next']:is(:not([data-background]), [data-background='none']) { --app-backdrop: none; }
+:root[data-design='next']:is(:not([data-background]), [data-background='none']) body::before { background: none; }
+
+/* page background: dots */
+:root[data-design='next'][data-loop='geoloop']:is(:not([data-background]), [data-background='none']) body::before {
+  background-image: radial-gradient(color-mix(in srgb, var(--dn-line) 13%, transparent) 1.1px, transparent 1.6px);
+  background-size: 7px 7px;
+}
+
+/* ---------- type ---------- */
+:root[data-design='next'] :is(h1,h2,h3,.brand,.btn,.segmented button,.mode-label,.badge,.card-bottom strong) {
+  font-family: var(--dn-disp) !important;
+  font-weight: var(--dn-disp-weight) !important;
+  text-transform: var(--dn-disp-case);
+  letter-spacing: var(--dn-disp-track) !important;
+}
+:root[data-design='next'] :is(.mode-label,.badge) { font-family: var(--dn-body) !important; font-weight: 700 !important; letter-spacing: .12em !important; text-transform: uppercase; }
+:root[data-design='next'] :is(p, .subtle, small) { color: var(--dn-muted); }
+:root[data-design='next'] .dn-toggle { border: 2px solid var(--dn-accent); border-radius: var(--dn-pill); font-family: var(--dn-body); }
+
+/* ---------- buttons ---------- */
+:root[data-design='next'] .btn,
+:root[data-design='next'][data-theme] .btn:not(.ghost):not(.secondary):not(:disabled) {
+  background: var(--dn-fill, var(--dn-accent)) !important; color: var(--dn-accent-fg) !important;
+  border: var(--dn-bw) solid var(--dn-edge) !important; border-radius: var(--dn-pill) !important;
+  box-shadow: var(--dn-btn-shadow) !important;
+}
+:root[data-design='next'] :is(.btn.ghost, .btn.secondary),
+:root[data-design='next'][data-theme] :is(.btn.ghost, .btn.secondary) {
+  background: var(--dn-surface) !important; color: var(--dn-fg) !important;
+}
+:root[data-design='next']:is([data-loop='geoloop'], [data-loop='toonloop']) :is(.btn.ghost, .btn.secondary) { border: var(--dn-bw) solid var(--dn-accent) !important; }
+
+/* ---------- mode toolbar: the left-menu look as one row of tabs ---------- */
+:root[data-design='next'] .segmented,
+:root[data-design='next'][data-theme] .segmented {
+  background: var(--dn-surface) !important; border: var(--dn-bw) solid var(--dn-edge) !important;
+  border-radius: var(--dn-pill) !important; box-shadow: var(--dn-shadow) !important; padding: 4px; gap: 4px;
+}
+:root[data-design='next'] .segmented button.selected,
+:root[data-design='next'][data-theme] .segmented .selected {
+  background: var(--dn-fill, var(--dn-accent)) !important; color: var(--dn-accent-fg) !important; box-shadow: none !important;
+}
+
+/* ---------- panels and cards ---------- */
+:root[data-design='next'] :is(.panel,.game-panel,.completion,.hub-support,.notice,.stats-current-round,.stats-metrics,.stats-chart-panel,.friend-score-card,dialog,.dialog),
+:root[data-design='next'][data-theme] :is(.panel,.game-panel,.category-card,.stats-current-round,.stats-metrics,.stats-chart-panel,.friend-score-card) {
+  background: var(--dn-surface) !important; color: var(--dn-fg);
+  border: var(--dn-bw) solid var(--dn-edge) !important; border-radius: var(--dn-radius) !important;
+  box-shadow: var(--dn-shadow) !important;
+}
+/* boxes with their own classic background (streak box, leaderboard, Shop preview): the panel surface and shadow */
+:root[data-design='next'] :is(.daily-panel,.appearance-showcase) { background: var(--dn-surface) !important; box-shadow: var(--dn-shadow) !important; }
+/* boxes: a soft outline with the accent colour as a bar on top */
+:root[data-design='next']:is([data-loop='geoloop'], [data-loop='toonloop']) :is(.panel,.completion,.hub-support,.notice,.stats-current-round,.stats-metrics,.stats-chart-panel,.friend-score-card,dialog,.dialog,.daily-panel,.appearance-showcase) {
+  border: 1px solid var(--dn-edge) !important; border-top: var(--dn-bw) solid var(--dn-accent) !important;
+}
+/* the accent colour sits on the top edge only */
+:root[data-design='next']:is([data-loop='geoloop'], [data-loop='toonloop']) :is(.game-panel) { border: 0 !important; border-top: var(--dn-bw) solid var(--dn-accent) !important; }
+
+/* category cards: picture in black and white, colour on hover; text on the surface colour */
+:root[data-design='next'] .category-grid .hub-game-card {
+  background: var(--dn-surface) !important; border: var(--dn-card-border) !important;
+  border-radius: var(--dn-radius) !important; box-shadow: var(--dn-shadow) !important; color: var(--dn-fg);
+}
+:root[data-design='next']:is([data-loop='geoloop'], [data-loop='toonloop']) .category-grid .hub-game-card { border: 0 !important; border-top: var(--dn-bw) solid var(--dn-accent) !important; }
+:root[data-design='next'][data-loop='geoloop'] .hub-game-card::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--dn-line) 30%, transparent) 1.1px, transparent 1.6px); background-size: 7px 7px;
+}
+:root[data-design='next'] .hub-game-card .badge { background: #000 !important; color: #fff !important; border-radius: var(--dn-pill) !important; border: 0 !important; }
+:root[data-design='next'] .hub-game-card .badge.done { background: var(--dn-fill, var(--dn-accent)) !important; color: var(--dn-accent-fg) !important; }
+:root[data-design='next'] .category-icon { background: var(--dn-surface) !important; border: 2px solid var(--dn-edge) !important; border-radius: var(--dn-pill) !important; }
+
+/* game screens, forms, misc */
+:root[data-design='next'] :is(input, select, textarea) {
+  background: var(--dn-surface) !important; color: var(--dn-fg) !important;
+  border: 2px solid color-mix(in srgb, var(--dn-fg) 30%, transparent) !important; border-radius: min(var(--dn-radius), 12px) !important;
+}
+:root[data-design='next'] :is(input, textarea)::placeholder { color: var(--dn-muted) !important; }
+:root[data-design='next'] .footer { color: var(--dn-muted) !important; border-color: var(--line) !important; }
+:root[data-design='next'] :is(.hub-community) h2 { color: var(--dn-fg); }
+:root[data-design='next'] :is(a:not(.brand):not(.btn):not(.dn-header a),.hub-game-card .card-bottom strong) { color: var(--dn-accent-ink) !important; }
+:root[data-design='next'] .btn, :root[data-design='next'] a.btn { color: var(--dn-accent-fg) !important; }
+:root[data-design='next'] :is(.btn.ghost, .btn.secondary) { color: var(--dn-fg) !important; }
+/* headings, labels and lists on our surfaces */
+:root[data-design='next'] :is(main, dialog) :is(h1, h2, h3, h4, label, summary, li):not(.hub-game-card *) { color: var(--dn-fg); }
+:root[data-design='next'] :is(.stats-empty span,.showcase-name .player-name) { color: var(--dn-fg) !important; }
+:root[data-design='next'] :is(.frame-item-copy h3,.field label) { color: var(--dn-fg) !important; }
+
+/* =====================================================================
+   Mockup layout: header, hero with modes and picture, Daily cards
+   (markup from design-next.js: dnHeader, dnHero, dnCards)
+   ===================================================================== */
+:root[data-design='next'][data-loop='geoloop'] { --dn-chip-bw: 3px; --dn-mi-radius: 12px; --dn-frame-border: 4px solid var(--dn-accent); --dn-dcard-border: 4px solid var(--dn-accent); }
+:root[data-loop='geoloop'] .dn-hero h1 span { color: var(--dn-accent); }
+.dn-mi:not(.on) .dn-mi-meta { font-family: var(--dn-body); color: var(--dn-muted); }
+:root:is([data-loop='geoloop'], [data-loop='toonloop']) :is(.dn-frame, .dn-progress) { border: 0; border-top: var(--dn-bw) solid var(--dn-accent); }
+
+/* ---------- right / wrong: clear colours in every mode ---------- */
+:root[data-design='next'] { --dn-ok: #1e9e57; --dn-bad: #d7263d; }
+:root[data-design='next']:is([data-dmode='dark'], [data-dmode='color']) { --dn-ok: #3ddc84; --dn-bad: #ff5c6c; }
+
+/* page tabs (Shop / Daily rewards, Party rooms / Duels): one tidy segmented control */
+:root[data-design='next'] .page-subnav {
+  mask-image: none !important;
+  display: inline-flex !important; gap: 4px !important; padding: 4px !important; margin: 4px 0 18px !important; width: auto !important;
+  background: var(--dn-surface) !important; border: 2px solid color-mix(in srgb, var(--dn-fg) 16%, transparent) !important;
+  border-radius: calc(var(--dn-pill) + 4px) !important; box-shadow: none !important;
+}
+:root[data-design='next'] .page-subnav button {
+  min-height: 38px !important; padding: 8px 18px !important; margin: 0 !important; border: 0 !important;
+  background: transparent !important; color: var(--dn-fg) !important; box-shadow: none !important;
+  font: 700 15px/1.2 var(--dn-body) !important; letter-spacing: 0 !important; text-transform: none !important;
+  border-radius: var(--dn-pill) !important; opacity: .8;
+}
+:root[data-design='next'] .page-subnav button:hover { opacity: 1; background: color-mix(in srgb, var(--dn-fg) 7%, transparent) !important; }
+:root[data-design='next'] .page-subnav button.selected { opacity: 1; background: var(--dn-fill, var(--dn-accent)) !important; color: var(--dn-accent-fg) !important; }
+:root[data-design='next'][data-loop='geoloop'] .hub-game-card::after { inset: 0; opacity: .5; }

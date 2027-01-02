@@ -1,0 +1,20 @@
+/* The design only GeoLoop and PokeLoop share. It comes after common-design.css and before each Loop's own
+   assets/design-next.css. */
+:root[data-design='next'] { --dn-loop: var(--dn-accent); }
+:root[data-design='next'] .dn-toggle {
+  color: var(--dn-fg) !important;
+}
+:root[data-design='next'] .round-label { color: var(--dn-muted) !important; }
+:root[data-design='next'] .hub-card-art { filter: grayscale(1); opacity: .55 !important; transition: filter .2s ease, opacity .2s ease; }
+
+/* text in the accent colour: darker where the accent is too light for a light page */
+:root[data-design='next'] { --dn-accent-ink: var(--dn-accent); }
+:root[data-design='next'] .mode-label { color: var(--dn-muted) !important; }
+.dn-bw { filter: grayscale(1); opacity: .55; transition: filter .2s ease, opacity .2s ease; }
+
+@media (max-width: 600px) {
+  .dn-hero h1 { font-size: 40px !important; }
+}
+.dn-scan { display: none; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .22) 0 2px, transparent 2px 4px); pointer-events: none; }
+/* The shop's filter sits above the collection, so a longer heading cannot move it. */
+.appearance-workspace > .segmented { width: fit-content; max-width: 100%; margin-bottom: 20px; }

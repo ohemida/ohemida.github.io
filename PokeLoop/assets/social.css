@@ -1,0 +1,146 @@
+/* Statistics, Friends, Multiplayer, Hardcore and the parts of the game page around them. Colours, corners and the
+   title font come from the site's --dn-* values. */
+:is(.social-grid,.room-layout) { display: grid; gap: 18px; }
+.social-grid { gap: 12px; }
+.social-tabs { width: fit-content; margin-bottom: 18px; }
+.poke-main .community-intro h1 { margin: 0; }
+.poke-main .community-intro { margin-bottom: 14px; padding-top: 8px; }
+.poke-main .community-intro > p { max-width: 653px; margin: 12px 0 0; line-height: 1.6; }
+.poke-main .community-intro .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.social-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.social-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; }
+.social-card > * { margin: 0; }
+.social-card > p { line-height: 1.6; }
+.social-card > .btn { margin-top: auto; }
+.social-card .field { width: 100%; }
+:is(.social-card,.room-join) input { width: 100%; min-height: 48px; }
+.room-join { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 14px; margin-top: 18px; padding: 24px; }
+.room-join input { letter-spacing: .12em; text-transform: uppercase; }
+.room-join p { grid-column: 1/-1; margin: 0; }
+/* Buttons and labels in the page font need a little more size than the shared styles give them. */
+.poke-main :is(.community-intro,.social-card,.room-join,.room-head,.room-side,.account-settings,.reward-milestones,.appearance-teaser,.appearance-showcase) .btn { font-size: 15px !important; }
+.poke-main :is(.social-card,.room-join,.account-settings) .field label { font-size: 15px; }
+.poke-main :is(.social-card,.room-join,.account-settings,.room-layout) .subtle { font-size: 15px; }
+
+/* Buttons side by side wrap as a whole, never their text. */
+.poke-main :is(.community-intro,.social-card,.account-settings) .hero-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.poke-main .hero-actions .btn { white-space: nowrap; }
+
+/* People: the same row in friends, rooms and duels. */
+.people { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.person { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 9px 14px; border: 2px solid var(--dn-edge); border-radius: var(--dn-pill); background: var(--dn-bg); }
+.person.is-you { border-color: var(--dn-accent); }
+.person > .pokeloop-avatar { --avatar-size: 38px; flex: none; margin: 0 5px; color: var(--dn-fg); background: color-mix(in srgb,var(--dn-accent) 26%,var(--dn-bg)); font: 700 14px var(--dn-disp); }
+.person-name { display: grid; flex: 1; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.person-name .player-name { font-weight: 700; }
+.person-name small { color: var(--dn-muted); font-size: 14px; }
+.person-score { font: 700 19px/1.2 var(--dn-body); font-variant-numeric: tabular-nums; }
+.person-remove { width: 44px; height: 44px; border: 0; border-radius: var(--dn-pill); background: none; color: inherit; font-size: 22px; cursor: pointer; }
+.person-remove:hover { background: color-mix(in srgb,var(--dn-fg) 10%,transparent); }
+.person-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.live-note { margin: 12px 0 0; padding: 10px 14px; border-radius: var(--dn-pill); background: color-mix(in srgb,var(--dn-accent) 14%,transparent); }
+
+/* Rooms */
+.room-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+.room-head h1 { margin: 0; font-size: clamp(30px,4vw,46px); }
+.room-head p { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0 0; }
+.room-head code { padding: 6px 12px; border: 2px solid var(--dn-accent); border-radius: var(--dn-pill); font: 700 20px var(--dn-body); letter-spacing: .14em; }
+.room-layout { grid-template-columns: minmax(250px,320px) minmax(0,1fr); align-items: start; }
+.room-side, .room-stage { min-width: 0; padding: 20px; }
+.room-side h2 { margin: 0 0 14px; font-size: 21px; }
+.room-side .person { gap: 8px; padding: 8px 10px; }
+.room-team { display: grid; gap: 8px; margin: 16px 0 0; }
+.room-team div { display: flex; justify-content: space-between; }
+.room-team dd { margin: 0; font-weight: 700; }
+.room-control { margin-top: 18px; }
+.room-control .btn { width: 100%; }
+.room-control p { margin: 0; }
+.poke-main .btn:disabled { opacity: .45; cursor: default; }
+.room-side .player-title { display: none; }
+.room-stage-text { display: grid; justify-items: center; align-content: center; min-height: 260px; text-align: center; }
+.room-stage-text > * { margin: 0 0 12px; max-width: 54ch; }
+.room-total { color: var(--dn-accent); font: 800 46px/1.1 var(--dn-body); }
+.room-question { display: flex; align-items: center; gap: 4px 14px; margin-bottom: 18px; }
+.room-question h2 { margin: 0; }
+.room-question .rules-button { margin-left: auto; }
+
+/* Duels and Hardcore */
+.duel-mode { margin-bottom: 26px; }
+.duel-mode h2 { margin: 0 0 12px; font-size: 21px; }
+.duel-mode .segmented { width: fit-content; max-width: 100%; }
+.duel-mode .segmented button small { color: inherit !important; opacity: 1; }
+.duel-rating { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 16px 0 0; }
+.duel-rating strong { color: var(--dn-accent); font: 800 30px/1.1 var(--dn-body); }
+.duel-people { grid-template-columns: repeat(2,minmax(0,1fr)); margin-bottom: 20px; }
+.poke-main .live-heading { display: flex !important; flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 18px; text-align: left; }
+.live-heading > div { flex: 1; min-width: 0; text-align: left; }
+.poke-main .live-heading :is(h1,p) { margin-inline: 0; text-align: left; }
+.live-heading h1 { margin: 0; }
+.poke-main .live-heading .round-meta { justify-content: flex-start; width: auto; max-width: none; margin: 6px 0 0; }
+.live-timer { min-width: 84px; padding: 8px 14px; border: 2px solid var(--dn-accent); border-radius: var(--dn-pill); background: var(--dn-bg); font: 800 24px/1.2 var(--dn-body); font-variant-numeric: tabular-nums; text-align: center; }
+.live-timer.is-short { border-color: var(--dn-bad); }
+.live-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.challenge-grid .challenge-hardcore { grid-column: 1/-1; border-color: var(--dn-accent) !important; }
+.run-overview { margin-top: 28px; }
+.run-overview h2 { margin: 0 0 14px; }
+.run-overview table { width: 100%; border-collapse: collapse; }
+.run-overview :is(th,td) { padding: 12px 10px; border-bottom: 1px solid var(--dn-edge); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.run-overview thead th { color: var(--dn-muted); font-weight: 400; }
+.run-overview td small { display: block; color: var(--dn-muted); font-size: 14px; }
+.run-overview .is-best strong { color: var(--dn-accent); }
+.run-overview tfoot :is(th,td) { border-bottom: 0; font-size: 18px; }
+
+/* Game page: rules, your result and how others did */
+#rules { width: min(560px,calc(100vw - 28px)); padding: 26px; line-height: 1.6; }
+#rules h2 { margin: 0; }
+#rules p { margin: 14px 0 0; }
+.your-result { margin-top: 26px; }
+.your-result h2 { margin: 0 0 12px; font-size: 21px; }
+.your-result ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.your-result li { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 4px 14px; padding: 12px 16px; border-radius: var(--dn-pill); background: var(--dn-bg); }
+.your-result li small { display: block; color: var(--dn-muted); font-size: 14px; }
+.daily-compare { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 6px 0 0; color: var(--dn-muted); }
+.your-result li .daily-compare { grid-column: 1/-1; margin: 0; font-size: 14px; }
+.dn-daily > .daily-compare { margin: 0 0 16px; }
+.daily-meter { flex: 0 1 140px; height: 7px; overflow: hidden; border-radius: 9px; background: color-mix(in srgb,var(--dn-fg) 16%,transparent); }
+.daily-meter i { display: block; height: 100%; background: var(--dn-accent); }
+.poke-main :is(input,select,button,summary):focus-visible { outline: 3px solid var(--dn-accent); outline-offset: 3px; }
+@media(max-width:900px){
+  .room-layout { grid-template-columns: minmax(0,1fr); }
+  .room-layout > .room-stage { grid-row: 1; }
+}
+@media(max-width:640px){
+  .social-grid, .duel-people { grid-template-columns: minmax(0,1fr); }
+  .social-tabs, .duel-mode .segmented { width: 100%; }
+  .social-tabs button, .duel-mode .segmented button { flex: 1; padding-inline: 6px; }
+  .social-tabs button { flex-grow: 1; flex-basis: auto; }
+  .social-card, .room-join { padding: 18px; }
+  .social-card .btn { width: 100%; }
+  .room-join { grid-template-columns: minmax(0,1fr); }
+  .duel-mode .segmented small { display: block; }
+  .duel-people { gap: 6px; margin-bottom: 14px; }
+  .duel-people .person { min-height: 54px; padding-block: 5px; }
+  .room-stage, .room-side { padding: 14px; }
+  .room-question { flex-wrap: wrap; }
+  .room-question .subtle { order: 1; width: 100%; }
+  .run-overview thead { display: none; }
+  .run-overview tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 12px 0; border-bottom: 1px solid var(--dn-edge); }
+  .run-overview :is(th,td) { padding: 4px 0; border: 0; }
+  .run-overview :is(tbody th,td[data-label='Answer'],tfoot th) { grid-column: 1/-1; }
+  .run-overview td::before { content: attr(data-label) ' '; color: var(--dn-muted); font-size: 14px; }
+}
+
+/* Achievements on the Statistics page */
+.achievements ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.achievements h2{margin:0;font-size:22px}
+.achievements li{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--dn-edge);border-radius:var(--dn-pill);background:var(--dn-bg)}
+.achievements li.unlocked{border-color:var(--dn-accent)}
+.achievements li div{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.achievements li :is(p,small,span){margin:0;color:var(--dn-muted);font-size:14px}
+.achievements li small{margin-top:auto}
+.achievements li.unlocked span{color:var(--dn-accent)}
+#main .achievements { margin-top: 24px; }
+/* The chart on the statistics page (shared/assets/friends-stats.css) stands in a panel, so the leaves stay behind it. */
+.poke-main .stats-chart-panel { padding: clamp(16px,2vw,26px); }
+/* A banner stays quiet behind the text of a friend, as on the leaderboard. */
+.poke-main :is(.friend-score-card,.friend-profile) > .banner-art { -webkit-mask-image: none; mask-image: none; opacity: .3; }

@@ -1,0 +1,83 @@
+/* GeoLoop's colour themes, the only place where their colours are written down. <html> carries data-theme and
+   data-dmode; the shop's previews carry the same two attributes, so they always show the real colours.
+   Every theme has light text on a dark ground: name colours, banners and flags are drawn for that. */
+:is(:root[data-design='next'], .theme-half)[data-theme='original'][data-dmode='dark'] {
+  --dn-bg: #0b1310; --dn-surface: #14201b; --dn-fg: #f3faf2; --dn-muted: #b2c7bd;
+  --dn-accent: #4fdca6; --dn-accent-fg: #06281f; --dn-line: #e9d8a6; --dn-sand: #e9d8a6;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='original'][data-dmode='color'] {
+  --dn-bg: #0d4038; --dn-surface: #155248; --dn-fg: #f4ffef; --dn-muted: #c6e7dc;
+  --dn-accent: #ffd479; --dn-accent-fg: #26200a; --dn-line: #f3e6bf; --dn-sand: #e9d8a6;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='desert'][data-dmode='dark'] {
+  --dn-bg: #1a0f06; --dn-surface: #2a1a0d; --dn-fg: #fff5e6; --dn-muted: #d8c0a0;
+  --dn-accent: #ffa63d; --dn-accent-fg: #2b1600; --dn-line: #f5dfb8; --dn-sand: #6fd6c6;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='desert'][data-dmode='color'] {
+  --dn-bg: #5f2b0a; --dn-surface: #6b330d; --dn-fg: #fff4e2; --dn-muted: #f7d9b8;
+  --dn-accent: #ffce70; --dn-accent-fg: #2e1700; --dn-line: #ffe6bd; --dn-sand: #7fe3d3;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='ocean'][data-dmode='dark'] {
+  --dn-bg: #04101f; --dn-surface: #0b1e35; --dn-fg: #eef7ff; --dn-muted: #a9c3dc;
+  --dn-accent: #4db4ff; --dn-accent-fg: #03203a; --dn-line: #cfe7ff; --dn-sand: #ffd98a;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='ocean'][data-dmode='color'] {
+  --dn-bg: #06316b; --dn-surface: #0e4083; --dn-fg: #f0f9ff; --dn-muted: #c2dcf5;
+  --dn-accent: #62ecdf; --dn-accent-fg: #042b3d; --dn-line: #d3f5ff; --dn-sand: #ffd98a;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='rainforest'][data-dmode='dark'] {
+  --dn-bg: #0b1405; --dn-surface: #17240d; --dn-fg: #f6fdea; --dn-muted: #bccda8;
+  --dn-accent: #a3dc3c; --dn-accent-fg: #1a2a02; --dn-line: #e3f5c0; --dn-sand: #ff93b8;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='rainforest'][data-dmode='color'] {
+  --dn-bg: #24480c; --dn-surface: #2c5210; --dn-fg: #f8ffe9; --dn-muted: #dcefc4;
+  --dn-accent: #d3f54e; --dn-accent-fg: #1e2f00; --dn-line: #efffc4; --dn-sand: #ffa3c4;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='arctic'][data-dmode='dark'] {
+  --dn-bg: #10171c; --dn-surface: #1d282f; --dn-fg: #f5fbff; --dn-muted: #b9c9d3;
+  --dn-accent: #bdeaff; --dn-accent-fg: #0c2733; --dn-line: #e6f6ff; --dn-sand: #ff8f7a;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='arctic'][data-dmode='color'] {
+  --dn-bg: #233f4c; --dn-surface: #2e4e5c; --dn-fg: #f7fcff; --dn-muted: #dbebf2;
+  --dn-accent: #e9f8ff; --dn-accent-fg: #12323f; --dn-line: #ffffff; --dn-sand: #ff9d8a;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='volcano'][data-dmode='dark'] {
+  --dn-bg: #160606; --dn-surface: #280f0e; --dn-fg: #fff3ef; --dn-muted: #d9b5ad;
+  --dn-accent: #ff6b47; --dn-accent-fg: #2a0700; --dn-line: #ffd9cc; --dn-sand: #ffd166;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='volcano'][data-dmode='color'] {
+  --dn-bg: #5c0f10; --dn-surface: #6c1716; --dn-fg: #fff4ef; --dn-muted: #f7cbc0;
+  --dn-accent: #ffab78; --dn-accent-fg: #330b00; --dn-line: #ffe0d1; --dn-sand: #ffdf70;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='savanna'][data-dmode='dark'] {
+  --dn-bg: #1a0b14; --dn-surface: #2b1521; --dn-fg: #fff4f0; --dn-muted: #d8b8c2;
+  --dn-accent: #ff8fa0; --dn-accent-fg: #35060f; --dn-line: #ffdcd0; --dn-sand: #ffc24d;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='savanna'][data-dmode='color'] {
+  --dn-bg: #661a45; --dn-surface: #74244d; --dn-fg: #fff4f2; --dn-muted: #f5cbd8;
+  --dn-accent: #ffc966; --dn-accent-fg: #331400; --dn-line: #ffe3c4; --dn-sand: #ff9a86;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='lavender'][data-dmode='dark'] {
+  --dn-bg: #110b1e; --dn-surface: #1f1633; --dn-fg: #f8f4ff; --dn-muted: #c3b6da;
+  --dn-accent: #bd9bff; --dn-accent-fg: #1d0b40; --dn-line: #e6dbff; --dn-sand: #c5e88f;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='lavender'][data-dmode='color'] {
+  --dn-bg: #432b78; --dn-surface: #4c3482; --dn-fg: #fbf7ff; --dn-muted: #e2d7f8;
+  --dn-accent: #f0c4ff; --dn-accent-fg: #35104a; --dn-line: #f1e6ff; --dn-sand: #cdf29a;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='oldmap'][data-dmode='dark'] {
+  --dn-bg: #171410; --dn-surface: #26211a; --dn-fg: #faf3e3; --dn-muted: #cbbfa6;
+  --dn-accent: #d8bb84; --dn-accent-fg: #2a1f0a; --dn-line: #efe0bd; --dn-sand: #d9694c;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='oldmap'][data-dmode='color'] {
+  --dn-bg: #4a3d29; --dn-surface: #53452f; --dn-fg: #fff8e8; --dn-muted: #ecdfc4;
+  --dn-accent: #f6dfa8; --dn-accent-fg: #33260c; --dn-line: #fff0cc; --dn-sand: #ee8263;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='night'][data-dmode='dark'] {
+  --dn-bg: #05050f; --dn-surface: #111127; --dn-fg: #f5f5ff; --dn-muted: #b4b6d6;
+  --dn-accent: #ff7ac6; --dn-accent-fg: #3a0424; --dn-line: #dcdcff; --dn-sand: #74e4ff;
+}
+:is(:root[data-design='next'], .theme-half)[data-theme='night'][data-dmode='color'] {
+  --dn-bg: #201f73; --dn-surface: #2d2c88; --dn-fg: #f7f7ff; --dn-muted: #cfd0f7;
+  --dn-accent: #ffa6dc; --dn-accent-fg: #3d0628; --dn-line: #e4e4ff; --dn-sand: #7fe8ff;
+}

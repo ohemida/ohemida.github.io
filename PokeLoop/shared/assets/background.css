@@ -1,0 +1,77 @@
+/* Page backgrounds and their settings. GeoLoop and PokeLoop share this file. */
+:root[data-background='dusk'],
+.backdrop-dusk {
+  --app-backdrop:
+    radial-gradient(ellipse at 85% 30%, #594361 0, transparent 55%),
+    radial-gradient(ellipse at 20% 100%, #302b46 0, transparent 65%), linear-gradient(130deg, #0a0a12, #25202a);
+}
+:root[data-background='grove'],
+.backdrop-grove {
+  --app-backdrop:
+    radial-gradient(ellipse at 10% 100%, #345847 0, transparent 55%),
+    radial-gradient(ellipse at 90% 0, #203b35 0, transparent 65%), linear-gradient(135deg, #080e0b, #14251c);
+}
+:root[data-background='grid'],
+.backdrop-grid {
+  --app-backdrop:
+    repeating-linear-gradient(0deg, transparent 0 42px, #858caa30 42px 43px),
+    repeating-linear-gradient(90deg, transparent 0 42px, #858caa30 42px 43px), linear-gradient(145deg, #0b101c, #1b2033);
+}
+:root[data-background='blossom'],
+.backdrop-blossom {
+  --app-backdrop:
+    radial-gradient(ellipse at 80% 10%, #6b2f4b 0, transparent 50%),
+    radial-gradient(ellipse at 15% 90%, #3d1f3a 0, transparent 60%), linear-gradient(140deg, #0d0709, #1e0f17);
+}
+:root[data-background='skyline'],
+.backdrop-skyline {
+  --app-backdrop:
+    linear-gradient(180deg, transparent 55%, #ff4fd820 70%, transparent 71%),
+    radial-gradient(ellipse at 50% 120%, #3a1f6b 0, transparent 60%),
+    linear-gradient(180deg, #05060c, #120d24 70%, #1d0f2b);
+}
+:root[data-background='nebula'],
+.backdrop-nebula {
+  --app-backdrop:
+    radial-gradient(ellipse at 25% 30%, #3b2a7a 0, transparent 45%),
+    radial-gradient(ellipse at 75% 70%, #1d4a7a 0, transparent 50%),
+    radial-gradient(circle at 60% 20%, #ffffff22 0 1px, transparent 2px), linear-gradient(160deg, #05050c, #0d0b1f);
+}
+:root[data-background='custom'],
+.backdrop-custom {
+  --app-backdrop: var(--custom-background, none);
+}
+:root[data-design='next'][data-background] body::before {
+  background-image: linear-gradient(rgb(0 0 0 / var(--background-dim, .6)), rgb(0 0 0 / var(--background-dim, .6))), var(--app-backdrop, none);
+  background-size: cover;
+  background-position: var(--background-position, 50% 50%);
+  background-repeat: no-repeat;
+}
+/* Text straight on a picture stays readable. */
+:root[data-design='next'][data-background] #main :is(h1, h2, h3, p, .subtle) { text-shadow: 0 1px 3px rgb(0 0 0 / .8); }
+:root[data-design='next'][data-background] #main :is(.panel, .game-panel, .notice, .hub-game-card, .btn, .frame-item) :is(h1, h2, h3, p, .subtle) { text-shadow: none; }
+
+#main .account-settings + .background-section { margin-top: 36px; }
+.background-section h2 { margin: 0 0 6px; font-size: 24px; }
+.background-section > p { margin: 0 0 14px; font-size: 15px; color: var(--dn-muted); }
+.background-collection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 990px; }
+.background-option { min-width: 0; padding: 0 0 12px; overflow: hidden; text-align: start; border: 2px solid var(--line); border-radius: var(--dn-radius); background: var(--dn-surface); color: var(--dn-fg); cursor: pointer; }
+.background-option.is-selected { border-color: var(--dn-accent); }
+.background-option strong { overflow-wrap: anywhere; display: block; margin: 10px 12px 0; font-size: 15px; }
+.background-sample { display: block; position: relative; height: 125px; background: var(--app-backdrop, none) center / cover; }
+.background-sample.backdrop-none { background: var(--dn-bg); }
+.background-sample.backdrop-none::before { content: ''; position: absolute; inset: 0; background: var(--dn-accent); opacity: .4; -webkit-mask: var(--background-pattern); mask: var(--background-pattern); }
+.background-upload { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 18px 0 0; }
+.background-upload > div { flex: 1 1 240px; }
+.background-upload h3 { margin: 0; font-size: 17px; }
+.background-upload p { margin: 4px 0 0; font-size: 14px; color: var(--dn-muted); }
+.background-upload input { position: absolute; left: 0; bottom: 0; pointer-events: none; width: 1px; height: 1px; opacity: 0; }
+.background-upload label { cursor: pointer; }
+.background-upload input:focus-visible + label { outline: 3px solid var(--dn-fg); outline-offset: 3px; }
+.background-upload input:disabled + label { opacity: .5; cursor: wait; }
+.background-section > .background-message { margin: 12px 0 0; color: var(--dn-fg); }
+.background-message:empty { display: none; }
+.background-settings { display: grid; gap: 12px; max-width: 420px; margin-top: 18px; }
+.background-settings label { display: flex; justify-content: space-between; font-size: 15px; }
+.background-settings input { width: 100%; accent-color: var(--dn-accent); }
+.background-settings .segmented { display: flex; width: fit-content; margin: 0; }

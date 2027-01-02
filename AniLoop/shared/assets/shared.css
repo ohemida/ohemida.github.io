@@ -1,0 +1,350 @@
+/* The parts that look alike in AniLoop, GameLoop, ToonLoop, GeoLoop and PokeLoop: the mode tabs, the theme tiles and how buttons move.
+   This file is the same in all five and comes last: change it in all five. Buttons keep each Loop's own shape. */
+
+@media (max-width: 420px) {
+  :root[data-design='next'][data-loop] #main > .page-subnav button {
+    white-space: normal;
+    padding-inline: 8px !important;
+    overflow-wrap: anywhere;
+    flex: 1 1 auto;
+  }
+}
+
+/* Mode tabs: always one row. Phones show the short names. */
+.mode-tabs .mode-short { display: none; }
+:root[data-design='next'][data-loop] .mode-tabs { flex-wrap: nowrap; }
+:root[data-design='next'][data-loop] .mode-tabs button { white-space: nowrap; }
+@media (max-width: 960px) {
+  :root[data-design='next'][data-loop] .toolbar:has(.mode-tabs) { flex-flow: row wrap; justify-content: center; gap: 12px; }
+  :root[data-design='next'][data-loop] .toolbar:has(.mode-tabs) .round-label { order: 1; flex-basis: 100%; justify-content: center; margin: 0; text-align: center; }
+}
+@media (max-width: 900px) {
+  .mode-tabs .mode-full { display: none; }
+  .mode-tabs .mode-short { display: inline; }
+  :root[data-design='next'][data-loop] .mode-tabs { display: flex; width: 100%; }
+  :root[data-design='next'][data-loop] .mode-tabs button { flex: 1 1 auto; min-width: 0; min-height: 42px; padding-inline: 3px !important; font-size: clamp(11px, 3.45vw, 16px) !important; }
+}
+
+/* The Dark/Colour switch in the Shop marks its choice like every other row of tabs. */
+:root[data-design='next'][data-loop] .segmented [data-design-toggle-target][aria-pressed='true'] { color: var(--dn-accent-fg) !important; background: var(--dn-fill, var(--dn-accent)) !important; }
+
+/* Themes: every tile shows its Dark and its Colour version in the real colours. */
+.theme-section h2 { margin: 0 0 6px; font-size: 24px; }
+.theme-section > p { margin: 0 0 14px; font-size: 15px; color: var(--dn-muted); }
+.theme-section .segmented { display: flex; width: fit-content; margin: 0; }
+.theme-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+.theme-tile { display: grid; align-content: start; min-width: 0; padding: 0 0 12px; overflow: hidden; text-align: start; color: var(--dn-fg); background: var(--dn-surface); border: 2px solid var(--dn-edge); border-radius: 14px; cursor: pointer; }
+.theme-tile[aria-pressed='true'] { border-color: var(--dn-accent); }
+.theme-tile strong { overflow-wrap: anywhere; margin: 12px 12px 2px; font: var(--dn-disp-weight) 16px/1.25 var(--dn-disp); }
+.theme-tile[aria-pressed='true'] strong::after { content: ' ✓'; color: var(--dn-accent); }
+.theme-tile small { margin-inline: 12px; font-size: 13px; line-height: 1.35; color: var(--dn-muted); }
+.theme-half { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; padding: 14px 10px 14px 12px; background: linear-gradient(100deg, var(--dn-bg) 58%, var(--dn-surface) 58.5%); }
+.theme-word { font: var(--dn-disp-weight) 16px/1 var(--dn-disp); text-transform: uppercase; white-space: nowrap; color: var(--dn-fg); }
+.theme-word span { color: var(--dn-accent); }
+.theme-half i { padding: 5px 8px; font: 700 13px/1.4 var(--dn-body); color: var(--dn-accent-fg); background: var(--dn-fill, var(--dn-accent)); border-radius: 8px; }
+@media (hover: hover) and (pointer: fine) {
+  .theme-tile:hover { border-color: var(--dn-accent); }
+}
+@media (max-width: 400px) {
+  .theme-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .theme-half { padding-inline: 8px 6px; }
+  .theme-word { font-size: clamp(11px, 3.7vw, 15px); }
+  .theme-half i { padding: 4px 6px; font-size: 12px; }
+  .theme-tile strong { font-size: 14px; hyphens: auto; overflow-wrap: anywhere; }
+}
+
+/* The question after a language change */
+#language-all { width: min(420px, calc(100vw - 32px)); padding: 24px; text-align: center; }
+#language-all h2 { margin: 0 0 20px; font-size: 22px; line-height: 1.25; }
+#language-all label { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; margin: 0 0 16px; font-size: 15px; cursor: pointer; }
+#language-all input { width: 18px; height: 18px; margin: 0; accent-color: currentColor; }
+#language-all div { display: flex; justify-content: center; gap: 12px; }
+#language-all .btn { min-width: 110px; }
+
+.appearance-wallet > strong + .btn { margin-top: 12px; }
+
+/* Button motion (.btn three times: it has to outrank the button skins in design-next.css): buttons stay where they are. Hover and keyboard focus only brighten them, a press makes them
+   a little smaller. Colours change at once. */
+:root { --dn-ease: cubic-bezier(.22, 1, .36, 1); }
+:root[data-design='next'][data-loop] :is(.btn, .category-grid .hub-game-card) { transition: transform 140ms var(--dn-ease); }
+:root[data-design='next'][data-loop] :is(.dn-chip, .dn-toggle, .dn-loops-btn, .dn-burger, .dn-account, .dn-mi, .dn-nav button, .segmented button, .mode-tabs button, .appearance-tabs button, .frame-visual) { transition: translate 140ms var(--dn-ease), scale 140ms var(--dn-ease); }
+:root[data-design='next'] :is(.hub-card-art, .dn-bw) { transition-duration: 200ms; }
+/* A tap leaves :hover behind on touch screens, so only a real pointer brightens. */
+@media not all and (hover: hover) and (pointer: fine) {
+  :root[data-design='next'][data-loop] :is(.btn, .category-grid .hub-game-card):hover:not(:disabled, :active, :focus-visible) { filter: none; transform: none; }
+}
+:root[data-design='next'][data-loop] .category-grid .hub-game-card:hover:not(:active) { transform: none; }
+:root[data-design='next'][data-loop] .btn.btn.btn:focus-visible:not(:disabled) { filter: brightness(1.06); }
+:root[data-design='next'][data-loop] .btn.btn.btn:active:not(:disabled) { transform: scale(.98); }
+:root[data-design='next'][data-loop] :is(.category-grid .hub-game-card, .theme-tile):active:not(:disabled) { transform: scale(.98); }
+:root[data-design='next'][data-loop] :is(.dn-mi, .frame-visual):active:not(:disabled) { scale: .98; }
+:root[data-design='next'][data-loop] :is(.dn-chip, .dn-toggle, .dn-loops-btn, .dn-burger, .dn-account, .dn-nav button, .segmented button, .mode-tabs button, .appearance-tabs button):active:not(:disabled) { translate: none; scale: .96; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-design='next'][data-loop] :is(.btn, .category-grid .hub-game-card, .theme-tile, .dn-chip, .dn-toggle, .dn-loops-btn, .dn-burger, .dn-account, .dn-mi, .dn-nav button, .segmented button, .mode-tabs button, .appearance-tabs button, .frame-visual):is(:hover, :focus-visible, :active) { transform: none !important; translate: none !important; scale: none !important; }
+}
+
+/* Tabs: a soft fill under the pointer, and the marker of the chosen tab slides to its new place (tab-glide.js). */
+:root[data-design='next'][data-loop] :is(.segmented, .page-subnav, .appearance-tabs, .dn-modes) > button { position: relative; z-index: 1; isolation: isolate; }
+:root[data-design='next'][data-loop] :is(.segmented, .page-subnav, .appearance-tabs, .dn-modes) > button::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--dn-fg) 9%, transparent); opacity: 0; transform-origin: 0 0; transition: opacity 140ms var(--dn-ease); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-design='next'][data-loop] :is(.segmented, .dn-modes) > button:hover:not(:disabled, .selected, .on, [aria-pressed='true'])::before { opacity: 1; }
+}
+:root[data-design='next'][data-loop] :is(.segmented, .dn-modes) > button:focus-visible:not(.selected, .on, [aria-pressed='true'])::before { opacity: 1; }
+:root[data-design='next'][data-loop] .is-gliding > :is(.selected, .on, [aria-pressed='true']) { z-index: 0; background: none !important; }
+:root[data-design='next'][data-loop] .is-gliding > :is(.selected, .on, [aria-pressed='true'])::before { background: var(--dn-fill, var(--dn-accent)); opacity: 1; transition: none; }
+:root[data-design='next'][data-loop][data-loop] .is-gliding:is(.segmented, .page-subnav, .dn-modes) > .is-ahead { color: var(--dn-fg) !important; }
+/* These rows scroll sideways, which would cut off a focus ring outside the button. */
+:root[data-design='next'][data-loop] .appearance-tabs > button:focus-visible { outline-offset: -3px !important; }
+:root[data-design='next'][data-loop] .appearance-tabs.is-gliding:not(.page-subnav) > .selected { border-bottom-color: transparent; }
+:root[data-design='next'][data-loop] .appearance-tabs.is-gliding:not(.page-subnav) > .selected::before { inset: auto 0 -2px; height: 2px; border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { :root[data-design='next'][data-loop] :is(.segmented, .page-subnav, .appearance-tabs, .dn-modes) > button::before { transition: none; } }
+
+/* Room between a line of text and what stands around it: page intros, the archive and two-line titles in results. */
+:root[data-design='next'][data-loop] .archive-heading h1 + p { margin-top: 14px; }
+:root[data-design='next'][data-loop] .community-intro > p + .btn { margin-top: 18px; }
+:root[data-design='next'][data-loop] h1 + [data-action='privacy-language'] { margin-top: 14px; }
+.result p .anime-title { vertical-align: top; }
+/* A used clue has a tinted background. */
+:root[data-design='next'][data-loop] .hint-buttons .unlocked .hint-note { color: var(--dn-fg) !important; }
+
+/* One frame for every page: the tab row, the heading and the left edge are always in the same place. */
+html { scrollbar-gutter: stable; }
+:root[data-design='next'][data-loop] #main > .toolbar { min-height: 64px; margin: 0 0 24px !important; align-content: start; align-items: flex-start; }
+/* A framed tab box is only as high as its tabs. The rest of the 64px goes below it, so the heading stays in place. */
+:root[data-design='next'][data-loop] #main > .page-subnav { max-width: 100%; vertical-align: top; margin: 0 0 38px !important; }
+:root[data-design='next'][data-loop] #main > .social-tabs { margin: 0 0 32px !important; }
+:root[data-design='next'][data-loop] #main > .toolbar .round-label { align-self: center; }
+:root[data-design='next'][data-loop] #main :is(.community-intro, .archive-heading, .statistics-heading, .friends-intro, .lb-intro, .pool-heading, .appearance-heading, .policy-heading) { margin-top: 0; padding-top: 0; }
+:root[data-design='next'][data-loop] #main .lb { padding-top: 0; }
+:root[data-design='next'][data-loop] #main :is(.community-intro, .archive-heading, .statistics-heading, .friends-intro, .lb-intro, .pool-heading, .appearance-heading, .policy-heading, .geo-narrow, .poke-narrow, .poke-dex) h1 { margin-top: 0 !important; }
+:root[data-design='next'][data-loop] #main :is(.community-intro, .archive-heading, .statistics-heading, .friends-intro, .lb-intro, .pool-heading, .appearance-heading, .policy-heading, .geo-narrow, .poke-narrow, .poke-dex) h1, :root[data-design='next'][data-loop] #main > h1 { max-width: none; font-size: clamp(32px, 4vw, 50px) !important; line-height: 1.1 !important; }
+:root[data-design='next'][data-loop] #main :is(.community-intro, .archive-heading, .pool-heading) > :is(.mode-label, .community-logo), :root[data-design='next'][data-loop] #main .pool-heading > div > .mode-label { display: none; }
+:root[data-design='next'][data-loop] #main :is(.geo-narrow, .poke-narrow) { max-width: 850px; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+:root[data-design='next'][data-loop] #main .poke-dex { max-width: none; }
+
+/* Board tiles give way under the finger, like the buttons. What an answer does to them is in game-motion.js. */
+:root[data-design='next'][data-loop] :is(.board-tile, .bonus-tile, .odd-card, .sort-card, button.hl-card, button.extra-side):active:not(:disabled) { scale: .97; }
+@media (prefers-reduced-motion: reduce) { :root[data-design='next'][data-loop] :is(.board-tile, .bonus-tile, .odd-card, .sort-card, button.hl-card, button.extra-side):active { scale: none !important; } }
+
+/* The question screen: hints, answer box and its buttons share one column and keep their place.
+   A hint opens inside the button that bought it, so nothing below it moves. */
+:root[data-design='next'][data-loop] :is(.extra-hints, .hint-buttons) { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; width: 100%; max-width: 720px; margin: 20px auto 0; }
+:root[data-design='next'][data-loop] :is(.extra-hints, .hint-buttons) > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 76px; margin: 0; padding: 8px 10px; text-align: center; white-space: normal; }
+/* Four in a row are narrow and the last one shows a title. */
+:root[data-design='next'][data-loop] .hint-buttons:has(> :nth-child(4)) > button { min-height: 96px; }
+:root[data-design='next'][data-loop] :is(.extra-hints, .hint-buttons) :is(small, .hint-note) { display: block; max-width: 100%; line-height: 1.35; overflow-wrap: anywhere; }
+:root[data-design='next'][data-loop] :is(.extra-hints .is-used, .hint-buttons .unlocked) { opacity: 1 !important; }
+:root[data-design='next'][data-loop] :is(.extra-hint-text, .hint-answer) { color: var(--dn-fg) !important; font-weight: 700; }
+:root[data-design='next'][data-loop] .answer-form { margin-top: 20px; }
+:root[data-design='next'][data-loop] .answer-form :is(.form-line > .btn, .form-actions .btn) { min-width: 150px; min-height: 50px; }
+@media (max-width: 700px) {
+  :root[data-design='next'][data-loop] :is(.extra-hints, .hint-buttons) { gap: 8px; }
+  :root[data-design='next'][data-loop] :is(.extra-hints, .hint-buttons) > button { min-height: 104px; padding: 8px 6px; }
+  /* Room for the longest hint and its price, so a used hint keeps its height. */
+  :root[data-design='next'][data-loop] .hint-buttons > button { min-height: 134px; }
+  :root[data-design='next'][data-loop] .hint-buttons:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+  :root[data-design='next'][data-loop] .hint-buttons:has(> :nth-child(4)) > button { min-height: 104px; }
+  :root[data-design='next'][data-loop] .answer-form .form-actions .btn { min-width: 110px; min-height: 44px; }
+}
+
+/* Hover motion. A real pointer only; the keyboard gets the same with :focus-visible. */
+:root[data-design='next'][data-loop] :is(.board-tile, .bonus-tile, .odd-card, .sort-card, button.hl-card, button.extra-side, .hint-buttons button, .extra-hints button) { transition: translate 140ms var(--dn-ease), scale 140ms var(--dn-ease); }
+:root[data-design='next'][data-loop] .hub-card-art { transition: filter .2s, opacity .2s, scale 420ms var(--dn-ease); }
+:root[data-design='next'][data-loop] :is(.dn-shards, .dn-streak) > span { display: inline-block; transition: rotate 220ms var(--dn-ease), scale 220ms var(--dn-ease); }
+:root[data-design='next'][data-loop] .dn-brand span { display: inline-block; transition: translate 180ms var(--dn-ease); }
+:root[data-design='next'][data-loop] .dn-nav button { position: relative; }
+:root[data-design='next'][data-loop] .dn-nav button::after { content: ''; position: absolute; inset: auto 9px 2px; height: 2px; background: currentColor; scale: 0 1; transform-origin: 0 50%; transition: scale 180ms var(--dn-ease); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-design='next'][data-loop] .hub-game-card:hover .hub-card-art { scale: 1.05; }
+  :root[data-design='next'][data-loop] .dn-shards:hover > span { rotate: 90deg; }
+  :root[data-design='next'][data-loop] .dn-streak:hover > span { rotate: -10deg; scale: 1.18; }
+  :root[data-design='next'][data-loop] .dn-brand:hover span { translate: 2px 0; }
+  :root[data-design='next'][data-loop] .dn-nav button:hover::after { scale: 1; }
+}
+:root[data-design='next'][data-loop] .hub-game-card:focus-visible .hub-card-art { scale: 1.05; }
+:root[data-design='next'][data-loop] .dn-shards:focus-visible > span { rotate: 90deg; }
+:root[data-design='next'][data-loop] .dn-streak:focus-visible > span { rotate: -10deg; scale: 1.18; }
+:root[data-design='next'][data-loop] .dn-brand:focus-visible span { translate: 2px 0; }
+:root[data-design='next'][data-loop] .dn-nav button:focus-visible::after { scale: 1; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-design='next'][data-loop] :is(.board-tile, .bonus-tile, .odd-card, .sort-card, button.hl-card, button.extra-side, .hint-buttons button, .extra-hints button, .hub-card-art, .dn-chip > span, .dn-brand span) { translate: none !important; scale: none !important; rotate: none !important; }
+  :root[data-design='next'][data-loop] .dn-nav button::after { transition: none; }
+}
+/* The profile: account, background, colour themes. */
+#main .account-settings + :is(.theme-section, .account-customize) { margin-top: 36px; }
+#main .account-settings .hero-actions { flex-wrap: wrap; }
+#main .account-settings .hero-actions .btn { flex: 0 0 auto; max-width: 100%; white-space: nowrap; }
+#main .account-settings :is(.field, .language-choice) { margin-top: 14px; }
+#main .account-settings .field + .btn { margin-top: 12px; }
+
+.achievements .achievement-total {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+  font-variant-numeric: tabular-nums;
+}
+.achievement-total progress {
+  flex: 1;
+  min-width: 0;
+  height: 12px;
+  accent-color: var(--dn-accent, currentColor);
+}
+.achievements .achievement-group {
+  border-top: 1px solid var(--dn-edge, #8885);
+  padding: 0;
+  margin: 0;
+}
+.achievement-group summary {
+  cursor: pointer;
+  padding: 14px 2px;
+  font-weight: 700;
+}
+.achievement-group summary b {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+.achievements .achievement-group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.achievements .achievement-group li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+}
+.achievements .achievement-group li p { margin: 0; line-height: 1.45; }
+.achievements .achievement-group li small { margin-top: auto; font-weight: 600; }
+
+/* Keep all three Daily destinations together, including on narrow screens. */
+.dle-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 10px);
+  margin: 14px auto;
+  width: min(100%, 560px);
+}
+:root :is(#app,body) .dle-actions > .btn {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  padding: 8px 3px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(12px, 3.2vw, 15px);
+  line-height: 1.2;
+}
+:root :is(#app,body) .dle-actions > .dle-return { background: #505763 !important; color: white !important; border-color: #727985 !important; }
+:root :is(#app,body) .dle-actions > .dle-bonus { background: #ffbf47 !important; color: #281900 !important; border-color: #df961a !important; }
+.dle-actions > button:hover { filter: brightness(1.09); }
+#dle-history[hidden] { display: none; }
+
+.daily-finish { margin: 18px 0; padding: clamp(14px, 3vw, 26px); }
+.finish-shards { margin: 14px 0 20px; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.finish-shards > div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; padding:3px 0; }
+.finish-shards dd { margin:0 0 0 auto; }
+.finish-shards > div:last-child { border-top:1px solid currentColor; margin-top:5px; padding-top:7px; font-weight:800; }
+.daily-finish h2 { margin: 0 0 10px; }
+.finish-facts, .dle-highlights { display:flex; flex-wrap:wrap; gap:8px 18px; margin:12px 0; font-size:.9rem; }
+.dle-highlights b { display:block; font-size:1rem; }
+.finish-row { display:grid; grid-template-columns:minmax(0,1fr) 2fr minmax(9em,auto); gap:12px; align-items:center; margin-top:10px; font-size:.9rem; font-variant-numeric:tabular-nums; }
+.finish-row strong { text-align:right; }
+.finish-row i { background:color-mix(in srgb,currentColor 12%,transparent); }
+.finish-row i, .finish-row b { display:block; height:8px; border-radius:var(--radius,8px); }
+.finish-row b { background:var(--accent,currentColor); transform-origin:left; }
+:root[data-loop='gameloop'] .daily-finish, :root[data-loop='gameloop'] .finish-row i { clip-path:var(--dn-cut-sm); border-radius:0; }
+@media (prefers-reduced-motion:no-preference) {
+  .celebrate .finish-row b { animation:daily-fill .55s ease-out backwards; }
+  .celebrate h2 { animation:daily-rise .35s ease-out; }
+}
+@keyframes daily-fill { from { transform:scaleX(0); } }
+@keyframes daily-rise { from { opacity:0; transform:translateY(6px); } }
+:is(.anidle-table,.dexle-table) thead th { position:sticky; top:0; z-index:3; background:var(--tile,var(--panel,#24242a)); }
+@media(max-width:700px) {
+  .finish-row { grid-template-columns:1fr auto; gap:4px; font-size:.82rem; }
+  .finish-row i { grid-row:2; grid-column:1/-1; }
+  :root :is(.anidle-table,.dexle-table) tbody > tr { padding:7px; gap:4px 6px; }
+  :root :is(.anidle-pill,.dexle-pill) { padding:3px 5px; font-size:.78rem; }
+  :root :is(.anidle-table-head,.dexle-table-head) { position:sticky; top:0; z-index:4; background:var(--tile,var(--panel,#24242a)); padding-block:6px; }
+  .geo-history article { padding:9px; }
+}
+
+@media(min-width:701px) {
+  :is(.anidle-table-wrap,.dexle-table-wrap) { max-height:68vh; overflow:auto; }
+}
+@media(max-width:700px) {
+  :root :is(.anidle-row,.dexle-row) > th[scope="row"] {
+    position:sticky; top:0; z-index:2; background:var(--tile,var(--panel,#24242a));
+  }
+}
+
+.loop-inbox{width:360px;max-width:94vw;margin:84px 24px auto auto;padding:22px;background:var(--dn-bg,#18191e);color:var(--dn-fg,white);border:1px solid var(--dn-accent);border-radius:var(--radius,14px)}
+.loop-inbox ul{margin:0;padding:0;list-style:none}
+@media(max-width:600px){.loop-inbox{margin:70px auto auto}}
+.loop-inbox .btn{margin-right:12px}
+.loop-inbox::backdrop{background:#0006!important;backdrop-filter:none!important}
+.loop-inbox li{margin:12px 0;overflow-wrap:anywhere}
+.loop-toggle{display:none}
+#dle-history.compact :is(.anidle-row,.dexle-row) td,#dle-history.compact :is(thead,.anidle-known-row,.dexle-known-row,.geo-actions,.score-source){display:none!important}
+#dle-history.compact :is(.anidle-row,.dexle-row){display:block;padding:5px}
+@media(max-width:700px){
+ .loop-toggle{display:block;margin:4px auto;font-size:12px}
+ body.hide-categories .game-cats{display:none!important}
+ body .privacy-notice{padding:7px 10px!important;gap:4px!important;bottom:4px!important}
+ body .privacy-notice p{font-size:11px!important;line-height:1.25!important;margin:0!important}
+ body .privacy-notice-actions{gap:9px!important;margin:0!important;font-size:11px}
+ body .privacy-notice-actions button{min-height:32px!important;padding:4px 10px!important}
+}
+
+main.adult-gate{--age:var(--dn-accent,#ff5366);box-sizing:border-box;min-height:100svh;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--age) 9%,transparent),transparent 68%),#0e0e11;color:#fafafa;outline:none}
+.adult-gate section{box-sizing:border-box;width:min(100%,400px);background:#19191e;border:1px solid #ffffff20;border-radius:20px;padding:clamp(20px,5vw,32px);box-shadow:0 20px 60px #0004}
+.adult-gate header{position:static;display:flex;align-items:center;gap:14px;padding:0;background:none;border:0}
+.adult-gate header strong{font:800 18px/1 system-ui;padding:10px 8px;border:1px solid currentColor;color:var(--age);border-radius:11px}
+.adult-gate #age-title{font-size:clamp(24px,6vw,32px);letter-spacing:-.03em;line-height:1.2;margin:0;color:inherit}
+.adult-gate section p{font:400 16px/1.5 system-ui;color:#cccbd2;margin:20px 0 24px;text-align:left}
+.adult-gate section button,.adult-gate section a{display:grid;place-items:center;width:100%;box-sizing:border-box;min-height:46px;padding:12px;text-align:center;text-decoration:none;font:650 15px/1.4 system-ui;border:0;border-radius:11px;cursor:pointer;background:var(--age);color:#101014}
+.adult-gate section a{background:#ffffff09;color:#dddde4;margin-top:8px}
+.adult-gate section :is(button,a):hover{filter:brightness(1.16)}
+.adult-gate section :is(button,a):focus-visible{outline:2px solid white;outline-offset:3px}
+:root[data-loop='gameloop'] .adult-gate :is(section,strong,button,a){border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+
+.adult-gate details{margin:14px 0;color:inherit;font:500 14px/1.5 system-ui}
+.adult-gate summary{cursor:pointer;text-align:center;padding:6px}
+.adult-gate form{display:grid;gap:10px;margin-top:12px}
+.adult-gate form input{box-sizing:border-box;width:100%;min-width:0;padding:12px;border:1px solid #ffffff40;background:#101014;color:white;border-radius:8px;font-size:16px}
+.adult-gate button:disabled{opacity:.6;cursor:wait}
+/* Skeletons: the shapes of a page while it loads. index.html holds the first one, skeleton.js the ones inside a page. */
+:is(.sk, .sk-grid, .sk-rows) i { display: block; border-radius: 12px; background: linear-gradient(100deg, #ffffff0f 35%, #ffffff1f 50%, #ffffff0f 65%) 100% 0 / 300% 100%; animation: sk-shine 1.4s linear infinite; }
+@keyframes sk-shine { to { background-position: 0 0; } }
+.sk-bar { display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 20px; border-bottom: 1px solid #ffffff1f; }
+.sk-bar i { width: 74px; height: 16px; }
+.sk-bar i:first-child { width: 140px; height: 26px; }
+.sk-bar i:last-child { width: 40px; height: 40px; margin-left: auto; border-radius: 50%; }
+.sk-page { width: min(100% - 32px, 1240px); margin: 28px auto; }
+.sk .sk-tabs { width: min(100%, 560px); height: 52px; margin-bottom: 24px; }
+.sk .sk-hero { height: 230px; margin-bottom: 34px; }
+.sk .sk-line { width: 220px; height: 28px; margin-bottom: 18px; }
+.sk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.sk-grid i { height: 210px; }
+.sk-rows { display: grid; gap: 10px; }
+.sk-rows i { height: 52px; }
+.sk .sk-dot { width: 40px; height: 40px; border-radius: 50%; }
+.adult-gate ~ * .sk { display: none; }
+@media (max-width: 700px) { .sk-bar i:not(:first-child, :last-child) { display: none; } .sk-grid i { height: 150px; } }
+@media (prefers-reduced-motion: reduce) { :is(.sk, .sk-grid, .sk-rows) i { animation: none; } }
+
+/* Long labels on the smallest phones wrap inside their button. */
+:root[data-design='next'][data-loop] [data-action='export-account'] { max-width: 100%; white-space: normal !important; }
+:root[data-design='next'][data-loop] .hint-buttons .hint-name { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  :root[data-design='next'][data-loop] .duel-mode-picker .segmented button { flex: 1 1 auto; min-width: 0; padding-inline: 6px !important; }
+  :root[data-design='next'][data-loop] .duel-mode-picker .segmented small { display: block; white-space: nowrap; }
+}

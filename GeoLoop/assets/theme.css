@@ -1,0 +1,40 @@
+/* GeoLoop: an explorer’s map. The contour lines take the theme’s accent colour (themes.css). */
+@font-face{font-family:'Map Slab';src:url('fonts/next/alfa-slab-one.woff2') format('woff2');font-display:swap}
+:root[data-design='next'][data-loop='geoloop']{--dn-disp:'Map Slab',Rockwell,serif;--dn-disp-weight:400;--dn-radius:5px;--dn-pill:5px;--dn-btn-shadow:3px 4px 0 var(--dn-sand)}
+:root[data-design='next'][data-loop='geoloop']:is(:not([data-background]),[data-background='none']) body::before{background:var(--dn-accent)!important;mask:url('theme/contours.svg') 0 0/960px 720px;opacity:.16}
+:root[data-design='next'][data-loop='geoloop'] :is(.panel,.game-panel,.dn-progress,.completion,.hub-support,.notice,.stats-metrics,.daily-panel,.dn-frame,.category-grid .hub-game-card){
+  border: 1px solid color-mix(in srgb, var(--dn-accent) 46%, transparent) !important;
+  border-top: 5px solid var(--dn-accent) !important;
+  border-image: repeating-linear-gradient(90deg, var(--dn-sand) 0 2px, var(--dn-accent) 2px 32px) 5 0 0 0 / 5px 0 0 0 !important;
+}
+:root[data-design='next'][data-loop='geoloop'] .hub-game-card::after{background:var(--dn-accent)!important;mask:url('theme/contours.svg') 0 0/640px 480px;opacity:.16!important}
+:root[data-design='next'][data-loop='geoloop'] .dn-frame::after{content:'';position:absolute;z-index:2;left:18px;bottom:18px;width:104px;height:104px;background:url('theme/compass.svg') center/contain no-repeat;pointer-events:none}
+@media(max-width:600px){:root[data-design='next'][data-loop='geoloop'] .dn-frame::after{width:66px;height:66px;left:12px;bottom:12px}}
+:root[data-loop='geoloop'] {--bonus-radius:5px}
+:root[data-loop="geoloop"][data-dmode="color"] #geo .difficulty.easy{background:#0b2f29;color:#d8f0b8}
+:root[data-loop='geoloop'] {--background-pattern:url('/GeoLoop/assets/theme/contours.svg') 0 0/640px 480px}
+
+/* Survey marks on opposite corners of the map frame. */
+:root[data-loop='geoloop'] :is(.achievement-group li, .category-grid .hub-game-card, .panel, .game-panel) {
+  border-radius: 2px !important;
+}
+:root[data-loop='geoloop'] .achievement-group li::after {
+  pointer-events: none;
+}
+:root[data-loop='geoloop'] .achievement-group li {
+  position: relative;
+  --pin: var(--dn-accent);
+  border: 1px solid var(--dn-edge);
+  border-left: 3px solid var(--pin);
+}
+:root[data-loop='geoloop'] .achievement-group li.unlocked { --pin: var(--dn-sand); }
+:root[data-loop='geoloop'] .achievement-group li::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  background: linear-gradient(var(--pin) 0 0) right top / 12px 2px,
+              linear-gradient(var(--pin) 0 0) right top / 2px 12px,
+              linear-gradient(var(--pin) 0 0) left bottom / 12px 2px,
+              linear-gradient(var(--pin) 0 0) left bottom / 2px 12px;
+  background-repeat: no-repeat;
+}

@@ -1,0 +1,268 @@
+:root[data-design='next'][data-loop='pokeloop']{--dn-btn-shadow:3px 4px 0 var(--dn-line);color-scheme:dark}
+.poke-main{min-height:75vh}
+.poke-main .panel{border:1px solid var(--dn-edge);background:var(--dn-surface);border-radius:var(--dn-radius);padding:clamp(16px,3vw,34px)}
+.poke-narrow{max-width:880px;margin:12px auto}
+.poke-main input:not([type=checkbox]){background:var(--dn-bg);color:var(--ink);border:2px solid var(--dn-edge);border-radius:var(--dn-pill);padding:12px 14px;font:inherit;font-size:16px;min-height:50px;width:100%}
+.poke-main :is(button,input):focus-visible{outline:3px solid var(--dn-accent);outline-offset:3px}
+.poke-card .card-bottom small{font-size:inherit}
+.poke-game .game-panel{min-width:0}
+.poke-toolbar .round-label{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.poke-back{font-weight:700;text-decoration:none}
+.poke-back:hover{text-decoration:underline}
+.poke-main .game-cats nav{position:relative}
+#poke .page-subnav{mask-image:none;-webkit-mask-image:none}
+#poke .poke-shop-profile .player-name-wrap{min-width:0;overflow-wrap:anywhere}
+@media(max-width:850px){
+  #poke .game-cats nav.category-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;gap:clamp(3px,1vw,8px)}
+  #poke .game-cats nav.category-tabs button{position:relative;flex-direction:column;justify-content:center;gap:4px;padding:8px 0;font-size:clamp(11px,3vw,14px)}
+  /* No room for the whole line: the points alone. */
+  #poke .game-cats nav.category-tabs small{font-size:0;text-align:center}
+  #poke .game-cats nav.category-tabs small::before{content:attr(data-points);font-size:11px}
+  #poke .game-cats .nav-check{position:absolute;top:2px;right:3px;color:var(--dn-accent);font-size:11px}
+  #poke .game-cats .nav-icon svg{width:18px;height:18px}
+}
+.poke-clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.poke-clues div{padding:clamp(12px,2vw,20px);background:var(--dn-bg);border-radius:var(--dn-pill)}
+.poke-clues dt{color:var(--dn-accent)}
+.poke-clues dd{margin:6px 0 0;font:700 clamp(17px,2.4vw,25px)/1.2 var(--dn-body);overflow-wrap:anywhere}
+.poke-main p{line-height:1.55}
+#poke[aria-busy=true] main{cursor:progress;pointer-events:none}
+#notice:not(:empty){position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--dn-accent);color:var(--dn-accent-fg);padding:14px 20px;z-index:100;border-radius:12px;font-weight:bold;max-width:90vw}
+@media(max-width:540px){
+  .poke-clues{gap:8px}
+}
+@media(max-width:400px){
+  .poke-clues{grid-template-columns:1fr}
+  .poke-clues div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 10px}
+  .poke-clues dd{margin:0;text-align:right;font-size:16px}
+}
+@media(max-width:650px){
+  #poke .dn-hero h1{font-size:clamp(32px,10.2vw,40px)!important}
+  .poke-game .game-heading h1{font-size:clamp(23px,6.8vw,32px)!important}
+  .poke-toolbar .round-label{font-size:12px;gap:6px 12px}
+  .poke-game .round-meta{margin-top:8px!important}
+}
+.dn-cats.game-cats nav.loop-chooser{display:grid; grid-template-columns:42px minmax(0,1fr) 42px; gap:7px; width:min(100%,358px); margin-inline:auto; overflow:visible; align-items:stretch;}
+.dn-cats .loop-chooser .loop-jump,.loop-choice{display:flex; align-items:center; justify-content:center; border-radius:var(--dn-pill); background:var(--dn-surface); color:var(--dn-fg); min-height:42px; padding:0; border:1px solid var(--dn-edge); cursor:pointer;}
+.loop-choice{position:relative; gap:8px; padding-inline:10px; font:700 14px var(--dn-body); border-color:var(--dn-accent); min-width:0; margin:0;}
+.loop-choice .nav-icon{flex:none;color:var(--dn-accent)}
+.loop-current{flex:1; white-space:nowrap; text-overflow:ellipsis; overflow:hidden}
+.loop-choice small{display:block; margin-top:0; font-size:12px; color:var(--dn-muted); font-weight:500; white-space:nowrap}
+.loop-choice #loop-picker{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.loop-choice:focus-within,.dn-cats .loop-chooser .loop-jump:focus-visible{outline:2px solid var(--dn-accent);outline-offset:2px}
+.dn-cats .loop-chooser .loop-jump:hover,.loop-choice:hover{border-color:var(--dn-accent);color:var(--dn-accent)}
+@media(max-width:1240px){
+  #poke .footer{padding-inline:28px}
+}
+@media(max-width:740px){
+  #poke .footer{padding-inline:0}
+}
+/* Category cards also work without a cover or while it loads. */
+#poke .poke-cards .hub-game-card {
+  padding:20px!important;justify-content:flex-start;gap:0;min-width:0;min-height:218px!important;
+}
+#poke .poke-cards .hub-game-card::before {
+  background:linear-gradient(135deg,color-mix(in srgb,var(--dn-accent) 10%,transparent),transparent 60%),
+    repeating-linear-gradient(-50deg,transparent 0 9px,color-mix(in srgb,var(--dn-accent) 4%,transparent) 9px 10px);
+  mask-image:linear-gradient(to bottom,#000,transparent 80%);
+}
+#poke .poke-cards .hub-game-card:has(.hub-card-art) {min-height:270px!important}
+#poke .poke-cards .hub-game-card .hub-card-art {
+  padding:0;object-fit:cover!important;object-position:center 62%;opacity:1!important;filter:none;
+}
+#poke .poke-cards .hub-game-card:has(.hub-card-art)::before {
+  mask-image:none;
+  background:linear-gradient(to bottom,#09091033,transparent 23%,#090910d9 50%,#090910fa)!important;
+}
+#poke .poke-cards .hub-game-card:has(.hub-card-art) .card-top {margin-bottom:70px}
+#poke .poke-cards .hub-game-card:has(.hub-card-art) .hub-card-copy {color:white}
+#poke .poke-cards .hub-game-card:has(.hub-card-art) :is(h3,p,.card-bottom span) {color:white!important}
+#poke .poke-cards .hub-game-card .card-top {
+  margin:0 0 16px;gap:12px;align-items:center;
+}
+#poke .poke-cards .hub-game-card .category-icon {
+  flex:none;width:42px;height:42px;border-radius:12px;box-shadow:none;
+  background:color-mix(in srgb,var(--dn-accent) 14%,var(--dn-surface))!important;
+  color:var(--dn-accent)!important;
+}
+#poke .poke-cards .category-icon svg {width:23px;height:23px}
+#poke .poke-cards .hub-game-card .badge {
+  padding:6px 10px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;text-align:center;
+}
+#poke .poke-cards .hub-card-copy {
+  display:flex;flex-direction:column;flex:1;overflow-wrap:anywhere;
+}
+#poke .poke-cards .hub-card-copy h3 {margin:0;line-height:1.16}
+#poke .poke-cards .hub-card-copy p {margin:8px 0 16px;line-height:1.5;font-size:.92rem}
+#poke .poke-cards .hub-card-copy .card-bottom {
+  margin-top:auto;padding-top:12px;border-top:1px solid var(--dn-edge);flex-wrap:wrap;
+}
+@media(min-width:560px) and (max-width:1020px) {
+  #poke .hub-picker .poke-cards.loop-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+.poke-prompt{text-align:center;margin:0;padding:clamp(20px,4vw,48px) 0}
+.poke-prompt span{color:var(--dn-accent)}
+.poke-types{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;flex-basis:100%;border:0;margin:0;padding:0;min-width:0}
+.poke-types legend{font-weight:600;margin-bottom:10px;padding:0}
+.poke-types button{min-height:46px;padding:8px 4px;border:2px solid var(--dn-edge);border-radius:var(--dn-pill);background:var(--dn-bg);color:var(--dn-fg);font:600 15px var(--dn-body);cursor:pointer}
+.poke-types button:disabled{opacity:.35;cursor:default}
+.poke-types button[aria-pressed=true]{background:var(--dn-accent);color:var(--dn-accent-fg);border-color:var(--dn-accent)}
+#poke .poke-game form.poke-type-form{display:flex;flex-wrap:wrap}
+.poke-stats{display:grid;gap:10px;margin:0 0 16px}
+.poke-stats div{display:grid;grid-template-columns:78px 40px minmax(0,1fr);align-items:center;gap:10px}
+.poke-stats dt{color:var(--dn-muted)}
+.poke-stats dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.poke-stats i{display:block;height:12px;overflow:hidden;border-radius:6px;background:color-mix(in srgb,var(--dn-fg) 10%,transparent)}
+.poke-stats i::before{content:'';display:block;width:var(--value);height:100%;border-radius:6px;background:var(--dn-accent);transition:opacity 140ms ease}
+.poke-help h2{margin:22px 0 6px;font-size:20px}
+@media(max-width:650px){.poke-types{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.poke-game .field{position:relative}
+#poke .suggestions{background:var(--dn-surface);border:2px solid var(--dn-accent);color:var(--dn-fg)}
+#poke .suggestions button{color:var(--dn-fg);background:none;min-height:44px;font:600 15px var(--dn-body)}
+#poke .suggestions button:is(:hover,[aria-selected=true]){background:var(--dn-accent);color:var(--dn-accent-fg)}
+.poke-type-form .form-actions{flex-basis:100%}
+#poke .answer-form{background:var(--dn-bg);border-color:var(--dn-edge)}
+#poke .dexle-form .form-actions small{opacity:1}
+#poke .dexle-table .dexle-row>*{background:var(--dn-bg)}
+.poke-types{margin-bottom:14px}
+@media(max-width:700px){
+  #poke .poke-game .form-line .btn{width:100%}
+}
+@media(max-width:640px){
+  #poke .dexle-table tbody>tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:10px 12px}
+  #poke .dexle-table tbody>tr>*{background:transparent;padding:0;width:auto;min-width:0}
+  #poke .dexle-table tbody>tr>td:nth-child(n){grid-column:auto}
+  #poke .dexle-table tbody>tr>th{grid-column:1/-1}
+  #poke .dexle-table .dexle-row:not(.is-correct){background:var(--dn-bg)}
+}
+/* Same columns, gaps and card heights as AniLoop, GameLoop and ToonLoop. */
+#poke .archive-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+#poke .archive-card{min-height:163px;padding:16px}
+/* Account dialog */
+#poke-account form{align-items:flex-end;margin:24px 0 12px}
+#poke-account form label.poke-consent{display:flex;align-items:flex-start;flex-basis:100%;line-height:1.5}
+.poke-consent input{width:20px;height:20px;flex:none;margin:2px 0;accent-color:var(--dn-accent)}
+.poke-consent a{color:var(--dn-accent)}
+#poke-account{width:min(100%,520px)}
+#poke-account .dialog-head h2{margin:8px 0 0;font-size:clamp(20px,4vw,27px);overflow-wrap:anywhere}
+#poke-account .dialog-head button{flex:none;color:var(--dn-fg);background:var(--dn-bg)}
+#poke-account .account-form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#poke-account .field label{display:block;margin-bottom:6px;min-width:0}
+#poke-account .account-switch .text-button{color:var(--dn-accent)}
+#poke-account .account-error{margin:0}
+#poke-account .account-error[hidden]{display:none}
+#poke-account .poke-consent{min-width:0;font:400 15px/1.5 var(--dn-body)}
+#poke-account .account-switch:empty{display:none}
+.poke-main .community-intro h1{overflow-wrap:anywhere}
+#poke-account form label{flex:1;min-width:min(100%,240px);font-weight:600;display:grid;gap:8px}
+@media(max-width:540px){
+  #poke-account{padding:18px}
+  #poke-account .dialog-head{top:-18px}
+  #poke-account .account-form{gap:12px}
+}
+.poke-main a{color:var(--dn-accent)}
+.poke-account-tools{display:grid;gap:14px;margin-top:22px}
+.poke-account-tools form{display:grid;gap:12px;max-width:420px}
+.poke-account-tools details summary{cursor:pointer;font-weight:700}
+#poke select{background:var(--dn-bg);color:var(--dn-fg);border:2px solid var(--dn-edge);border-radius:var(--dn-pill);font:600 15px var(--dn-body)}
+.dn-frame .dn-bw{object-position:50% 78%}
+
+/* Hints */
+#poke .hint-buttons button{border:2px solid var(--dn-edge);border-radius:var(--dn-pill);background:var(--dn-bg);color:var(--dn-fg);font:600 15px var(--dn-body);cursor:pointer}
+#poke .hint-buttons button:hover:enabled{border-color:var(--dn-accent)}
+#poke .hint-buttons button.unlocked{border-color:var(--dn-accent)}
+#poke .hint-buttons button:disabled{cursor:default;opacity:1}
+#poke .hint-buttons button.locked{color:var(--dn-muted)}
+#poke .hint-note{color:var(--dn-muted);font-size:13px}
+/* The question next to a drawing */
+.poke-stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,32%,250px);gap:16px;align-items:center;margin-bottom:16px}
+.poke-stage>img{align-self:stretch;width:100%;height:0;min-height:100%;object-fit:cover;border-radius:var(--dn-pill)}
+.poke-stage>div{min-width:0}
+.poke-portrait{display:grid;place-items:center;margin-bottom:16px;padding:16px;border-radius:var(--dn-pill);background:color-mix(in srgb,var(--dn-fg) 8%,transparent)}
+.poke-portrait img{width:min(100%,320px);height:auto;aspect-ratio:1;object-fit:contain}
+#poke .form-line .poke-generation{flex:0 1 230px;min-width:0}
+.poke-generation select{width:100%;min-height:50px;padding-inline:12px;text-overflow:ellipsis}
+@media(max-width:640px){.poke-portrait{padding:10px}.poke-portrait img{width:min(100%,240px)}#poke .form-line .poke-generation{flex:none}}
+.stat-chart{display:block;width:100%;cursor:pointer;user-select:none}
+.stat-chart .stat-ring,.stat-chart path{fill:none;stroke:color-mix(in srgb,var(--dn-fg) 28%,transparent);stroke-width:1.5}
+.stat-chart .stat-shape{fill:color-mix(in srgb,var(--dn-accent) 55%,transparent);stroke:var(--dn-accent);stroke-width:3;stroke-linejoin:round;transform-origin:120px 112px}
+.stat-chart>*{pointer-events:none}
+.stat-chart .stat-area{fill:transparent;pointer-events:all}
+.stat-chart .stat-slice{fill:transparent}
+.stat-chart circle{fill:var(--dn-fg);stroke:var(--dn-bg);stroke-width:2;transition:stroke-width 120ms ease}
+.stat-chart text{fill:var(--dn-muted);font:700 13px var(--dn-body);text-anchor:middle;dominant-baseline:central}
+.stat-chart .stat-readout{fill:var(--dn-fg);font-size:16px}
+.stat-chart .stat-slice.is-active{fill:color-mix(in srgb,var(--dn-accent) 22%,transparent)}
+.stat-chart .stat-value{stroke:none}
+.stat-chart .is-active .stat-value{stroke:var(--dn-fg)}
+.stat-chart .is-active circle{fill:var(--dn-bg);stroke:var(--dn-fg);stroke-width:3}
+.stat-chart .is-active text{fill:var(--dn-fg)}
+.poke-stage[data-active] .poke-stats>div:not(.is-active) i::before{opacity:.4}
+.poke-stats .is-active dt{color:var(--dn-fg)}
+.poke-stage[data-stage=stats]{grid-template-columns:minmax(0,1fr) clamp(220px,38%,300px);gap:28px}
+.poke-stage[data-stage=stats] .poke-stats{gap:16px}
+@media(prefers-reduced-motion:no-preference){
+  .stat-chart.is-new .stat-shape{transition:transform 280ms var(--ease-out),opacity 280ms var(--ease-out)}
+  @starting-style{.stat-chart.is-new .stat-shape{transform:scale(.6);opacity:0}}
+}
+.poke-stage .poke-prompt{display:grid;align-content:center;min-height:210px;padding:0 12px}
+.poke-stage .poke-prompt span{display:block;overflow-wrap:anywhere;font-size:1.5em}
+.poke-stage .poke-stats{margin:0}
+.poke-stage .poke-stats+p{margin:12px 0 0}
+@media(max-width:700px){
+  .poke-stage{grid-template-columns:minmax(0,1fr)}
+  .poke-stage[data-stage=clues]>img{display:none}
+  .poke-stage[data-stage=stats]{grid-template-columns:minmax(0,1fr);gap:16px}
+  .poke-stage[data-stage=stats] .poke-stats{gap:10px}
+  .stat-chart{order:-1;justify-self:center;width:min(100%,240px)}
+  .poke-stage>img{order:-1;justify-self:center;width:200px;height:150px;min-height:0}
+  .poke-stage .poke-prompt{min-height:0}
+}
+/* Round controls */
+.loop-chevron{flex:none;color:var(--dn-accent)}
+.game-heading-actions{position:absolute;right:0;top:30px;display:flex;gap:8px;align-items:center}
+.game-heading-actions .btn{min-height:40px}
+@media(max-width:768px){
+  .game-heading-actions{position:static;justify-content:center;margin-top:12px}
+  .poke-game .game-heading-actions .btn{min-width:36px;min-height:36px;padding:4px 10px!important}
+  .game-heading-actions:has(>.btn:only-child){position:absolute;top:0;right:0;margin:0}
+  .poke-game .game-heading:has(.game-heading-actions>.btn:only-child){padding-inline:44px}
+}
+.dexle-form .form-actions>div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+/* Challenges and page intros */
+.poke-main .community-intro{padding-bottom:12px}
+.challenge-hardcore{flex-direction:row;flex-wrap:wrap;align-items:center}
+#poke .hint-buttons small{text-align:center}
+/* Language list: under the links of the footer and in the account settings */
+.language-choice{display:inline-flex;align-items:center;gap:8px;color:var(--dn-muted);font-size:13px}
+#poke .language-choice select{min-height:40px;padding:6px 12px;font-size:13px}
+.account-settings .language-choice{margin:12px 0 16px}
+.account-settings [data-action="daily-reminder"]{margin:14px 0 10px}
+/* German words are longer */
+:lang(de) .poke-stats div{grid-template-columns:92px 40px minmax(0,1fr)}
+@media(max-width:360px){#poke:lang(de) .poke-help h1{font-size:34px}}
+
+@media(max-width:850px){
+  #poke:lang(de) .game-cats nav.category-tabs{grid-auto-columns:minmax(max-content,1fr)}
+  #poke:lang(de) .game-cats nav.category-tabs button{font-size:clamp(10px,2.95vw,14px);padding-inline:4px}
+}
+#poke .extra-hints strong{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+/* Characters, Silhouette and Zoom */
+.poke-portrait.is-dark{background:#f4efe2}
+.poke-portrait.is-zoom img{border-radius:var(--dn-pill)}
+.poke-entry{align-self:center;margin:0;padding:clamp(16px,3vw,32px) 0;font:600 clamp(20px,2.4vw,27px)/1.4 var(--dn-body,inherit);text-wrap:pretty}
+/* Two-word names fit their tab on a phone. */
+@media(max-width:600px){#poke .category-tabs{align-items:stretch}#poke .category-tabs button{height:auto}#poke .category-tabs button>span:nth-child(2){white-space:normal;line-height:1.15;text-align:center;overflow-wrap:anywhere}}
+/* Characters: four Pokémon side by side, two by two on small screens, as in the other Loops */
+.character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.character-item{min-width:0}
+.character-item>img{display:block;width:100%;height:auto;aspect-ratio:1;padding:10px;object-fit:contain;border-radius:var(--dn-pill);background:color-mix(in srgb,var(--dn-fg) 8%,transparent)}
+.character-item .field{margin-top:12px}
+.character-item :is(input,select){width:100%;min-width:0}
+.character-feedback{padding-top:10px;font-size:14px}
+.field-result{display:flex;gap:6px;margin:0 0 6px;line-height:1.45;overflow-wrap:anywhere}
+#poke .field-result.correct{color:var(--dn-ok)}
+#poke .field-result.incorrect{color:var(--dn-bad)}
+#poke .poke-four .form-actions{margin-top:0}
+.poke-four .form-actions>div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:900px){.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}

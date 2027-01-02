@@ -1,0 +1,118 @@
+/* The leaderboard page (leaderboard-ui.js). PokeLoop and GeoLoop carry this same file: colours, corners and the
+   title font come from each site's own --dn-* values. */
+.lb { padding-top: 16px; }
+.lb-intro { max-width: 760px; margin-bottom: 36px; }
+.lb-intro h1 { margin: 0 0 14px; font-size: clamp(34px,4.4vw,56px); overflow-wrap: anywhere; }
+.lb-intro p { margin: 0; max-width: 62ch; line-height: 1.6; }
+.lb-about { display: grid; }
+.lb-about > p { grid-area: 1 / 1; }
+.lb-about > [aria-hidden='true'] { visibility: hidden; }
+.lb-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.lb-bar { display: grid; gap: 14px; margin-bottom: 20px; }
+.lb-row-modes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.lb .segmented { display: flex; margin: 0; }
+.lb .segmented button { min-height: 44px; padding: 8px 18px; white-space: nowrap; }
+.lb-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; min-width: 0; }
+.lb-tools:empty { display: none; }
+.lb-field { display: grid; gap: 6px; min-width: 0; }
+.lb-field label { font: 600 14px var(--dn-body); }
+.lb .lb-field select { width: 100%; min-width: 160px; min-height: 48px; padding: 8px 12px; font: 600 16px var(--dn-body); text-overflow: ellipsis; }
+:root .lb.lb .lb-field select { border-radius: var(--dn-pill) !important; }
+.lb .lb-row-modes .btn { min-height: 44px; }
+.lb :is(button,select):focus-visible { outline: 3px solid var(--dn-accent); outline-offset: 3px; }
+
+.lb .lb-panel { padding: clamp(10px,2vw,24px); min-height: 220px; }
+.lb-panel > * { transition: opacity .15s; }
+.lb-panel[aria-busy='true'] > * { opacity: .4; }
+.lb :is(.lb-podium,.lb-rows) { list-style: none; margin: 0; padding: 0; }
+.lb :is(.lb-card,.lb-row) { position: relative; isolation: isolate; border: 2px solid var(--dn-edge); border-radius: var(--dn-pill); background: var(--dn-bg); }
+.lb :is(.lb-card,.lb-row).is-you { border-color: var(--dn-accent); background: color-mix(in srgb,var(--dn-accent) 14%,var(--dn-bg)); }
+.lb-pic > * { --size: 36px; }
+.lb .lb-pic > * { --avatar-size: var(--size); font: 700 calc(var(--size)*.36) var(--dn-disp); color: var(--dn-fg); background: color-mix(in srgb,var(--dn-accent) 26%,var(--dn-bg)); border: 1px solid color-mix(in srgb,var(--dn-accent) 60%,var(--dn-bg)); }
+.lb-pic { display: grid; flex: none; }
+.lb .player-name { font-weight: 700; max-width: 100%; }
+.lb .player-title { font-size: 12px; letter-spacing: .02em; text-transform: none; color: var(--dn-muted); opacity: 1; }
+.lb-rank { font: 700 16px var(--dn-disp); font-variant-numeric: tabular-nums; }
+.lb-you { padding: 2px 8px; border-radius: var(--dn-pill); background: var(--dn-accent); color: var(--dn-accent-fg); font: 700 12px/1.4 var(--dn-body); }
+.lb-streak { font: 700 14px/1.4 var(--dn-body); color: var(--dn-fg); white-space: nowrap; }
+.lb-score strong { color: var(--dn-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lb-score small { color: var(--dn-muted); font-weight: 400; }
+
+/* First place stands in the middle and taller; the order in the page stays 1, 2, 3. */
+.lb-podium { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: end; gap: 14px; }
+.lb-card { grid-row: 1; display: grid; justify-items: center; align-content: end; gap: 12px; min-width: 0; padding: 26px 12px 18px; text-align: center; }
+.lb-place-1 { grid-column: 2; padding-block: 38px 28px; }
+.lb-place-2 { grid-column: 1; }
+.lb-place-3 { grid-column: 3; }
+.lb .lb-place-1:not(.is-you) { border-color: color-mix(in srgb,var(--dn-accent) 60%,var(--dn-bg)); }
+.lb-card .lb-pic > * { --size: 68px; }
+.lb-place-1 .lb-pic > * { --size: 92px; }
+.lb-card .lb-pic { margin: 12px 0 10px; }
+.lb-place-1 .lb-pic { margin-bottom: 16px; }
+.lb-card .lb-rank { position: absolute; top: 10px; left: 10px; display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--dn-accent); border-radius: 50%; background: var(--dn-bg); }
+.lb-place-1 .lb-rank { background: var(--dn-accent); color: var(--dn-accent-fg); }
+.lb-card .lb-who { display: grid; justify-items: center; gap: 6px; max-width: 100%; min-width: 0; font-size: 17px; }
+.lb-card .player-name-wrap { align-items: center; max-width: 100%; }
+.lb-card .lb-score { display: grid; gap: 2px; }
+.lb-card .lb-score strong { font: 800 26px/1.1 var(--dn-body); }
+.lb-place-1 .lb-score strong { font-size: 34px; }
+.lb-score small { font-size: 14px; }
+
+.lb-rows { display: grid; gap: 6px; }
+.lb-podium + .lb-rows { margin-top: 18px !important; }
+.lb-row { display: grid; grid-template-columns: 34px auto minmax(0,1fr) auto; align-items: center; gap: 14px; min-height: 66px; padding: 7px 18px 7px 12px; content-visibility: auto; contain-intrinsic-block-size: auto 66px; }
+.lb-row .lb-rank { text-align: center; color: var(--dn-muted); }
+.lb-row .lb-pic { margin: 0 8px; }
+.lb-row .lb-who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
+.lb-row .player-name-wrap { min-width: 0; }
+.lb-row .lb-score { display: grid; justify-items: end; gap: 2px; }
+.lb-row .lb-score strong { font: 700 18px/1.2 var(--dn-body); }
+
+/* Banners: the scene stays behind the text. One site draws it as an element, the other as a background. */
+.lb .banner-art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: none; mask-image: none; opacity: .3; }
+.lb :is(.lb-card,.lb-row).banner-box { overflow: hidden; }
+.lb .lb-card .banner-art { opacity: 1; -webkit-mask-image: linear-gradient(#000,#0006 45%,#0002 70%); mask-image: linear-gradient(#000,#0006 45%,#0002 70%); }
+.lb .lb-card.has-banner { --shade: linear-gradient(color-mix(in srgb,var(--ground) 15%,transparent),color-mix(in srgb,var(--ground) 80%,transparent) 50%,var(--ground)); }
+:root .lb.lb :is(.lb-card,.lb-row).has-banner { background-origin: border-box !important; }
+.lb .lb-row.has-banner { --shade: linear-gradient(color-mix(in srgb,var(--ground) 74%,transparent) 0 0); }
+
+.lb-empty { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 200px; padding: 24px 12px; text-align: center; }
+.lb-empty :is(h2,p) { margin: 0; max-width: 46ch; }
+.lb-empty h2 { font-size: 24px; }
+.lb-empty .btn { margin-top: 8px; }
+.lb-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.lb-join { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 28px; }
+.lb-join :is(h2,p) { margin: 0; }
+.lb-join h2 { margin-bottom: 6px; font-size: 21px; }
+.lb-note { margin: 24px 0 0; max-width: 90ch; font-size: 14px; line-height: 1.6; }
+
+@media(max-width:640px){
+  .lb .segmented { flex-wrap: wrap; width: 100%; }
+  .lb .segmented button { flex: 1 1 40%; padding-inline: 6px; }
+  .lb-field { flex: 1; }
+  .lb .lb-field select { min-width: 0; }
+  .lb-podium { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .lb-card { grid-area: auto; align-self: stretch; align-content: start; padding-inline: 8px; }
+  .lb-place-1 { grid-column: 1/-1; }
+  .lb-place-2:last-child { grid-column: 1/-1; }
+  .lb-card .lb-pic > * { --size: 56px; }
+  .lb-place-1 .lb-pic > * { --size: 84px; }
+  .lb-card .lb-who { font-size: 16px; }
+  .lb-card .lb-score strong { font-size: 21px; }
+  .lb-place-1 .lb-score strong { font-size: 30px; }
+  .lb-row { grid-template-columns: 26px auto minmax(0,1fr) auto; gap: 6px; padding: 7px 10px 7px 4px; contain-intrinsic-block-size: auto 82px; }
+  .lb-row .player-name-wrap { flex-basis: 100%; }
+  .lb-row .lb-score strong { font-size: 16px; }
+  .lb-row .lb-score strong small { display: none; }
+  .lb-row .lb-score small { font-size: 13px; }
+  .lb-join > * { flex: 1 1 100%; }
+  .lb-join .lb-buttons { justify-content: flex-start; }
+}
+@media(max-width:400px){
+  :root .lb.lb .segmented button { font-size: 14px !important; }
+}
+@media(prefers-reduced-motion:reduce){
+  .lb-panel > * { transition: none; }
+}
+.empty-rank { display: block; margin-bottom: 10px; color: var(--dn-accent); font-size: 32px; line-height: 1; }

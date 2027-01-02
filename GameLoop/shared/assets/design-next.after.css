@@ -1,0 +1,104 @@
+/* The second shared part of AniLoop's, GameLoop's and ToonLoop's design: these rules must win over the Loop's own
+   assets/design-next.css, so the pages load this file right after it. */
+:root[data-design='next'][data-dmode='light'] { color-scheme: light; }
+:root[data-design='next'] :is(p, .subtle, small) { color: var(--dn-muted); }
+:root[data-design='next'] .dn-toggle { border: 2px solid var(--dn-accent); border-radius: var(--dn-pill); font-family: var(--dn-body); }
+
+/* ---------- panels and cards ---------- */
+:root[data-design='next'] :is(.panel,.game-panel,.completion,.hub-support,.notice,.room-mode-card,.loop-promo,.stats-current-round,.stats-metrics,.stats-chart-panel,.friend-score-card,dialog,.dialog),
+:root[data-design='next'][data-theme] :is(.panel,.game-panel,.category-card,.stats-current-round,.stats-metrics,.stats-chart-panel,.friend-score-card) {
+  background: var(--dn-surface) !important; color: var(--dn-fg);
+  border: var(--dn-bw) solid var(--dn-edge) !important; border-radius: var(--dn-radius) !important;
+  box-shadow: var(--dn-shadow) !important;
+}
+/* boxes with their own classic background (streak box, leaderboard, Shop preview): the panel surface and shadow */
+:root[data-design='next'] :is(.daily-panel, .leaderboard-panel, .appearance-showcase, .appearance-teaser) { background: var(--dn-surface) !important; box-shadow: var(--dn-shadow) !important; }
+:root[data-design='next'][data-loop='gameloop'] :is(.panel,.game-panel,.completion,.hub-support,.stats-current-round,.stats-metrics,.stats-chart-panel,.friend-score-card) {
+  border: 1px solid var(--dn-line) !important; border-top: 3px solid var(--dn-accent) !important;
+}
+/* AniLoop and ToonLoop boxes: a soft outline with the accent colour as a bar on top */
+:root[data-design='next']:is([data-loop='aniloop'], [data-loop='toonloop']) :is(.panel,.completion,.hub-support,.notice,.room-mode-card,.loop-promo,.stats-current-round,.stats-metrics,.stats-chart-panel,.friend-score-card,dialog,.dialog,.daily-panel,.leaderboard-panel,.appearance-showcase,.appearance-teaser) {
+  border: 1px solid var(--dn-edge) !important; border-top: var(--dn-bw) solid var(--dn-accent) !important;
+}
+/* AniLoop and ToonLoop: the accent colour sits on the top edge only, like GameLoop */
+:root[data-design='next']:is([data-loop='aniloop'], [data-loop='toonloop']) :is(.game-panel) { border: 0 !important; border-top: var(--dn-bw) solid var(--dn-accent) !important; }
+:root[data-design='next'] .switch.on { background: var(--dn-fill, var(--dn-accent)) !important; }
+
+/* category cards: picture in black and white, colour on hover; text on the surface colour */
+:root[data-design='next'] .category-grid .hub-game-card {
+  background: var(--dn-surface) !important; border: var(--dn-card-border) !important;
+  border-radius: var(--dn-radius) !important; box-shadow: var(--dn-shadow) !important; color: var(--dn-fg);
+}
+:root[data-design='next'] .hub-game-card .badge { background: #000 !important; color: #fff !important; border-radius: var(--dn-pill) !important; border: 0 !important; }
+:root[data-design='next'] .category-icon { background: var(--dn-surface) !important; border: 2px solid var(--dn-edge) !important; border-radius: var(--dn-pill) !important; }
+:root[data-design='next'] .hub-create-symbol { color: var(--dn-accent) !important; border-color: var(--dn-edge) !important; }
+:root[data-design='next'] .footer { color: var(--dn-muted) !important; border-color: var(--line) !important; }
+:root[data-design='next'] :is(.btn.ghost, .btn.secondary) { color: var(--dn-fg) !important; }
+:root[data-design='next'] :is(.stats-empty span, .showcase-name .player-name, .loop-promo-modes li) { color: var(--dn-fg) !important; }
+:root[data-design='next'] :is(.room-mode-card h2, .frame-item-copy h3, .loop-promo-copy h2, .field label) { color: var(--dn-fg) !important; }
+:root[data-loop='gameloop'] .dn-chip, :root[data-loop='gameloop'] .dn-header .dn-toggle { border-color: var(--dn-line) !important; background: color-mix(in srgb, var(--dn-surface) 60%, transparent) !important; }
+.dn-mi:not(.on) .dn-mi-meta { font-family: var(--dn-body); color: var(--dn-muted); }
+:root:is([data-loop='aniloop'], [data-loop='toonloop']) :is(.dn-frame, .dn-progress) { border: 0; border-top: var(--dn-bw) solid var(--dn-accent); }
+:root[data-design='next']:is([data-dmode='dark'], [data-dmode='color']) { --dn-ok: #3ddc84; --dn-bad: #ff5c6c; --miss-bg: color-mix(in srgb, var(--dn-surface) 78%, var(--dn-fg)); }
+:root[data-design='next'] .result {
+  background: color-mix(in srgb, var(--dn-ok) 14%, var(--dn-surface)) !important;
+  border: 3px solid var(--dn-ok) !important; border-radius: var(--dn-radius) !important; color: var(--dn-fg) !important;
+}
+:root[data-design='next'] .result.wrong { background: color-mix(in srgb, var(--dn-bad) 12%, var(--dn-surface)) !important; border-color: var(--dn-bad) !important; }
+:root[data-design='next'] .result > strong { color: var(--dn-ok) !important; font-size: 1.05rem; }
+:root[data-design='next'] .result .result-score { color: var(--dn-ok) !important; }
+:root[data-design='next'] .result :is(p, p strong, .subtle, span) { color: var(--dn-fg) !important; }
+:root[data-design='next'] .field-result.correct { color: var(--dn-ok) !important; }
+:root[data-design='next'] .field-result.incorrect { color: var(--dn-bad) !important; }
+:root[data-design='next'] :is(.match, .tag.match) { background: color-mix(in srgb, var(--dn-ok) 20%, var(--dn-surface)) !important; color: var(--dn-fg) !important; }
+:root[data-design='next'] :is(.miss, .tag.miss) { background: color-mix(in srgb, var(--dn-bad) 16%, var(--dn-surface)) !important; color: var(--dn-fg) !important; }
+:root[data-design='next'] .round-result { border-radius: var(--dn-radius) !important; }
+
+/* page tabs (Shop / Daily rewards, Party rooms / Duels): one tidy segmented control */
+:root[data-design='next'] .page-subnav {
+  mask-image: none !important;
+  display: inline-flex !important; gap: 4px !important; padding: 4px !important; margin: 4px 0 18px !important; width: auto !important;
+  background: var(--dn-surface) !important; border: 2px solid color-mix(in srgb, var(--dn-fg) 16%, transparent) !important;
+  border-radius: calc(var(--dn-pill) + 4px) !important; box-shadow: none !important;
+}
+:root[data-design='next'] .page-subnav button {
+  min-height: 38px !important; padding: 8px 18px !important; margin: 0 !important; border: 0 !important;
+  background: transparent !important; color: var(--dn-fg) !important; box-shadow: none !important;
+  font: 700 15px/1.2 var(--dn-body) !important; letter-spacing: 0 !important; text-transform: none !important;
+  border-radius: var(--dn-pill) !important; opacity: .8;
+}
+:root[data-loop='gameloop'] .dn-progress { border: 1px solid var(--dn-line); border-top: 3px solid var(--dn-accent); }
+:root[data-design='next'][data-loop='gameloop'] :is(.btn, .dn-signin) { clip-path: var(--dn-btn-cut) !important; border-radius: 0 !important; }
+
+@media (max-width: 560px) {
+
+/* Phones: the leaderboard switches (scope, mode, duel time) wrap into rows instead of running off the screen. */
+
+  :root[data-design='next'] .segmented.board-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    width: 100%;
+    max-width: 100%;
+    border-radius: 18px !important;
+  }
+}
+.dn-cats .loop-chooser .loop-jump,.loop-choice {
+  display:flex; align-items:center; justify-content:center; border-radius:var(--dn-pill);
+  background:var(--dn-surface); color:var(--dn-fg); min-height:42px; padding:0;
+  border:1px solid var(--dn-edge); cursor:pointer;
+}
+.loop-choice {
+  position:relative; gap:8px; padding-inline:10px; font:700 14px var(--dn-body);
+  border-color:var(--dn-accent); min-width:0; margin:0;
+}
+.dn-cats .loop-chooser .loop-jump:hover,.loop-choice:hover {border-color:var(--dn-accent);color:var(--dn-accent)}
+
+@media (max-width:435px) {
+
+  .loop-choice {font-size:13px;gap:6px;padding-inline:8px}
+}
+
+@media(max-width:360px) {
+
+.loop-choice {font-size:12px}
+}

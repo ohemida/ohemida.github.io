@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <title>A capital city at dusk</title>
+  <path fill="#173f4d" d="M0 0h640v400H0z"/>
+  <circle cx="478" cy="106" r="42" fill="#ffd98a"/>
+  <path fill="#2f7180" d="M0 236h48v-62h52v34h44v-78h46v104h260v-92h48v52h42v-82h50v64h50v224H0z"/>
+  <path fill="#e9f6e4" d="M316 44h8v34h-8zM252 158c0-46 28-78 68-78s68 32 68 78zM236 158h168v18H236zM250 176h140v52H250zM150 228h340v22H150zM164 250h312v96H164zM136 346h368v18H136zM112 364h416v36H112z"/>
+  <path fill="#5fbf9d" d="M264 186h14v42h-14zm28 0h14v42h-14zm28 0h14v42h-14zm28 0h14v42h-14zM184 268h22v60h-22zm42 0h22v60h-22zm166 0h22v60h-22zm42 0h22v60h-22z"/>
+  <path fill="#1f5863" d="M292 346v-54c0-20 12-32 28-32s28 12 28 32v54z"/>
+</svg>

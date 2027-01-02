@@ -1,0 +1,163 @@
+/* Keep the shared Shop layout and use PokeLoop's palette. */
+.poke-shop .appearance-heading { margin: 0 0 26px; }
+.poke-shop .appearance-heading h1 { margin: 0; }
+.poke-shop .appearance-showcase { padding: 14px; border-radius: var(--dn-radius); top: 96px; }
+.poke-shop .appearance-wallet { padding: 16px 8px; border: 0; }
+.poke-shop :is(.appearance-wallet strong,.showcase-frame-name,.appearance-tabs button.selected) { color: var(--dn-accent); }
+.poke-shop .appearance-tabs { padding: 0; mask-image: none; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 18px; }
+.poke-shop .appearance-tabs button { font: 700 15px var(--dn-body); padding: 12px 0; }
+.poke-shop .appearance-tabs button.selected { border-color: var(--dn-accent); }
+.poke-shop .frame-item-actions .btn { font-size: 13px !important; }
+.poke-shop .frame-item-actions .btn:disabled { opacity: .6; cursor: not-allowed; }
+.social-tabs ~ .daily-panel .btn { font-size: 15px !important; }
+.poke-shop .appearance-section { margin-top: 26px; }
+.poke-shop .appearance-section h2 { margin: 0 0 6px; font-size: 24px; }
+.poke-shop .appearance-section .subtle { margin: 0; font-size: 15px; }
+.poke-shop :is(.appearance-section-head,.freeze-offer) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 18px; }
+.poke-shop .freeze-offer { margin-top: 4px; }
+.poke-shop .freeze-offer > :last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.poke-shop :is(.appearance-section-head,.freeze-offer) > :first-child { flex: 1 1 260px; }
+.poke-shop .appearance-section .segmented { width: fit-content; margin: 0; }
+.poke-shop .showcase-action { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.poke-shop .frame-collection { grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); }
+.poke-shop .frame-item { border-color: var(--dn-edge); background: var(--dn-surface); }
+.poke-shop .frame-item.is-previewed { border-color: var(--dn-accent); }
+.poke-shop .frame-visual { overflow-wrap: anywhere; min-height: 160px; padding-bottom: 56px !important; }
+.poke-shop .frame-visual > span { max-width: 100%; }
+.poke-shop .frame-item p, .poke-shop .frame-state, .poke-shop .appearance-wallet p { font-size: 14px; }
+.poke-shop .poke-spend { width: 100%; font-size: 14px; }
+.poke-shop .player-title, .poke-shop-profile .player-title { margin-top: 4px; font-size: 12px; }
+.poke-shop-profile { display: inline-flex; gap: 16px; align-items: center; padding: 12px 16px; max-width: 100%; border-radius: 12px; }
+.poke-shop-profile .poke-small { --avatar-size: 36px; font-size: 14px; }
+.poke-shop-profile .player-name { max-width: 100%; }
+
+/* Daily rewards */
+.social-tabs ~ .daily-panel p { font-size: 15px; line-height: 1.6; }
+.social-tabs ~ .daily-panel .daily-day :is(span,small) { font-size: 13px; }
+.reward-milestones { margin: 34px 0; }
+.reward-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 16px; }
+.reward-head :is(h2,p) { margin: 0; }
+.milestone-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.milestone { display: flex; flex-direction: column; gap: 7px; min-height: 154px; padding: 22px; border: 2px solid var(--dn-edge); border-radius: var(--dn-radius); background: var(--dn-surface); }
+.milestone > :is(span,strong) { color: var(--dn-muted); font: 800 24px/1.2 var(--dn-body); }
+.milestone > :is(h3,small) { margin: 0; }
+.milestone h3 { font-size: 18px; }
+.milestone small { color: var(--dn-muted); font-size: 14px; line-height: 1.5; }
+.milestone.earned { border-color: var(--dn-accent); }
+.milestone.earned > :is(span,strong) { color: var(--dn-accent); }
+.appearance-teaser { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; padding: 22px 26px; border: 2px solid var(--dn-edge); border-radius: var(--dn-radius); background: var(--dn-surface); }
+.appearance-teaser > :nth-child(2) { flex: 1 1 240px; }
+.appearance-teaser :is(h2,p) { margin: 0; }
+.appearance-teaser h2 { font-size: 21px; }
+.teaser-frames { display: flex; gap: 26px; padding: 10px; }
+.teaser-frames .appearance-avatar { --avatar-size: 44px; font-size: 14px; }
+
+/* Frames: a drawing one and a half times as wide as the picture it surrounds, with small drawings moving around it. */
+.pokeloop-avatar.pokeloop-avatar { font-family: var(--dn-disp); font-weight: 700; color: #fff; background: linear-gradient(140deg,color-mix(in srgb,var(--dn-accent) 42%,#120c1e),#120c1e); border: 1px solid color-mix(in srgb,var(--dn-accent) 70%,#120c1e); }
+.poke-shop .frame-visual .appearance-avatar { --avatar-size: 70px; }
+.dn-account:has(.frame-art) { margin-inline: 8px; }
+.frame-art { position: absolute; inset: -25%; pointer-events: none; }
+.frame-art img { position: absolute; max-width: none; animation: 6s ease-in-out infinite; }
+.frame-ring { inset: 0; width: 100%; height: 100%; }
+
+.pk-frame-leaf .frame-ring { animation: pk-turn 60s linear infinite reverse; }
+.pk-frame-leaf .frame-bit { animation: pk-orbit 12s linear infinite; }
+.pk-frame-grass .frame-ring { animation-name: pk-sway; }
+.pk-frame-grass .frame-bit { animation: pk-blink 4.4s ease-in-out infinite; }
+.pk-frame-berry .frame-ring { animation-name: pk-sway; }
+.pk-frame-berry .frame-bit { animation: pk-bloom 5.2s ease-in-out infinite; }
+.pk-frame-water .frame-ring { animation: pk-turn 18s linear infinite; }
+.pk-frame-water .frame-bit { animation: pk-fall 2.6s ease-in infinite; }
+.pk-frame-flame .frame-ring { animation: pk-flicker 1.4s ease-in-out infinite; }
+.pk-frame-flame .frame-bit { animation: pk-rise 2.8s ease-out infinite; }
+.pk-frame-bolt .frame-ring { animation: pk-thunder 3.3s ease-out infinite; }
+.pk-frame-bolt .frame-bit { animation: pk-flash 3.3s ease-out infinite; }
+.pk-frame-frost .frame-ring { animation: pk-turn 48s linear infinite; }
+.pk-frame-frost .frame-bit { animation: pk-snow 4.8s linear infinite; }
+.pk-frame-crystal .frame-ring, .pk-frame-dragon .frame-ring { animation: pk-breathe 5s ease-in-out infinite; }
+.pk-frame-crystal .is-crystal { animation: pk-float 3.6s ease-in-out infinite; }
+.pk-frame-moon .frame-ring { animation: pk-sway 8s ease-in-out infinite; }
+.frame-art .is-star { animation: pk-twinkle 3s ease-in-out infinite; }
+.frame-art .is-meteor { animation: pk-meteor 6s ease-in infinite; }
+.frame-art .is-gem { animation: pk-glow 2.8s ease-in-out infinite; }
+.pk-frame-dragon .is-star { animation: pk-orbit 10s linear infinite; }
+
+@keyframes pk-turn { to { transform: rotate(360deg); } }
+@keyframes pk-orbit { from { transform: rotate(0) translateY(-300%) rotate(0); } to { transform: rotate(360deg) translateY(-300%) rotate(360deg); } }
+@keyframes pk-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) scale(1.03); } }
+@keyframes pk-breathe { 0%, 100% { transform: scale(.98); } 50% { transform: scale(1.05); } }
+@keyframes pk-blink { 0%, 100% { opacity: 0; transform: translate(0,20%) scale(.6); } 35% { opacity: 1; transform: translate(15%,-10%) scale(1.1); } 55% { opacity: .35; } 72% { opacity: 1; transform: translate(-10%,-35%); } }
+@keyframes pk-bloom { 0%, 100% { opacity: 0; transform: scale(0) rotate(-90deg); } 25%, 75% { opacity: 1; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1) rotate(14deg); } }
+@keyframes pk-fall { 0% { opacity: 0; transform: translateY(20%) scale(.3); } 25% { opacity: 1; transform: translateY(-45%); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(260%) scale(.8); } }
+@keyframes pk-flicker { 0%, 100% { transform: scale(1); } 22% { transform: scale(1.06) rotate(3deg); } 41% { transform: scale(1.01) rotate(-1deg); } 63% { transform: scale(1.08) rotate(4deg); } 82% { transform: scale(1.02) rotate(1deg); } }
+@keyframes pk-rise { 0% { opacity: 0; transform: translateY(90%) scale(.5); } 20% { opacity: 1; } 55% { opacity: 1; transform: translate(20%,-35%); } 100% { opacity: 0; transform: translate(-15%,-130%) scale(.4); } }
+@keyframes pk-thunder { 0%, 14%, 100% { transform: scale(1); opacity: .85; } 3%, 9% { transform: scale(1.05); opacity: 1; } }
+@keyframes pk-flash { 0% { opacity: 0; transform: translateY(-40%) scale(.7); } 5%, 14% { opacity: 1; transform: none; } 9% { opacity: .3; } 40% { opacity: 1; transform: none; } 58%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes pk-snow { 0% { opacity: 0; transform: translateY(-60%); } 15%, 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-40%,480%) rotate(200deg); } }
+@keyframes pk-float { 0%, 100% { transform: translateY(18%) rotate(-10deg); } 50% { transform: translateY(-22%) rotate(8deg); } }
+@keyframes pk-twinkle { 0%, 100% { opacity: 0; transform: scale(.2) rotate(-40deg); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes pk-meteor { 0%, 12% { opacity: 0; transform: rotate(28deg) translateX(-110%); } 20% { opacity: 1; } 30% { opacity: 1; } 40%, 100% { opacity: 0; transform: rotate(28deg) translateX(110%); } }
+@keyframes pk-glow { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.12) rotate(12deg); } }
+
+/* Name colours */
+.poke-shop .player-name, .poke-shop-profile .player-name { font-weight: 700; }
+.poke-shop .frame-visual .player-name-wrap { align-items: center; font-size: 18px; }
+[class*='pk-name-'] { width: fit-content; background: var(--ink-fill); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.pk-name-fern { --ink-fill: linear-gradient(#a5f0a0,#6fd98a); }
+.pk-name-tide { --ink-fill: linear-gradient(#a8e6ff,#6cc6ff); }
+.pk-name-ember { --ink-fill: linear-gradient(#ffc07a,#ff8d57); }
+.pk-name-petal { --ink-fill: linear-gradient(#ffc9e3,#ff92c8); }
+.pk-name-volt { --ink-fill: linear-gradient(100deg,#fffaa0,#ffd93b 55%,#ffab2e); }
+.pk-name-amethyst { --ink-fill: linear-gradient(100deg,#bfa1ff,#ff9be6 55%,#bfa1ff); }
+/* The two dearest colours end where they start, so in the Shop they can shimmer without a seam. */
+.pk-name-frost { --ink-fill: linear-gradient(100deg,#fff,#9fe4ff 30%,#a9b8ff 55%,#fff) 0 0/200%; }
+.pk-name-prism { --ink-fill: linear-gradient(100deg,#ffd36e,#7df0c0 26%,#8fc7ff 50%,#e49bff 75%,#ffd36e) 0 0/200%; }
+.poke-shop :is(.pk-name-frost,.pk-name-prism) { animation: pk-shimmer 7s linear infinite; will-change: transform; }
+@keyframes pk-shimmer { to { background-position: -200% 0; } }
+
+/* Banners: the scene fades out on the left so the name stays readable. */
+.banner-box { position: relative; isolation: isolate; overflow: hidden; }
+.banner-art {
+  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg,#0002 calc(100% - 96px),#000 calc(100% - 28px)); mask-image: linear-gradient(90deg,#0002 calc(100% - 96px),#000 calc(100% - 28px));
+}
+.poke-shop-profile:has(.banner-art) { padding-right: 64px; }
+.poke-shop .banner-art { -webkit-mask-image: none; mask-image: none; animation: pk-drift 16s ease-in-out infinite alternate; }
+@keyframes pk-drift { from { transform: scale(1.14) translateX(-5%); } to { transform: scale(1.14) translateX(5%); } }
+.poke-shop .profile-showcase .banner-art { z-index: -2; }
+.poke-shop .profile-showcase:has(.banner-art)::before {
+  background: linear-gradient(transparent 30%, color-mix(in srgb, var(--dn-surface) 78%, transparent) 68%, transparent 120%);
+  transform: none;
+}
+.banner-art + .showcase-caption { padding: 4px 10px; border-radius: 8px; background: var(--dn-surface); color: var(--dn-fg); }
+
+/* Celebrations: assets/cosmetics.js moves the particles. */
+.pk-celebration { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none; }
+.pk-celebration img { position: absolute; max-width: none; opacity: 0; }
+.effect-art { position: relative; display: block; width: 150px; height: 84px; }
+.effect-art img { position: absolute; max-width: none; }
+
+/* Cards lift a little under the mouse. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  /* Their own layers from the start: making one on the first hover cost a 100 ms frame. */
+  .poke-shop .frame-item { transition: transform .18s var(--ease-out); will-change: transform; }
+}
+@media(max-width:1150px){ .milestone-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:720px){
+  .milestone-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .milestone { padding: 15px; }
+  .poke-shop .frame-collection { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .milestone > :is(span,strong) { font-size: 20px; }
+  .poke-shop .appearance-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+  .poke-shop .appearance-tabs button { font-size: 14px; white-space: normal; }
+  .poke-shop .appearance-showcase { padding: 8px; gap: 0; }
+  .poke-shop .appearance-wallet { padding-bottom: 12px; }
+}
+/* styles.css stops every animation here; the ring stays without its particles. */
+@media(prefers-reduced-motion:reduce){
+  .frame-bit { display: none; }
+}
+@media(max-width:400px){
+  .poke-shop-profile:has(.banner-art) { gap: 10px; padding: 12px 48px 12px 10px; }
+}
+.appearance-guest-banner span { display: block; max-width: 56ch; margin-top: 4px; font-size: 13px; color: var(--dn-muted); }

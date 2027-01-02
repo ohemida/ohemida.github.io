@@ -1,0 +1,170 @@
+[
+  {
+    "id": "dexle-first",
+    "name": "First-guess Dexle",
+    "description": "Solve Dexle on your first guess.",
+    "metric": "firstGuess",
+    "target": 1,
+    "shards": 300
+  },
+  {
+    "id": "daily-7",
+    "name": "Seven Dailies",
+    "description": "Complete seven Daily quizzes in a row.",
+    "metric": "daily",
+    "target": 7,
+    "shards": 300
+  },
+  {
+    "id": "daily-30",
+    "name": "Thirty Dailies",
+    "description": "Complete 30 Daily quizzes in a row.",
+    "metric": "daily",
+    "target": 30,
+    "shards": 1500
+  },
+  {
+    "id": "daily-100",
+    "name": "One Hundred Dailies",
+    "description": "Complete 100 Daily quizzes in a row.",
+    "metric": "daily",
+    "target": 100,
+    "shards": 5000
+  },
+  {
+    "id": "infinity-10",
+    "name": "Infinity streak 3",
+    "description": "Keep your Infinity streak for 3 rounds in a row.",
+    "metric": "infinity",
+    "target": 3,
+    "shards": 200
+  },
+  {
+    "id": "infinity-25",
+    "name": "Infinity streak 10",
+    "description": "Keep your Infinity streak for 10 rounds in a row.",
+    "metric": "infinity",
+    "target": 10,
+    "shards": 1000
+  },
+  {
+    "id": "infinity-50",
+    "name": "Infinity streak 25",
+    "description": "Keep your Infinity streak for 25 rounds in a row.",
+    "metric": "infinity",
+    "target": 25,
+    "shards": 3000
+  },
+  {
+    "id": "hard-questions",
+    "name": "Hard to Fool",
+    "description": "Solve three Hard questions without hints.",
+    "metric": "hardQuestions",
+    "target": 3,
+    "shards": 400
+  },
+  {
+    "id": "character-set",
+    "name": "All Four",
+    "description": "Name all four Pokémon and their generations in one question.",
+    "metric": "characterSet",
+    "target": 1,
+    "shards": 150
+  },
+  {
+    "id": "perfect-round",
+    "name": "Perfect 100,000",
+    "description": "Finish an Infinity or Daily round with every point.",
+    "metric": "perfect",
+    "target": 1,
+    "shards": 1500
+  },
+  {
+    "id": "archive-10",
+    "name": "Archive Regular",
+    "description": "Finish 10 different Archive dailies.",
+    "metric": "archive",
+    "target": 10,
+    "shards": 400
+  },
+  {
+    "id": "party-win",
+    "name": "Party Winner",
+    "description": "Finish first in a Party room with at least two players.",
+    "metric": "partyWin",
+    "target": 1,
+    "shards": 300
+  },
+  {
+    "id": "dailies-50",
+    "name": "Fifty Dailies",
+    "description": "Complete 50 Daily quizzes in total.",
+    "metric": "dailyTotal",
+    "target": 50,
+    "shards": 2000
+  },
+  {
+    "id": "daily-80k",
+    "name": "Sharp Mind",
+    "description": "Score at least 80,000 points in a Daily quiz.",
+    "metric": "dailyBest",
+    "target": 80000,
+    "shards": 600
+  },
+  {
+    "id": "duel-win",
+    "name": "First Duel Win",
+    "description": "Win a ranked Duel.",
+    "metric": "duelWins",
+    "target": 1,
+    "shards": 300
+  },
+  {
+    "id": "duel-win-10",
+    "name": "Duel Champion",
+    "description": "Win ten ranked Duels.",
+    "metric": "duelWins",
+    "target": 10,
+    "shards": 1200
+  },
+  {
+    "id": "hardcore-30k",
+    "name": "Nerves of Steel",
+    "description": "Score at least 30,000 points in Hardcore.",
+    "metric": "hardcoreBest",
+    "target": 30000,
+    "shards": 500
+  },
+  {
+    "id": "packs-3",
+    "name": "Pack Explorer",
+    "description": "Finish three different themed packs.",
+    "metric": "packsDone",
+    "target": 3,
+    "shards": 400
+  },
+  {
+    "id": "friends-3",
+    "name": "Good Company",
+    "description": "Have three friends on your friends list.",
+    "metric": "friends",
+    "target": 3,
+    "shards": 150
+  },
+  {
+    "id": "shop-5",
+    "name": "Shard Collector",
+    "description": "Own five items from the shop.",
+    "metric": "shopItems",
+    "target": 5,
+    "shards": 300
+  },
+  {
+    "id": "loops-5",
+    "name": "Grand Loop",
+    "description": "Finish the Dailies of all five Loops on the same day.",
+    "metric": "loopFive",
+    "target": 1,
+    "shards": 1000
+  }
+]

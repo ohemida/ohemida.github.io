@@ -1,0 +1,22 @@
+/* The yearly recap in GeoLoop and PokeLoop. Colours, corners and fonts come from each site's --dn-* values. */
+#main .community-intro [data-action="wrapped"] { margin-top: 16px; }
+#main .wrapped-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin: 28px 0 0; padding: 20px 24px; border-radius: var(--dn-radius); background: var(--dn-surface); }
+#main .wrapped-banner h2 { margin: 0; font-size: 1.3rem; }
+/* All numbers in one panel; the lines between them fit any count and any width. */
+#main .wrapped-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 0; padding: 0 !important; overflow: hidden; }
+.wrapped-card { display: grid; align-content: start; gap: 8px; min-width: 0; padding: 22px 24px; box-shadow: 0 0 0 1px var(--dn-edge); }
+.wrapped-card span { font-size: 15px; font-weight: 600; }
+.wrapped-card strong { color: var(--dn-accent); font: 800 28px/1.15 var(--dn-body); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; hyphens: auto; }
+.wrapped-card small { color: var(--dn-muted); font-size: 14px; line-height: 1.45; }
+#main .wrapped-categories { margin-top: 24px; }
+.wrapped-categories h2 { margin: 0 0 14px; font-size: 22px; }
+.wrapped-bar { display: grid; grid-template-columns: minmax(90px, 150px) minmax(0, 1fr) 52px; align-items: center; gap: 14px; margin: 10px 0; }
+.wrapped-bar i { height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--dn-accent) var(--rate), color-mix(in srgb, var(--dn-fg) 14%, transparent) var(--rate)); }
+.wrapped-bar strong { text-align: end; font-variant-numeric: tabular-nums; }
+#main .wrapped-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+@media (max-width: 640px) {
+  #main .wrapped-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wrapped-card { padding: 16px; }
+  .wrapped-card strong { font-size: 22px; }
+  .wrapped-bar { gap: 10px; }
+}

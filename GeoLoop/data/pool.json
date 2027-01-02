@@ -1,0 +1,6571 @@
+{
+  "key": "geo-v1",
+  "sources": {
+    "countries": "https://raw.githubusercontent.com/mariuspatru/restcountries/8725b068cd2641b67f759c66a1b1219a035786e2/all-countries-v3.1.json",
+    "outlines": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries.geojson",
+    "flags": "https://flagcdn.com/w640/"
+  },
+  "anime": [
+    {
+      "id": "AFG",
+      "title": "Afghanistan",
+      "aliases": [
+        "AFG",
+        "AF",
+        "Islamic Republic of Afghanistan",
+        "Afġānistān"
+      ],
+      "cover": "data/flags/AFG.png",
+      "outline": "data/shapes/AFG.svg",
+      "capital": "Kabul",
+      "capitals": [
+        "Kabul"
+      ],
+      "continent": "Asia",
+      "region": "Southern Asia",
+      "stats": {
+        "population": 40218234,
+        "areaKm2": 652230,
+        "latitude": 33,
+        "longitude": 65,
+        "currency": "AFN",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "AGO",
+      "title": "Angola",
+      "aliases": [
+        "AGO",
+        "AO",
+        "Republic of Angola",
+        "República de Angola",
+        "ʁɛpublika de an'ɡɔla"
+      ],
+      "cover": "data/flags/AGO.png",
+      "outline": "data/shapes/AGO.svg",
+      "capital": "Luanda",
+      "capitals": [
+        "Luanda"
+      ],
+      "continent": "Africa",
+      "region": "Middle Africa",
+      "stats": {
+        "population": 32866268,
+        "areaKm2": 1246700,
+        "latitude": -12.5,
+        "longitude": 18.5,
+        "currency": "AOA",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "ALB",
+      "title": "Albania",
+      "aliases": [
+        "ALB",
+        "AL",
+        "Republic of Albania",
+        "Shqipëri",
+        "Shqipëria",
+        "Shqipnia"
+      ],
+      "cover": "data/flags/ALB.png",
+      "outline": "data/shapes/ALB.svg",
+      "capital": "Tirana",
+      "capitals": [
+        "Tirana"
+      ],
+      "continent": "Europe",
+      "region": "Southeast Europe",
+      "stats": {
+        "population": 2837743,
+        "areaKm2": 28748,
+        "latitude": 41,
+        "longitude": 20,
+        "currency": "ALL",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "AND",
+      "title": "Andorra",
+      "aliases": [
+        "AND",
+        "AD",
+        "Principality of Andorra",
+        "Principat d'Andorra"
+      ],
+      "cover": "data/flags/AND.png",
+      "outline": "data/shapes/AND.svg",
+      "capital": "Andorra la Vella",
+      "capitals": [
+        "Andorra la Vella"
+      ],
+      "continent": "Europe",
+      "region": "Southern Europe",
+      "stats": {
+        "population": 77265,
+        "areaKm2": 468,
+        "latitude": 42.5,
+        "longitude": 1.5,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "ARE",
+      "title": "United Arab Emirates",
+      "aliases": [
+        "ARE",
+        "AE",
+        "UAE",
+        "Emirates"
+      ],
+      "cover": "data/flags/ARE.png",
+      "outline": "data/shapes/ARE.svg",
+      "capital": "Abu Dhabi",
+      "capitals": [
+        "Abu Dhabi"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 9890400,
+        "areaKm2": 83600,
+        "latitude": 24,
+        "longitude": 54,
+        "currency": "AED",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "ARG",
+      "title": "Argentina",
+      "aliases": [
+        "ARG",
+        "AR",
+        "Argentine Republic",
+        "República Argentina"
+      ],
+      "cover": "data/flags/ARG.png",
+      "outline": "data/shapes/ARG.svg",
+      "capital": "Buenos Aires",
+      "capitals": [
+        "Buenos Aires"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 45376763,
+        "areaKm2": 2780400,
+        "latitude": -34,
+        "longitude": -64,
+        "currency": "ARS",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "ARM",
+      "title": "Armenia",
+      "aliases": [
+        "ARM",
+        "AM",
+        "Republic of Armenia",
+        "Hayastan",
+        "Հայաստանի Հանրապետություն"
+      ],
+      "cover": "data/flags/ARM.png",
+      "outline": "data/shapes/ARM.svg",
+      "capital": "Yerevan",
+      "capitals": [
+        "Yerevan"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 2963234,
+        "areaKm2": 29743,
+        "latitude": 40,
+        "longitude": 45,
+        "currency": "AMD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "ATG",
+      "title": "Antigua and Barbuda",
+      "aliases": [
+        "ATG",
+        "AG"
+      ],
+      "cover": "data/flags/ATG.png",
+      "outline": "data/shapes/ATG.svg",
+      "capital": "Saint John's",
+      "capitals": [
+        "Saint John's",
+        "St John's"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 97928,
+        "areaKm2": 442,
+        "latitude": 17.05,
+        "longitude": -61.8,
+        "currency": "XCD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "AUS",
+      "title": "Australia",
+      "aliases": [
+        "AUS",
+        "AU",
+        "Commonwealth of Australia"
+      ],
+      "cover": "data/flags/AUS.png",
+      "outline": "data/shapes/AUS.svg",
+      "capital": "Canberra",
+      "capitals": [
+        "Canberra"
+      ],
+      "continent": "Oceania",
+      "region": "Australia and New Zealand",
+      "stats": {
+        "population": 25687041,
+        "areaKm2": 7692024,
+        "latitude": -27,
+        "longitude": 133,
+        "currency": "AUD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "AUT",
+      "title": "Austria",
+      "aliases": [
+        "AUT",
+        "AT",
+        "Republic of Austria",
+        "Osterreich",
+        "Oesterreich"
+      ],
+      "cover": "data/flags/AUT.png",
+      "outline": "data/shapes/AUT.svg",
+      "capital": "Vienna",
+      "capitals": [
+        "Vienna"
+      ],
+      "continent": "Europe",
+      "region": "Central Europe",
+      "stats": {
+        "population": 8917205,
+        "areaKm2": 83871,
+        "latitude": 47.33333333,
+        "longitude": 13.33333333,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "AZE",
+      "title": "Azerbaijan",
+      "aliases": [
+        "AZE",
+        "AZ",
+        "Republic of Azerbaijan",
+        "Azərbaycan Respublikası"
+      ],
+      "cover": "data/flags/AZE.png",
+      "outline": "data/shapes/AZE.svg",
+      "capital": "Baku",
+      "capitals": [
+        "Baku"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 10110116,
+        "areaKm2": 86600,
+        "latitude": 40.5,
+        "longitude": 47.5,
+        "currency": "AZN",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "BDI",
+      "title": "Burundi",
+      "aliases": [
+        "BDI",
+        "BI",
+        "Republic of Burundi",
+        "Republika y'Uburundi",
+        "République du Burundi"
+      ],
+      "cover": "data/flags/BDI.png",
+      "outline": "data/shapes/BDI.svg",
+      "capital": "Gitega",
+      "capitals": [
+        "Gitega"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 11890781,
+        "areaKm2": 27834,
+        "latitude": -3.5,
+        "longitude": 30,
+        "currency": "BIF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "BEL",
+      "title": "Belgium",
+      "aliases": [
+        "BEL",
+        "BE",
+        "Kingdom of Belgium",
+        "België",
+        "Belgie",
+        "Belgien",
+        "Belgique",
+        "Koninkrijk België",
+        "Royaume de Belgique",
+        "Königreich Belgien"
+      ],
+      "cover": "data/flags/BEL.png",
+      "outline": "data/shapes/BEL.svg",
+      "capital": "Brussels",
+      "capitals": [
+        "Brussels"
+      ],
+      "continent": "Europe",
+      "region": "Western Europe",
+      "stats": {
+        "population": 11555997,
+        "areaKm2": 30528,
+        "latitude": 50.83333333,
+        "longitude": 4,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "BEN",
+      "title": "Benin",
+      "aliases": [
+        "BEN",
+        "BJ",
+        "Republic of Benin",
+        "République du Bénin"
+      ],
+      "cover": "data/flags/BEN.png",
+      "outline": "data/shapes/BEN.svg",
+      "capital": "Porto-Novo",
+      "capitals": [
+        "Porto-Novo"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 12123198,
+        "areaKm2": 112622,
+        "latitude": 9.5,
+        "longitude": 2.25,
+        "currency": "XOF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "BFA",
+      "title": "Burkina Faso",
+      "aliases": [
+        "BFA",
+        "BF"
+      ],
+      "cover": "data/flags/BFA.png",
+      "outline": "data/shapes/BFA.svg",
+      "capital": "Ouagadougou",
+      "capitals": [
+        "Ouagadougou"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 20903278,
+        "areaKm2": 272967,
+        "latitude": 13,
+        "longitude": -2,
+        "currency": "XOF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "BGD",
+      "title": "Bangladesh",
+      "aliases": [
+        "BGD",
+        "BD",
+        "People's Republic of Bangladesh",
+        "Gônôprôjatôntri Bangladesh"
+      ],
+      "cover": "data/flags/BGD.png",
+      "outline": "data/shapes/BGD.svg",
+      "capital": "Dhaka",
+      "capitals": [
+        "Dhaka"
+      ],
+      "continent": "Asia",
+      "region": "Southern Asia",
+      "stats": {
+        "population": 164689383,
+        "areaKm2": 147570,
+        "latitude": 24,
+        "longitude": 90,
+        "currency": "BDT",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "BGR",
+      "title": "Bulgaria",
+      "aliases": [
+        "BGR",
+        "BG",
+        "Republic of Bulgaria",
+        "Република България"
+      ],
+      "cover": "data/flags/BGR.png",
+      "outline": "data/shapes/BGR.svg",
+      "capital": "Sofia",
+      "capitals": [
+        "Sofia"
+      ],
+      "continent": "Europe",
+      "region": "Southeast Europe",
+      "stats": {
+        "population": 6927288,
+        "areaKm2": 110879,
+        "latitude": 43,
+        "longitude": 25,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "BHR",
+      "title": "Bahrain",
+      "aliases": [
+        "BHR",
+        "BH",
+        "Kingdom of Bahrain",
+        "Mamlakat al-Baḥrayn"
+      ],
+      "cover": "data/flags/BHR.png",
+      "outline": "data/shapes/BHR.svg",
+      "capital": "Manama",
+      "capitals": [
+        "Manama"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 1701583,
+        "areaKm2": 765,
+        "latitude": 26,
+        "longitude": 50.55,
+        "currency": "BHD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "BHS",
+      "title": "Bahamas",
+      "aliases": [
+        "BHS",
+        "BS",
+        "Commonwealth of the Bahamas",
+        "The Bahamas"
+      ],
+      "cover": "data/flags/BHS.png",
+      "outline": "data/shapes/BHS.svg",
+      "capital": "Nassau",
+      "capitals": [
+        "Nassau"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 393248,
+        "areaKm2": 13943,
+        "latitude": 24.25,
+        "longitude": -76,
+        "currency": "BSD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "BIH",
+      "title": "Bosnia and Herzegovina",
+      "aliases": [
+        "BIH",
+        "BA",
+        "Bosnia-Herzegovina",
+        "Босна и Херцеговина",
+        "Bosnia"
+      ],
+      "cover": "data/flags/BIH.png",
+      "outline": "data/shapes/BIH.svg",
+      "capital": "Sarajevo",
+      "capitals": [
+        "Sarajevo"
+      ],
+      "continent": "Europe",
+      "region": "Southeast Europe",
+      "stats": {
+        "population": 3280815,
+        "areaKm2": 51209,
+        "latitude": 44,
+        "longitude": 18,
+        "currency": "BAM",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "BLR",
+      "title": "Belarus",
+      "aliases": [
+        "BLR",
+        "BY",
+        "Republic of Belarus",
+        "Bielaruś",
+        "Белоруссия",
+        "Республика Белоруссия"
+      ],
+      "cover": "data/flags/BLR.png",
+      "outline": "data/shapes/BLR.svg",
+      "capital": "Minsk",
+      "capitals": [
+        "Minsk"
+      ],
+      "continent": "Europe",
+      "region": "Eastern Europe",
+      "stats": {
+        "population": 9398861,
+        "areaKm2": 207600,
+        "latitude": 53,
+        "longitude": 28,
+        "currency": "BYN",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "BLZ",
+      "title": "Belize",
+      "aliases": [
+        "BLZ",
+        "BZ"
+      ],
+      "cover": "data/flags/BLZ.png",
+      "outline": "data/shapes/BLZ.svg",
+      "capital": "Belmopan",
+      "capitals": [
+        "Belmopan"
+      ],
+      "continent": "North America",
+      "region": "Central America",
+      "stats": {
+        "population": 397621,
+        "areaKm2": 22966,
+        "latitude": 17.25,
+        "longitude": -88.75,
+        "currency": "BZD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "BOL",
+      "title": "Bolivia",
+      "aliases": [
+        "BOL",
+        "BO",
+        "Plurinational State of Bolivia",
+        "Buliwya",
+        "Wuliwya",
+        "Bolivia, Plurinational State of",
+        "Estado Plurinacional de Bolivia",
+        "Buliwya Mamallaqta",
+        "Wuliwya Suyu",
+        "Tetã Volívia"
+      ],
+      "cover": "data/flags/BOL.png",
+      "outline": "data/shapes/BOL.svg",
+      "capital": "Sucre",
+      "capitals": [
+        "Sucre",
+        "La Paz"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 11673029,
+        "areaKm2": 1098581,
+        "latitude": -17,
+        "longitude": -65,
+        "currency": "BOB",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "BRA",
+      "title": "Brazil",
+      "aliases": [
+        "BRA",
+        "BR",
+        "Federative Republic of Brazil",
+        "Brasil",
+        "República Federativa do Brasil"
+      ],
+      "cover": "data/flags/BRA.png",
+      "outline": "data/shapes/BRA.svg",
+      "capital": "Brasília",
+      "capitals": [
+        "Brasília"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 212559409,
+        "areaKm2": 8515767,
+        "latitude": -10,
+        "longitude": -55,
+        "currency": "BRL",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "BRB",
+      "title": "Barbados",
+      "aliases": [
+        "BRB",
+        "BB"
+      ],
+      "cover": "data/flags/BRB.png",
+      "outline": "data/shapes/BRB.svg",
+      "capital": "Bridgetown",
+      "capitals": [
+        "Bridgetown"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 287371,
+        "areaKm2": 430,
+        "latitude": 13.16666666,
+        "longitude": -59.53333333,
+        "currency": "BBD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "BRN",
+      "title": "Brunei",
+      "aliases": [
+        "BRN",
+        "BN",
+        "Nation of Brunei, Abode of Peace",
+        "Brunei Darussalam",
+        "Nation of Brunei",
+        "the Abode of Peace"
+      ],
+      "cover": "data/flags/BRN.png",
+      "outline": "data/shapes/BRN.svg",
+      "capital": "Bandar Seri Begawan",
+      "capitals": [
+        "Bandar Seri Begawan"
+      ],
+      "continent": "Asia",
+      "region": "South-Eastern Asia",
+      "stats": {
+        "population": 437483,
+        "areaKm2": 5765,
+        "latitude": 4.5,
+        "longitude": 114.66666666,
+        "currency": "BND",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "BTN",
+      "title": "Bhutan",
+      "aliases": [
+        "BTN",
+        "BT",
+        "Kingdom of Bhutan"
+      ],
+      "cover": "data/flags/BTN.png",
+      "outline": "data/shapes/BTN.svg",
+      "capital": "Thimphu",
+      "capitals": [
+        "Thimphu"
+      ],
+      "continent": "Asia",
+      "region": "Southern Asia",
+      "stats": {
+        "population": 771612,
+        "areaKm2": 38394,
+        "latitude": 27.5,
+        "longitude": 90.5,
+        "currency": "BTN",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "BWA",
+      "title": "Botswana",
+      "aliases": [
+        "BWA",
+        "BW",
+        "Republic of Botswana",
+        "Lefatshe la Botswana"
+      ],
+      "cover": "data/flags/BWA.png",
+      "outline": "data/shapes/BWA.svg",
+      "capital": "Gaborone",
+      "capitals": [
+        "Gaborone"
+      ],
+      "continent": "Africa",
+      "region": "Southern Africa",
+      "stats": {
+        "population": 2351625,
+        "areaKm2": 582000,
+        "latitude": -22,
+        "longitude": 24,
+        "currency": "BWP",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "CAF",
+      "title": "Central African Republic",
+      "aliases": [
+        "CAF",
+        "CF",
+        "République centrafricaine"
+      ],
+      "cover": "data/flags/CAF.png",
+      "outline": "data/shapes/CAF.svg",
+      "capital": "Bangui",
+      "capitals": [
+        "Bangui"
+      ],
+      "continent": "Africa",
+      "region": "Middle Africa",
+      "stats": {
+        "population": 4829764,
+        "areaKm2": 622984,
+        "latitude": 7,
+        "longitude": 21,
+        "currency": "XAF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "CAN",
+      "title": "Canada",
+      "aliases": [
+        "CAN",
+        "CA"
+      ],
+      "cover": "data/flags/CAN.png",
+      "outline": "data/shapes/CAN.svg",
+      "capital": "Ottawa",
+      "capitals": [
+        "Ottawa"
+      ],
+      "continent": "North America",
+      "region": "North America",
+      "stats": {
+        "population": 38005238,
+        "areaKm2": 9984670,
+        "latitude": 60,
+        "longitude": -95,
+        "currency": "CAD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "CHE",
+      "title": "Switzerland",
+      "aliases": [
+        "CHE",
+        "CH",
+        "Swiss Confederation",
+        "Schweiz",
+        "Suisse",
+        "Svizzera",
+        "Svizra"
+      ],
+      "cover": "data/flags/CHE.png",
+      "outline": "data/shapes/CHE.svg",
+      "capital": "Bern",
+      "capitals": [
+        "Bern"
+      ],
+      "continent": "Europe",
+      "region": "Western Europe",
+      "stats": {
+        "population": 8654622,
+        "areaKm2": 41284,
+        "latitude": 47,
+        "longitude": 8,
+        "currency": "CHF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "CHL",
+      "title": "Chile",
+      "aliases": [
+        "CHL",
+        "CL",
+        "Republic of Chile",
+        "República de Chile"
+      ],
+      "cover": "data/flags/CHL.png",
+      "outline": "data/shapes/CHL.svg",
+      "capital": "Santiago",
+      "capitals": [
+        "Santiago"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 19116209,
+        "areaKm2": 756102,
+        "latitude": -30,
+        "longitude": -71,
+        "currency": "CLP",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Easy",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "CHN",
+      "title": "China",
+      "aliases": [
+        "CHN",
+        "CN",
+        "People's Republic of China",
+        "Zhōngguó",
+        "Zhongguo",
+        "Zhonghua",
+        "中华人民共和国",
+        "Zhōnghuá Rénmín Gònghéguó"
+      ],
+      "cover": "data/flags/CHN.png",
+      "outline": "data/shapes/CHN.svg",
+      "capital": "Beijing",
+      "capitals": [
+        "Beijing"
+      ],
+      "continent": "Asia",
+      "region": "Eastern Asia",
+      "stats": {
+        "population": 1402112000,
+        "areaKm2": 9706961,
+        "latitude": 35,
+        "longitude": 105,
+        "currency": "CNY",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "CIV",
+      "title": "Ivory Coast",
+      "aliases": [
+        "CIV",
+        "CI",
+        "Republic of Côte d'Ivoire",
+        "Côte d'Ivoire",
+        "République de Côte d'Ivoire",
+        "Cote d Ivoire"
+      ],
+      "cover": "data/flags/CIV.png",
+      "outline": "data/shapes/CIV.svg",
+      "capital": "Yamoussoukro",
+      "capitals": [
+        "Yamoussoukro"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 26378275,
+        "areaKm2": 322463,
+        "latitude": 8,
+        "longitude": -5,
+        "currency": "XOF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "CMR",
+      "title": "Cameroon",
+      "aliases": [
+        "CMR",
+        "CM",
+        "Republic of Cameroon",
+        "République du Cameroun"
+      ],
+      "cover": "data/flags/CMR.png",
+      "outline": "data/shapes/CMR.svg",
+      "capital": "Yaoundé",
+      "capitals": [
+        "Yaoundé"
+      ],
+      "continent": "Africa",
+      "region": "Middle Africa",
+      "stats": {
+        "population": 26545864,
+        "areaKm2": 475442,
+        "latitude": 6,
+        "longitude": 12,
+        "currency": "XAF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "COD",
+      "title": "DR Congo",
+      "aliases": [
+        "COD",
+        "CD",
+        "Democratic Republic of the Congo",
+        "Congo-Kinshasa",
+        "Congo, the Democratic Republic of the",
+        "DRC",
+        "Democratic Republic of Congo"
+      ],
+      "cover": "data/flags/COD.png",
+      "outline": "data/shapes/COD.svg",
+      "capital": "Kinshasa",
+      "capitals": [
+        "Kinshasa"
+      ],
+      "continent": "Africa",
+      "region": "Middle Africa",
+      "stats": {
+        "population": 89561404,
+        "areaKm2": 2344858,
+        "latitude": 0,
+        "longitude": 25,
+        "currency": "CDF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "COG",
+      "title": "Republic of the Congo",
+      "aliases": [
+        "COG",
+        "CG",
+        "Congo",
+        "Congo-Brazzaville",
+        "Republic of Congo"
+      ],
+      "cover": "data/flags/COG.png",
+      "outline": "data/shapes/COG.svg",
+      "capital": "Brazzaville",
+      "capitals": [
+        "Brazzaville"
+      ],
+      "continent": "Africa",
+      "region": "Middle Africa",
+      "stats": {
+        "population": 5380508,
+        "areaKm2": 342000,
+        "latitude": -1,
+        "longitude": 15,
+        "currency": "XAF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "COL",
+      "title": "Colombia",
+      "aliases": [
+        "COL",
+        "CO",
+        "Republic of Colombia",
+        "República de Colombia"
+      ],
+      "cover": "data/flags/COL.png",
+      "outline": "data/shapes/COL.svg",
+      "capital": "Bogotá",
+      "capitals": [
+        "Bogotá"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 50882884,
+        "areaKm2": 1141748,
+        "latitude": 4,
+        "longitude": -72,
+        "currency": "COP",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "COM",
+      "title": "Comoros",
+      "aliases": [
+        "COM",
+        "KM",
+        "Union of the Comoros",
+        "Union des Comores",
+        "Udzima wa Komori",
+        "al-Ittiḥād al-Qumurī"
+      ],
+      "cover": "data/flags/COM.png",
+      "outline": "data/shapes/COM.svg",
+      "capital": "Moroni",
+      "capitals": [
+        "Moroni"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 869595,
+        "areaKm2": 1862,
+        "latitude": -12.16666666,
+        "longitude": 44.25,
+        "currency": "KMF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "CPV",
+      "title": "Cape Verde",
+      "aliases": [
+        "CPV",
+        "CV",
+        "Republic of Cabo Verde",
+        "República de Cabo Verde",
+        "Cabo Verde"
+      ],
+      "cover": "data/flags/CPV.png",
+      "outline": "data/shapes/CPV.svg",
+      "capital": "Praia",
+      "capitals": [
+        "Praia"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 555988,
+        "areaKm2": 4033,
+        "latitude": 16,
+        "longitude": -24,
+        "currency": "CVE",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "CRI",
+      "title": "Costa Rica",
+      "aliases": [
+        "CRI",
+        "CR",
+        "Republic of Costa Rica",
+        "República de Costa Rica"
+      ],
+      "cover": "data/flags/CRI.png",
+      "outline": "data/shapes/CRI.svg",
+      "capital": "San José",
+      "capitals": [
+        "San José"
+      ],
+      "continent": "North America",
+      "region": "Central America",
+      "stats": {
+        "population": 5094114,
+        "areaKm2": 51100,
+        "latitude": 10,
+        "longitude": -84,
+        "currency": "CRC",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "CUB",
+      "title": "Cuba",
+      "aliases": [
+        "CUB",
+        "CU",
+        "Republic of Cuba",
+        "República de Cuba"
+      ],
+      "cover": "data/flags/CUB.png",
+      "outline": "data/shapes/CUB.svg",
+      "capital": "Havana",
+      "capitals": [
+        "Havana"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 11326616,
+        "areaKm2": 109884,
+        "latitude": 21.5,
+        "longitude": -80,
+        "currency": "CUP",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "CYP",
+      "title": "Cyprus",
+      "aliases": [
+        "CYP",
+        "CY",
+        "Republic of Cyprus",
+        "Kýpros",
+        "Kıbrıs",
+        "Κυπριακή Δημοκρατία",
+        "Kıbrıs Cumhuriyeti"
+      ],
+      "cover": "data/flags/CYP.png",
+      "outline": "data/shapes/CYP.svg",
+      "capital": "Nicosia",
+      "capitals": [
+        "Nicosia"
+      ],
+      "continent": "Europe",
+      "region": "Southern Europe",
+      "stats": {
+        "population": 1207361,
+        "areaKm2": 9251,
+        "latitude": 35,
+        "longitude": 33,
+        "currency": "EUR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "CZE",
+      "title": "Czechia",
+      "aliases": [
+        "CZE",
+        "CZ",
+        "Czech Republic",
+        "Česká republika",
+        "Česko"
+      ],
+      "cover": "data/flags/CZE.png",
+      "outline": "data/shapes/CZE.svg",
+      "capital": "Prague",
+      "capitals": [
+        "Prague"
+      ],
+      "continent": "Europe",
+      "region": "Central Europe",
+      "stats": {
+        "population": 10698896,
+        "areaKm2": 78865,
+        "latitude": 49.75,
+        "longitude": 15.5,
+        "currency": "CZK",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "DEU",
+      "title": "Germany",
+      "aliases": [
+        "DEU",
+        "DE",
+        "Federal Republic of Germany",
+        "Bundesrepublik Deutschland"
+      ],
+      "cover": "data/flags/DEU.png",
+      "outline": "data/shapes/DEU.svg",
+      "capital": "Berlin",
+      "capitals": [
+        "Berlin"
+      ],
+      "continent": "Europe",
+      "region": "Western Europe",
+      "stats": {
+        "population": 83240525,
+        "areaKm2": 357114,
+        "latitude": 51,
+        "longitude": 9,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "DJI",
+      "title": "Djibouti",
+      "aliases": [
+        "DJI",
+        "DJ",
+        "Republic of Djibouti",
+        "Jabuuti",
+        "Gabuuti",
+        "République de Djibouti",
+        "Gabuutih Ummuuno",
+        "Jamhuuriyadda Jabuuti"
+      ],
+      "cover": "data/flags/DJI.png",
+      "outline": "data/shapes/DJI.svg",
+      "capital": "Djibouti",
+      "capitals": [
+        "Djibouti"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 988002,
+        "areaKm2": 23200,
+        "latitude": 11.5,
+        "longitude": 43,
+        "currency": "DJF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "DMA",
+      "title": "Dominica",
+      "aliases": [
+        "DMA",
+        "DM",
+        "Commonwealth of Dominica",
+        "Dominique",
+        "Wai‘tu kubuli"
+      ],
+      "cover": "data/flags/DMA.png",
+      "outline": "data/shapes/DMA.svg",
+      "capital": "Roseau",
+      "capitals": [
+        "Roseau"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 71991,
+        "areaKm2": 751,
+        "latitude": 15.41666666,
+        "longitude": -61.33333333,
+        "currency": "XCD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "DNK",
+      "title": "Denmark",
+      "aliases": [
+        "DNK",
+        "DK",
+        "Kingdom of Denmark",
+        "Danmark",
+        "Kongeriget Danmark"
+      ],
+      "cover": "data/flags/DNK.png",
+      "outline": "data/shapes/DNK.svg",
+      "capital": "Copenhagen",
+      "capitals": [
+        "Copenhagen"
+      ],
+      "continent": "Europe",
+      "region": "Northern Europe",
+      "stats": {
+        "population": 5831404,
+        "areaKm2": 43094,
+        "latitude": 56,
+        "longitude": 10,
+        "currency": "DKK",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "DOM",
+      "title": "Dominican Republic",
+      "aliases": [
+        "DOM",
+        "DO"
+      ],
+      "cover": "data/flags/DOM.png",
+      "outline": "data/shapes/DOM.svg",
+      "capital": "Santo Domingo",
+      "capitals": [
+        "Santo Domingo"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 10847904,
+        "areaKm2": 48671,
+        "latitude": 19,
+        "longitude": -70.66666666,
+        "currency": "DOP",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "DZA",
+      "title": "Algeria",
+      "aliases": [
+        "DZA",
+        "DZ",
+        "People's Democratic Republic of Algeria",
+        "Dzayer",
+        "Algérie"
+      ],
+      "cover": "data/flags/DZA.png",
+      "outline": "data/shapes/DZA.svg",
+      "capital": "Algiers",
+      "capitals": [
+        "Algiers"
+      ],
+      "continent": "Africa",
+      "region": "Northern Africa",
+      "stats": {
+        "population": 43053054,
+        "areaKm2": 2381741,
+        "latitude": 28,
+        "longitude": 3,
+        "currency": "DZD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "ECU",
+      "title": "Ecuador",
+      "aliases": [
+        "ECU",
+        "EC",
+        "Republic of Ecuador",
+        "República del Ecuador"
+      ],
+      "cover": "data/flags/ECU.png",
+      "outline": "data/shapes/ECU.svg",
+      "capital": "Quito",
+      "capitals": [
+        "Quito"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 17643060,
+        "areaKm2": 276841,
+        "latitude": -2,
+        "longitude": -77.5,
+        "currency": "USD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "EGY",
+      "title": "Egypt",
+      "aliases": [
+        "EGY",
+        "EG",
+        "Arab Republic of Egypt"
+      ],
+      "cover": "data/flags/EGY.png",
+      "outline": "data/shapes/EGY.svg",
+      "capital": "Cairo",
+      "capitals": [
+        "Cairo"
+      ],
+      "continent": "Africa",
+      "region": "Northern Africa",
+      "stats": {
+        "population": 102334403,
+        "areaKm2": 1002450,
+        "latitude": 27,
+        "longitude": 30,
+        "currency": "EGP",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "ERI",
+      "title": "Eritrea",
+      "aliases": [
+        "ERI",
+        "ER",
+        "State of Eritrea",
+        "ሃገረ ኤርትራ",
+        "Dawlat Iritriyá",
+        "ʾErtrā",
+        "Iritriyā"
+      ],
+      "cover": "data/flags/ERI.png",
+      "outline": "data/shapes/ERI.svg",
+      "capital": "Asmara",
+      "capitals": [
+        "Asmara"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 5352000,
+        "areaKm2": 117600,
+        "latitude": 15,
+        "longitude": 39,
+        "currency": "ERN",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "ESP",
+      "title": "Spain",
+      "aliases": [
+        "ESP",
+        "ES",
+        "Kingdom of Spain",
+        "Reino de España"
+      ],
+      "cover": "data/flags/ESP.png",
+      "outline": "data/shapes/ESP.svg",
+      "capital": "Madrid",
+      "capitals": [
+        "Madrid"
+      ],
+      "continent": "Europe",
+      "region": "Southern Europe",
+      "stats": {
+        "population": 47351567,
+        "areaKm2": 505992,
+        "latitude": 40,
+        "longitude": -4,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "EST",
+      "title": "Estonia",
+      "aliases": [
+        "EST",
+        "EE",
+        "Republic of Estonia",
+        "Eesti",
+        "Eesti Vabariik"
+      ],
+      "cover": "data/flags/EST.png",
+      "outline": "data/shapes/EST.svg",
+      "capital": "Tallinn",
+      "capitals": [
+        "Tallinn"
+      ],
+      "continent": "Europe",
+      "region": "Northern Europe",
+      "stats": {
+        "population": 1331057,
+        "areaKm2": 45227,
+        "latitude": 59,
+        "longitude": 26,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "ETH",
+      "title": "Ethiopia",
+      "aliases": [
+        "ETH",
+        "ET",
+        "Federal Democratic Republic of Ethiopia",
+        "ʾĪtyōṗṗyā",
+        "የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ"
+      ],
+      "cover": "data/flags/ETH.png",
+      "outline": "data/shapes/ETH.svg",
+      "capital": "Addis Ababa",
+      "capitals": [
+        "Addis Ababa"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 114963583,
+        "areaKm2": 1104300,
+        "latitude": 8,
+        "longitude": 38,
+        "currency": "ETB",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "FIN",
+      "title": "Finland",
+      "aliases": [
+        "FIN",
+        "FI",
+        "Republic of Finland",
+        "Suomi",
+        "Suomen tasavalta",
+        "Republiken Finland"
+      ],
+      "cover": "data/flags/FIN.png",
+      "outline": "data/shapes/FIN.svg",
+      "capital": "Helsinki",
+      "capitals": [
+        "Helsinki"
+      ],
+      "continent": "Europe",
+      "region": "Northern Europe",
+      "stats": {
+        "population": 5530719,
+        "areaKm2": 338424,
+        "latitude": 64,
+        "longitude": 26,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "FJI",
+      "title": "Fiji",
+      "aliases": [
+        "FJI",
+        "FJ",
+        "Republic of Fiji",
+        "Viti",
+        "Matanitu ko Viti",
+        "Fijī Gaṇarājya"
+      ],
+      "cover": "data/flags/FJI.png",
+      "outline": "data/shapes/FJI.svg",
+      "capital": "Suva",
+      "capitals": [
+        "Suva"
+      ],
+      "continent": "Oceania",
+      "region": "Melanesia",
+      "stats": {
+        "population": 896444,
+        "areaKm2": 18272,
+        "latitude": -18,
+        "longitude": 175,
+        "currency": "FJD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "FRA",
+      "title": "France",
+      "aliases": [
+        "FRA",
+        "FR",
+        "French Republic",
+        "République française"
+      ],
+      "cover": "data/flags/FRA.png",
+      "outline": "data/shapes/FRA.svg",
+      "capital": "Paris",
+      "capitals": [
+        "Paris"
+      ],
+      "continent": "Europe",
+      "region": "Western Europe",
+      "stats": {
+        "population": 67391582,
+        "areaKm2": 551695,
+        "latitude": 46,
+        "longitude": 2,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "FSM",
+      "title": "Micronesia",
+      "aliases": [
+        "FSM",
+        "FM",
+        "Federated States of Micronesia",
+        "Micronesia, Federated States of"
+      ],
+      "cover": "data/flags/FSM.png",
+      "outline": "data/shapes/FSM.svg",
+      "capital": "Palikir",
+      "capitals": [
+        "Palikir"
+      ],
+      "continent": "Oceania",
+      "region": "Micronesia",
+      "stats": {
+        "population": 115021,
+        "areaKm2": 702,
+        "latitude": 6.91666666,
+        "longitude": 158.25,
+        "currency": "USD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "GAB",
+      "title": "Gabon",
+      "aliases": [
+        "GAB",
+        "GA",
+        "Gabonese Republic",
+        "République Gabonaise"
+      ],
+      "cover": "data/flags/GAB.png",
+      "outline": "data/shapes/GAB.svg",
+      "capital": "Libreville",
+      "capitals": [
+        "Libreville"
+      ],
+      "continent": "Africa",
+      "region": "Middle Africa",
+      "stats": {
+        "population": 2225728,
+        "areaKm2": 267668,
+        "latitude": -1,
+        "longitude": 11.75,
+        "currency": "XAF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "GBR",
+      "title": "United Kingdom",
+      "aliases": [
+        "GBR",
+        "GB",
+        "United Kingdom of Great Britain and Northern Ireland",
+        "UK",
+        "Great Britain",
+        "Britain",
+        "U.K."
+      ],
+      "cover": "data/flags/GBR.png",
+      "outline": "data/shapes/GBR.svg",
+      "capital": "London",
+      "capitals": [
+        "London"
+      ],
+      "continent": "Europe",
+      "region": "Northern Europe",
+      "stats": {
+        "population": 67215293,
+        "areaKm2": 242900,
+        "latitude": 54,
+        "longitude": -2,
+        "currency": "GBP",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "GEO",
+      "title": "Georgia",
+      "aliases": [
+        "GEO",
+        "GE",
+        "Sakartvelo"
+      ],
+      "cover": "data/flags/GEO.png",
+      "outline": "data/shapes/GEO.svg",
+      "capital": "Tbilisi",
+      "capitals": [
+        "Tbilisi"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 3714000,
+        "areaKm2": 69700,
+        "latitude": 42,
+        "longitude": 43.5,
+        "currency": "GEL",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "GHA",
+      "title": "Ghana",
+      "aliases": [
+        "GHA",
+        "GH",
+        "Republic of Ghana"
+      ],
+      "cover": "data/flags/GHA.png",
+      "outline": "data/shapes/GHA.svg",
+      "capital": "Accra",
+      "capitals": [
+        "Accra"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 31072945,
+        "areaKm2": 238533,
+        "latitude": 8,
+        "longitude": -2,
+        "currency": "GHS",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "GIN",
+      "title": "Guinea",
+      "aliases": [
+        "GIN",
+        "GN",
+        "Republic of Guinea",
+        "République de Guinée"
+      ],
+      "cover": "data/flags/GIN.png",
+      "outline": "data/shapes/GIN.svg",
+      "capital": "Conakry",
+      "capitals": [
+        "Conakry"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 13132792,
+        "areaKm2": 245857,
+        "latitude": 11,
+        "longitude": -10,
+        "currency": "GNF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "GMB",
+      "title": "Gambia",
+      "aliases": [
+        "GMB",
+        "GM",
+        "Republic of the Gambia",
+        "The Gambia"
+      ],
+      "cover": "data/flags/GMB.png",
+      "outline": "data/shapes/GMB.svg",
+      "capital": "Banjul",
+      "capitals": [
+        "Banjul"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 2416664,
+        "areaKm2": 10689,
+        "latitude": 13.46666666,
+        "longitude": -16.56666666,
+        "currency": "GMD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "GNB",
+      "title": "Guinea-Bissau",
+      "aliases": [
+        "GNB",
+        "GW",
+        "Republic of Guinea-Bissau",
+        "República da Guiné-Bissau"
+      ],
+      "cover": "data/flags/GNB.png",
+      "outline": "data/shapes/GNB.svg",
+      "capital": "Bissau",
+      "capitals": [
+        "Bissau"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 1967998,
+        "areaKm2": 36125,
+        "latitude": 12,
+        "longitude": -15,
+        "currency": "XOF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "GNQ",
+      "title": "Equatorial Guinea",
+      "aliases": [
+        "GNQ",
+        "GQ",
+        "Republic of Equatorial Guinea",
+        "República de Guinea Ecuatorial",
+        "République de Guinée équatoriale",
+        "República da Guiné Equatorial"
+      ],
+      "cover": "data/flags/GNQ.png",
+      "outline": "data/shapes/GNQ.svg",
+      "capital": "Ciudad de la Paz",
+      "capitals": [
+        "Ciudad de la Paz",
+        "Djibloho"
+      ],
+      "continent": "Africa",
+      "region": "Middle Africa",
+      "stats": {
+        "population": 1402985,
+        "areaKm2": 28051,
+        "latitude": 2,
+        "longitude": 10,
+        "currency": "XAF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "GRC",
+      "title": "Greece",
+      "aliases": [
+        "GRC",
+        "GR",
+        "Hellenic Republic",
+        "Elláda",
+        "Ελληνική Δημοκρατία"
+      ],
+      "cover": "data/flags/GRC.png",
+      "outline": "data/shapes/GRC.svg",
+      "capital": "Athens",
+      "capitals": [
+        "Athens"
+      ],
+      "continent": "Europe",
+      "region": "Southern Europe",
+      "stats": {
+        "population": 10715549,
+        "areaKm2": 131990,
+        "latitude": 39,
+        "longitude": 22,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Medium",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "GRD",
+      "title": "Grenada",
+      "aliases": [
+        "GRD",
+        "GD"
+      ],
+      "cover": "data/flags/GRD.png",
+      "outline": "data/shapes/GRD.svg",
+      "capital": "St. George's",
+      "capitals": [
+        "St. George's",
+        "Saint George's"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 112519,
+        "areaKm2": 344,
+        "latitude": 12.11666666,
+        "longitude": -61.66666666,
+        "currency": "XCD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "GTM",
+      "title": "Guatemala",
+      "aliases": [
+        "GTM",
+        "GT",
+        "Republic of Guatemala"
+      ],
+      "cover": "data/flags/GTM.png",
+      "outline": "data/shapes/GTM.svg",
+      "capital": "Guatemala City",
+      "capitals": [
+        "Guatemala City"
+      ],
+      "continent": "North America",
+      "region": "Central America",
+      "stats": {
+        "population": 16858333,
+        "areaKm2": 108889,
+        "latitude": 15.5,
+        "longitude": -90.25,
+        "currency": "GTQ",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "GUY",
+      "title": "Guyana",
+      "aliases": [
+        "GUY",
+        "GY",
+        "Co-operative Republic of Guyana"
+      ],
+      "cover": "data/flags/GUY.png",
+      "outline": "data/shapes/GUY.svg",
+      "capital": "Georgetown",
+      "capitals": [
+        "Georgetown"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 786559,
+        "areaKm2": 214969,
+        "latitude": 5,
+        "longitude": -59,
+        "currency": "GYD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "HND",
+      "title": "Honduras",
+      "aliases": [
+        "HND",
+        "HN",
+        "Republic of Honduras",
+        "República de Honduras"
+      ],
+      "cover": "data/flags/HND.png",
+      "outline": "data/shapes/HND.svg",
+      "capital": "Tegucigalpa",
+      "capitals": [
+        "Tegucigalpa"
+      ],
+      "continent": "North America",
+      "region": "Central America",
+      "stats": {
+        "population": 9904608,
+        "areaKm2": 112492,
+        "latitude": 15,
+        "longitude": -86.5,
+        "currency": "HNL",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "HRV",
+      "title": "Croatia",
+      "aliases": [
+        "HRV",
+        "HR",
+        "Republic of Croatia",
+        "Hrvatska",
+        "Republika Hrvatska"
+      ],
+      "cover": "data/flags/HRV.png",
+      "outline": "data/shapes/HRV.svg",
+      "capital": "Zagreb",
+      "capitals": [
+        "Zagreb"
+      ],
+      "continent": "Europe",
+      "region": "Southeast Europe",
+      "stats": {
+        "population": 4047200,
+        "areaKm2": 56594,
+        "latitude": 45.16666666,
+        "longitude": 15.5,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "HTI",
+      "title": "Haiti",
+      "aliases": [
+        "HTI",
+        "HT",
+        "Republic of Haiti",
+        "République d'Haïti",
+        "Repiblik Ayiti"
+      ],
+      "cover": "data/flags/HTI.png",
+      "outline": "data/shapes/HTI.svg",
+      "capital": "Port-au-Prince",
+      "capitals": [
+        "Port-au-Prince"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 11402533,
+        "areaKm2": 27750,
+        "latitude": 19,
+        "longitude": -72.41666666,
+        "currency": "HTG",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "HUN",
+      "title": "Hungary",
+      "aliases": [
+        "HUN",
+        "HU"
+      ],
+      "cover": "data/flags/HUN.png",
+      "outline": "data/shapes/HUN.svg",
+      "capital": "Budapest",
+      "capitals": [
+        "Budapest"
+      ],
+      "continent": "Europe",
+      "region": "Central Europe",
+      "stats": {
+        "population": 9749763,
+        "areaKm2": 93028,
+        "latitude": 47,
+        "longitude": 20,
+        "currency": "HUF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "IDN",
+      "title": "Indonesia",
+      "aliases": [
+        "IDN",
+        "ID",
+        "Republic of Indonesia",
+        "Republik Indonesia"
+      ],
+      "cover": "data/flags/IDN.png",
+      "outline": "data/shapes/IDN.svg",
+      "capital": "Jakarta",
+      "capitals": [
+        "Jakarta"
+      ],
+      "continent": "Asia",
+      "region": "South-Eastern Asia",
+      "stats": {
+        "population": 273523621,
+        "areaKm2": 1904569,
+        "latitude": -5,
+        "longitude": 120,
+        "currency": "IDR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "IND",
+      "title": "India",
+      "aliases": [
+        "IND",
+        "IN",
+        "Republic of India",
+        "Bhārat",
+        "Bharat Ganrajya",
+        "இந்தியா"
+      ],
+      "cover": "data/flags/IND.png",
+      "outline": "data/shapes/IND.svg",
+      "capital": "New Delhi",
+      "capitals": [
+        "New Delhi"
+      ],
+      "continent": "Asia",
+      "region": "Southern Asia",
+      "stats": {
+        "population": 1380004385,
+        "areaKm2": 3287590,
+        "latitude": 20,
+        "longitude": 77,
+        "currency": "INR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "IRL",
+      "title": "Ireland",
+      "aliases": [
+        "IRL",
+        "IE",
+        "Republic of Ireland",
+        "Éire",
+        "Poblacht na hÉireann"
+      ],
+      "cover": "data/flags/IRL.png",
+      "outline": "data/shapes/IRL.svg",
+      "capital": "Dublin",
+      "capitals": [
+        "Dublin"
+      ],
+      "continent": "Europe",
+      "region": "Northern Europe",
+      "stats": {
+        "population": 4994724,
+        "areaKm2": 70273,
+        "latitude": 53,
+        "longitude": -8,
+        "currency": "EUR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "IRN",
+      "title": "Iran",
+      "aliases": [
+        "IRN",
+        "IR",
+        "Islamic Republic of Iran",
+        "Iran, Islamic Republic of",
+        "Jomhuri-ye Eslāmi-ye Irān"
+      ],
+      "cover": "data/flags/IRN.png",
+      "outline": "data/shapes/IRN.svg",
+      "capital": "Tehran",
+      "capitals": [
+        "Tehran"
+      ],
+      "continent": "Asia",
+      "region": "Southern Asia",
+      "stats": {
+        "population": 83992953,
+        "areaKm2": 1648195,
+        "latitude": 32,
+        "longitude": 53,
+        "currency": "IRR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "IRQ",
+      "title": "Iraq",
+      "aliases": [
+        "IRQ",
+        "IQ",
+        "Republic of Iraq",
+        "Jumhūriyyat al-‘Irāq"
+      ],
+      "cover": "data/flags/IRQ.png",
+      "outline": "data/shapes/IRQ.svg",
+      "capital": "Baghdad",
+      "capitals": [
+        "Baghdad"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 40222503,
+        "areaKm2": 438317,
+        "latitude": 33,
+        "longitude": 44,
+        "currency": "IQD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "ISL",
+      "title": "Iceland",
+      "aliases": [
+        "ISL",
+        "IS",
+        "Island",
+        "Republic of Iceland",
+        "Lýðveldið Ísland"
+      ],
+      "cover": "data/flags/ISL.png",
+      "outline": "data/shapes/ISL.svg",
+      "capital": "Reykjavík",
+      "capitals": [
+        "Reykjavík",
+        "Reykjavik"
+      ],
+      "continent": "Europe",
+      "region": "Northern Europe",
+      "stats": {
+        "population": 366425,
+        "areaKm2": 103000,
+        "latitude": 65,
+        "longitude": -18,
+        "currency": "ISK",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Easy",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "ISR",
+      "title": "Israel",
+      "aliases": [
+        "ISR",
+        "IL",
+        "State of Israel",
+        "Medīnat Yisrā'el"
+      ],
+      "cover": "data/flags/ISR.png",
+      "outline": "data/shapes/ISR.svg",
+      "capital": "Jerusalem",
+      "capitals": [
+        "Jerusalem"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 9216900,
+        "areaKm2": 20770,
+        "latitude": 31.47,
+        "longitude": 35.13,
+        "currency": "ILS",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "ITA",
+      "title": "Italy",
+      "aliases": [
+        "ITA",
+        "IT",
+        "Italian Republic",
+        "Repubblica italiana"
+      ],
+      "cover": "data/flags/ITA.png",
+      "outline": "data/shapes/ITA.svg",
+      "capital": "Rome",
+      "capitals": [
+        "Rome"
+      ],
+      "continent": "Europe",
+      "region": "Southern Europe",
+      "stats": {
+        "population": 59554023,
+        "areaKm2": 301336,
+        "latitude": 42.83333333,
+        "longitude": 12.83333333,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "JAM",
+      "title": "Jamaica",
+      "aliases": [
+        "JAM",
+        "JM"
+      ],
+      "cover": "data/flags/JAM.png",
+      "outline": "data/shapes/JAM.svg",
+      "capital": "Kingston",
+      "capitals": [
+        "Kingston"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 2961161,
+        "areaKm2": 10991,
+        "latitude": 18.25,
+        "longitude": -77.5,
+        "currency": "JMD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "JOR",
+      "title": "Jordan",
+      "aliases": [
+        "JOR",
+        "JO",
+        "Hashemite Kingdom of Jordan",
+        "al-Mamlakah al-Urdunīyah al-Hāshimīyah"
+      ],
+      "cover": "data/flags/JOR.png",
+      "outline": "data/shapes/JOR.svg",
+      "capital": "Amman",
+      "capitals": [
+        "Amman"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 10203140,
+        "areaKm2": 89342,
+        "latitude": 31,
+        "longitude": 36,
+        "currency": "JOD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "JPN",
+      "title": "Japan",
+      "aliases": [
+        "JPN",
+        "JP",
+        "Nippon",
+        "Nihon"
+      ],
+      "cover": "data/flags/JPN.png",
+      "outline": "data/shapes/JPN.svg",
+      "capital": "Tokyo",
+      "capitals": [
+        "Tokyo"
+      ],
+      "continent": "Asia",
+      "region": "Eastern Asia",
+      "stats": {
+        "population": 125836021,
+        "areaKm2": 377930,
+        "latitude": 36,
+        "longitude": 138,
+        "currency": "JPY",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "KAZ",
+      "title": "Kazakhstan",
+      "aliases": [
+        "KAZ",
+        "KZ",
+        "Republic of Kazakhstan",
+        "Qazaqstan",
+        "Казахстан",
+        "Қазақстан Республикасы",
+        "Qazaqstan Respublïkası",
+        "Республика Казахстан",
+        "Respublika Kazakhstan"
+      ],
+      "cover": "data/flags/KAZ.png",
+      "outline": "data/shapes/KAZ.svg",
+      "capital": "Astana",
+      "capitals": [
+        "Astana",
+        "Nur-Sultan"
+      ],
+      "continent": "Asia",
+      "region": "Central Asia",
+      "stats": {
+        "population": 18754440,
+        "areaKm2": 2724900,
+        "latitude": 48,
+        "longitude": 68,
+        "currency": "KZT",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "KEN",
+      "title": "Kenya",
+      "aliases": [
+        "KEN",
+        "KE",
+        "Republic of Kenya",
+        "Jamhuri ya Kenya"
+      ],
+      "cover": "data/flags/KEN.png",
+      "outline": "data/shapes/KEN.svg",
+      "capital": "Nairobi",
+      "capitals": [
+        "Nairobi"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 53771300,
+        "areaKm2": 580367,
+        "latitude": 1,
+        "longitude": 38,
+        "currency": "KES",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "KGZ",
+      "title": "Kyrgyzstan",
+      "aliases": [
+        "KGZ",
+        "KG",
+        "Kyrgyz Republic",
+        "Киргизия",
+        "Кыргыз Республикасы",
+        "Kyrgyz Respublikasy"
+      ],
+      "cover": "data/flags/KGZ.png",
+      "outline": "data/shapes/KGZ.svg",
+      "capital": "Bishkek",
+      "capitals": [
+        "Bishkek"
+      ],
+      "continent": "Asia",
+      "region": "Central Asia",
+      "stats": {
+        "population": 6591600,
+        "areaKm2": 199951,
+        "latitude": 41,
+        "longitude": 75,
+        "currency": "KGS",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "KHM",
+      "title": "Cambodia",
+      "aliases": [
+        "KHM",
+        "KH",
+        "Kingdom of Cambodia"
+      ],
+      "cover": "data/flags/KHM.png",
+      "outline": "data/shapes/KHM.svg",
+      "capital": "Phnom Penh",
+      "capitals": [
+        "Phnom Penh"
+      ],
+      "continent": "Asia",
+      "region": "South-Eastern Asia",
+      "stats": {
+        "population": 16718971,
+        "areaKm2": 181035,
+        "latitude": 13,
+        "longitude": 105,
+        "currency": "KHR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "KIR",
+      "title": "Kiribati",
+      "aliases": [
+        "KIR",
+        "KI",
+        "Independent and Sovereign Republic of Kiribati",
+        "Republic of Kiribati",
+        "Ribaberiki Kiribati"
+      ],
+      "cover": "data/flags/KIR.png",
+      "outline": "data/shapes/KIR.svg",
+      "capital": "South Tarawa",
+      "capitals": [
+        "South Tarawa",
+        "Tarawa"
+      ],
+      "continent": "Oceania",
+      "region": "Micronesia",
+      "stats": {
+        "population": 119446,
+        "areaKm2": 811,
+        "latitude": 1.41666666,
+        "longitude": 173,
+        "currency": "AUD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "KNA",
+      "title": "Saint Kitts and Nevis",
+      "aliases": [
+        "KNA",
+        "KN",
+        "Federation of Saint Christopher and Nevis",
+        "St Kitts and Nevis"
+      ],
+      "cover": "data/flags/KNA.png",
+      "outline": "data/shapes/KNA.svg",
+      "capital": "Basseterre",
+      "capitals": [
+        "Basseterre"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 53192,
+        "areaKm2": 261,
+        "latitude": 17.33333333,
+        "longitude": -62.75,
+        "currency": "XCD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "KOR",
+      "title": "South Korea",
+      "aliases": [
+        "KOR",
+        "KR",
+        "Republic of Korea",
+        "Korea, Republic of",
+        "남한",
+        "남조선"
+      ],
+      "cover": "data/flags/KOR.png",
+      "outline": "data/shapes/KOR.svg",
+      "capital": "Seoul",
+      "capitals": [
+        "Seoul"
+      ],
+      "continent": "Asia",
+      "region": "Eastern Asia",
+      "stats": {
+        "population": 51780579,
+        "areaKm2": 100210,
+        "latitude": 37,
+        "longitude": 127.5,
+        "currency": "KRW",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "KWT",
+      "title": "Kuwait",
+      "aliases": [
+        "KWT",
+        "KW",
+        "State of Kuwait",
+        "Dawlat al-Kuwait"
+      ],
+      "cover": "data/flags/KWT.png",
+      "outline": "data/shapes/KWT.svg",
+      "capital": "Kuwait City",
+      "capitals": [
+        "Kuwait City"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 4270563,
+        "areaKm2": 17818,
+        "latitude": 29.5,
+        "longitude": 45.75,
+        "currency": "KWD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "LAO",
+      "title": "Laos",
+      "aliases": [
+        "LAO",
+        "LA",
+        "Lao People's Democratic Republic",
+        "Lao",
+        "Sathalanalat Paxathipatai Paxaxon Lao"
+      ],
+      "cover": "data/flags/LAO.png",
+      "outline": "data/shapes/LAO.svg",
+      "capital": "Vientiane",
+      "capitals": [
+        "Vientiane"
+      ],
+      "continent": "Asia",
+      "region": "South-Eastern Asia",
+      "stats": {
+        "population": 7275556,
+        "areaKm2": 236800,
+        "latitude": 18,
+        "longitude": 105,
+        "currency": "LAK",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "LBN",
+      "title": "Lebanon",
+      "aliases": [
+        "LBN",
+        "LB",
+        "Lebanese Republic",
+        "Al-Jumhūrīyah Al-Libnānīyah"
+      ],
+      "cover": "data/flags/LBN.png",
+      "outline": "data/shapes/LBN.svg",
+      "capital": "Beirut",
+      "capitals": [
+        "Beirut"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 6825442,
+        "areaKm2": 10452,
+        "latitude": 33.83333333,
+        "longitude": 35.83333333,
+        "currency": "LBP",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "LBR",
+      "title": "Liberia",
+      "aliases": [
+        "LBR",
+        "LR",
+        "Republic of Liberia"
+      ],
+      "cover": "data/flags/LBR.png",
+      "outline": "data/shapes/LBR.svg",
+      "capital": "Monrovia",
+      "capitals": [
+        "Monrovia"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 5057677,
+        "areaKm2": 111369,
+        "latitude": 6.5,
+        "longitude": -9.5,
+        "currency": "LRD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "LBY",
+      "title": "Libya",
+      "aliases": [
+        "LBY",
+        "LY",
+        "State of Libya",
+        "Dawlat Libya"
+      ],
+      "cover": "data/flags/LBY.png",
+      "outline": "data/shapes/LBY.svg",
+      "capital": "Tripoli",
+      "capitals": [
+        "Tripoli"
+      ],
+      "continent": "Africa",
+      "region": "Northern Africa",
+      "stats": {
+        "population": 6871287,
+        "areaKm2": 1759540,
+        "latitude": 25,
+        "longitude": 17,
+        "currency": "LYD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "LCA",
+      "title": "Saint Lucia",
+      "aliases": [
+        "LCA",
+        "LC",
+        "St Lucia"
+      ],
+      "cover": "data/flags/LCA.png",
+      "outline": "data/shapes/LCA.svg",
+      "capital": "Castries",
+      "capitals": [
+        "Castries"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 183629,
+        "areaKm2": 616,
+        "latitude": 13.88333333,
+        "longitude": -60.96666666,
+        "currency": "XCD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "LIE",
+      "title": "Liechtenstein",
+      "aliases": [
+        "LIE",
+        "LI",
+        "Principality of Liechtenstein",
+        "Fürstentum Liechtenstein"
+      ],
+      "cover": "data/flags/LIE.png",
+      "outline": "data/shapes/LIE.svg",
+      "capital": "Vaduz",
+      "capitals": [
+        "Vaduz"
+      ],
+      "continent": "Europe",
+      "region": "Western Europe",
+      "stats": {
+        "population": 38137,
+        "areaKm2": 160,
+        "latitude": 47.26666666,
+        "longitude": 9.53333333,
+        "currency": "CHF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "LKA",
+      "title": "Sri Lanka",
+      "aliases": [
+        "LKA",
+        "LK",
+        "Democratic Socialist Republic of Sri Lanka",
+        "ilaṅkai"
+      ],
+      "cover": "data/flags/LKA.png",
+      "outline": "data/shapes/LKA.svg",
+      "capital": "Sri Jayawardenepura Kotte",
+      "capitals": [
+        "Sri Jayawardenepura Kotte",
+        "Sri Jayawardenapura Kotte",
+        "Kotte",
+        "Colombo"
+      ],
+      "continent": "Asia",
+      "region": "Southern Asia",
+      "stats": {
+        "population": 21919000,
+        "areaKm2": 65610,
+        "latitude": 7,
+        "longitude": 81,
+        "currency": "LKR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "LSO",
+      "title": "Lesotho",
+      "aliases": [
+        "LSO",
+        "LS",
+        "Kingdom of Lesotho",
+        "Muso oa Lesotho"
+      ],
+      "cover": "data/flags/LSO.png",
+      "outline": "data/shapes/LSO.svg",
+      "capital": "Maseru",
+      "capitals": [
+        "Maseru"
+      ],
+      "continent": "Africa",
+      "region": "Southern Africa",
+      "stats": {
+        "population": 2142252,
+        "areaKm2": 30355,
+        "latitude": -29.5,
+        "longitude": 28.5,
+        "currency": "LSL",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "LTU",
+      "title": "Lithuania",
+      "aliases": [
+        "LTU",
+        "LT",
+        "Republic of Lithuania",
+        "Lietuvos Respublika"
+      ],
+      "cover": "data/flags/LTU.png",
+      "outline": "data/shapes/LTU.svg",
+      "capital": "Vilnius",
+      "capitals": [
+        "Vilnius"
+      ],
+      "continent": "Europe",
+      "region": "Northern Europe",
+      "stats": {
+        "population": 2794700,
+        "areaKm2": 65300,
+        "latitude": 56,
+        "longitude": 24,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "LUX",
+      "title": "Luxembourg",
+      "aliases": [
+        "LUX",
+        "LU",
+        "Grand Duchy of Luxembourg",
+        "Grand-Duché de Luxembourg",
+        "Großherzogtum Luxemburg",
+        "Groussherzogtum Lëtzebuerg"
+      ],
+      "cover": "data/flags/LUX.png",
+      "outline": "data/shapes/LUX.svg",
+      "capital": "Luxembourg",
+      "capitals": [
+        "Luxembourg",
+        "Luxembourg City"
+      ],
+      "continent": "Europe",
+      "region": "Western Europe",
+      "stats": {
+        "population": 632275,
+        "areaKm2": 2586,
+        "latitude": 49.75,
+        "longitude": 6.16666666,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "LVA",
+      "title": "Latvia",
+      "aliases": [
+        "LVA",
+        "LV",
+        "Republic of Latvia",
+        "Latvijas Republika"
+      ],
+      "cover": "data/flags/LVA.png",
+      "outline": "data/shapes/LVA.svg",
+      "capital": "Riga",
+      "capitals": [
+        "Riga"
+      ],
+      "continent": "Europe",
+      "region": "Northern Europe",
+      "stats": {
+        "population": 1901548,
+        "areaKm2": 64559,
+        "latitude": 57,
+        "longitude": 25,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "MAR",
+      "title": "Morocco",
+      "aliases": [
+        "MAR",
+        "MA",
+        "Kingdom of Morocco",
+        "Al-Mamlakah al-Maġribiyah"
+      ],
+      "cover": "data/flags/MAR.png",
+      "outline": "data/shapes/MAR.svg",
+      "capital": "Rabat",
+      "capitals": [
+        "Rabat"
+      ],
+      "continent": "Africa",
+      "region": "Northern Africa",
+      "stats": {
+        "population": 36910558,
+        "areaKm2": 446550,
+        "latitude": 32,
+        "longitude": -5,
+        "currency": "MAD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "MCO",
+      "title": "Monaco",
+      "aliases": [
+        "MCO",
+        "MC",
+        "Principality of Monaco",
+        "Principauté de Monaco"
+      ],
+      "cover": "data/flags/MCO.png",
+      "outline": "data/shapes/MCO.svg",
+      "capital": "Monaco",
+      "capitals": [
+        "Monaco"
+      ],
+      "continent": "Europe",
+      "region": "Western Europe",
+      "stats": {
+        "population": 39244,
+        "areaKm2": 2.02,
+        "latitude": 43.73333333,
+        "longitude": 7.4,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "MDA",
+      "title": "Moldova",
+      "aliases": [
+        "MDA",
+        "MD",
+        "Republic of Moldova",
+        "Moldova, Republic of",
+        "Republica Moldova"
+      ],
+      "cover": "data/flags/MDA.png",
+      "outline": "data/shapes/MDA.svg",
+      "capital": "Chișinău",
+      "capitals": [
+        "Chișinău"
+      ],
+      "continent": "Europe",
+      "region": "Eastern Europe",
+      "stats": {
+        "population": 2617820,
+        "areaKm2": 33846,
+        "latitude": 47,
+        "longitude": 29,
+        "currency": "MDL",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "MDG",
+      "title": "Madagascar",
+      "aliases": [
+        "MDG",
+        "MG",
+        "Republic of Madagascar",
+        "Repoblikan'i Madagasikara",
+        "République de Madagascar"
+      ],
+      "cover": "data/flags/MDG.png",
+      "outline": "data/shapes/MDG.svg",
+      "capital": "Antananarivo",
+      "capitals": [
+        "Antananarivo"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 27691019,
+        "areaKm2": 587041,
+        "latitude": -20,
+        "longitude": 47,
+        "currency": "MGA",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Easy",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "MDV",
+      "title": "Maldives",
+      "aliases": [
+        "MDV",
+        "MV",
+        "Republic of the Maldives",
+        "Maldive Islands",
+        "Dhivehi Raajjeyge Jumhooriyya"
+      ],
+      "cover": "data/flags/MDV.png",
+      "outline": "data/shapes/MDV.svg",
+      "capital": "Malé",
+      "capitals": [
+        "Malé"
+      ],
+      "continent": "Asia",
+      "region": "Southern Asia",
+      "stats": {
+        "population": 540542,
+        "areaKm2": 300,
+        "latitude": 3.25,
+        "longitude": 73,
+        "currency": "MVR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "MEX",
+      "title": "Mexico",
+      "aliases": [
+        "MEX",
+        "MX",
+        "United Mexican States",
+        "Mexicanos",
+        "Estados Unidos Mexicanos"
+      ],
+      "cover": "data/flags/MEX.png",
+      "outline": "data/shapes/MEX.svg",
+      "capital": "Mexico City",
+      "capitals": [
+        "Mexico City"
+      ],
+      "continent": "North America",
+      "region": "North America",
+      "stats": {
+        "population": 128932753,
+        "areaKm2": 1964375,
+        "latitude": 23,
+        "longitude": -102,
+        "currency": "MXN",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "MHL",
+      "title": "Marshall Islands",
+      "aliases": [
+        "MHL",
+        "MH",
+        "Republic of the Marshall Islands",
+        "Aolepān Aorōkin M̧ajeļ"
+      ],
+      "cover": "data/flags/MHL.png",
+      "outline": "data/shapes/MHL.svg",
+      "capital": "Majuro",
+      "capitals": [
+        "Majuro"
+      ],
+      "continent": "Oceania",
+      "region": "Micronesia",
+      "stats": {
+        "population": 59194,
+        "areaKm2": 181,
+        "latitude": 9,
+        "longitude": 168,
+        "currency": "USD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "MKD",
+      "title": "North Macedonia",
+      "aliases": [
+        "MKD",
+        "MK",
+        "Republic of North Macedonia",
+        "The former Yugoslav Republic of Macedonia",
+        "Macedonia, The Former Yugoslav Republic of",
+        "Република Северна Македонија"
+      ],
+      "cover": "data/flags/MKD.png",
+      "outline": "data/shapes/MKD.svg",
+      "capital": "Skopje",
+      "capitals": [
+        "Skopje"
+      ],
+      "continent": "Europe",
+      "region": "Southeast Europe",
+      "stats": {
+        "population": 2077132,
+        "areaKm2": 25713,
+        "latitude": 41.83333333,
+        "longitude": 22,
+        "currency": "MKD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "MLI",
+      "title": "Mali",
+      "aliases": [
+        "MLI",
+        "ML",
+        "Republic of Mali",
+        "République du Mali"
+      ],
+      "cover": "data/flags/MLI.png",
+      "outline": "data/shapes/MLI.svg",
+      "capital": "Bamako",
+      "capitals": [
+        "Bamako"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 20250834,
+        "areaKm2": 1240192,
+        "latitude": 17,
+        "longitude": -4,
+        "currency": "XOF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "MLT",
+      "title": "Malta",
+      "aliases": [
+        "MLT",
+        "MT",
+        "Republic of Malta",
+        "Repubblika ta' Malta"
+      ],
+      "cover": "data/flags/MLT.png",
+      "outline": "data/shapes/MLT.svg",
+      "capital": "Valletta",
+      "capitals": [
+        "Valletta"
+      ],
+      "continent": "Europe",
+      "region": "Southern Europe",
+      "stats": {
+        "population": 525285,
+        "areaKm2": 316,
+        "latitude": 35.83333333,
+        "longitude": 14.58333333,
+        "currency": "EUR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "MMR",
+      "title": "Myanmar",
+      "aliases": [
+        "MMR",
+        "MM",
+        "Republic of the Union of Myanmar",
+        "Burma",
+        "Pyidaunzu Thanmăda Myăma Nainngandaw"
+      ],
+      "cover": "data/flags/MMR.png",
+      "outline": "data/shapes/MMR.svg",
+      "capital": "Naypyidaw",
+      "capitals": [
+        "Naypyidaw",
+        "Nay Pyi Taw"
+      ],
+      "continent": "Asia",
+      "region": "South-Eastern Asia",
+      "stats": {
+        "population": 54409794,
+        "areaKm2": 676578,
+        "latitude": 22,
+        "longitude": 98,
+        "currency": "MMK",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "MNE",
+      "title": "Montenegro",
+      "aliases": [
+        "MNE",
+        "ME",
+        "Crna Gora"
+      ],
+      "cover": "data/flags/MNE.png",
+      "outline": "data/shapes/MNE.svg",
+      "capital": "Podgorica",
+      "capitals": [
+        "Podgorica"
+      ],
+      "continent": "Europe",
+      "region": "Southeast Europe",
+      "stats": {
+        "population": 621718,
+        "areaKm2": 13812,
+        "latitude": 42.5,
+        "longitude": 19.3,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "MNG",
+      "title": "Mongolia",
+      "aliases": [
+        "MNG",
+        "MN"
+      ],
+      "cover": "data/flags/MNG.png",
+      "outline": "data/shapes/MNG.svg",
+      "capital": "Ulaanbaatar",
+      "capitals": [
+        "Ulaanbaatar",
+        "Ulan Bator"
+      ],
+      "continent": "Asia",
+      "region": "Eastern Asia",
+      "stats": {
+        "population": 3278292,
+        "areaKm2": 1564110,
+        "latitude": 46,
+        "longitude": 105,
+        "currency": "MNT",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "MOZ",
+      "title": "Mozambique",
+      "aliases": [
+        "MOZ",
+        "MZ",
+        "Republic of Mozambique",
+        "República de Moçambique"
+      ],
+      "cover": "data/flags/MOZ.png",
+      "outline": "data/shapes/MOZ.svg",
+      "capital": "Maputo",
+      "capitals": [
+        "Maputo"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 31255435,
+        "areaKm2": 801590,
+        "latitude": -18.25,
+        "longitude": 35,
+        "currency": "MZN",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "MRT",
+      "title": "Mauritania",
+      "aliases": [
+        "MRT",
+        "MR",
+        "Islamic Republic of Mauritania",
+        "al-Jumhūriyyah al-ʾIslāmiyyah al-Mūrītāniyyah"
+      ],
+      "cover": "data/flags/MRT.png",
+      "outline": "data/shapes/MRT.svg",
+      "capital": "Nouakchott",
+      "capitals": [
+        "Nouakchott"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 4649660,
+        "areaKm2": 1030700,
+        "latitude": 20,
+        "longitude": -12,
+        "currency": "MRU",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "MUS",
+      "title": "Mauritius",
+      "aliases": [
+        "MUS",
+        "MU",
+        "Republic of Mauritius",
+        "République de Maurice"
+      ],
+      "cover": "data/flags/MUS.png",
+      "outline": "data/shapes/MUS.svg",
+      "capital": "Port Louis",
+      "capitals": [
+        "Port Louis"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 1265740,
+        "areaKm2": 2040,
+        "latitude": -20.28333333,
+        "longitude": 57.55,
+        "currency": "MUR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "MWI",
+      "title": "Malawi",
+      "aliases": [
+        "MWI",
+        "MW",
+        "Republic of Malawi"
+      ],
+      "cover": "data/flags/MWI.png",
+      "outline": "data/shapes/MWI.svg",
+      "capital": "Lilongwe",
+      "capitals": [
+        "Lilongwe"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 19129955,
+        "areaKm2": 118484,
+        "latitude": -13.5,
+        "longitude": 34,
+        "currency": "MWK",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "MYS",
+      "title": "Malaysia",
+      "aliases": [
+        "MYS",
+        "MY"
+      ],
+      "cover": "data/flags/MYS.png",
+      "outline": "data/shapes/MYS.svg",
+      "capital": "Kuala Lumpur",
+      "capitals": [
+        "Kuala Lumpur"
+      ],
+      "continent": "Asia",
+      "region": "South-Eastern Asia",
+      "stats": {
+        "population": 32365998,
+        "areaKm2": 330803,
+        "latitude": 2.5,
+        "longitude": 112.5,
+        "currency": "MYR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "NAM",
+      "title": "Namibia",
+      "aliases": [
+        "NAM",
+        "NA",
+        "Republic of Namibia",
+        "Namibië"
+      ],
+      "cover": "data/flags/NAM.png",
+      "outline": "data/shapes/NAM.svg",
+      "capital": "Windhoek",
+      "capitals": [
+        "Windhoek"
+      ],
+      "continent": "Africa",
+      "region": "Southern Africa",
+      "stats": {
+        "population": 2540916,
+        "areaKm2": 825615,
+        "latitude": -22,
+        "longitude": 17,
+        "currency": "NAD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "NER",
+      "title": "Niger",
+      "aliases": [
+        "NER",
+        "NE",
+        "Republic of Niger",
+        "Nijar"
+      ],
+      "cover": "data/flags/NER.png",
+      "outline": "data/shapes/NER.svg",
+      "capital": "Niamey",
+      "capitals": [
+        "Niamey"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 24206636,
+        "areaKm2": 1267000,
+        "latitude": 16,
+        "longitude": 8,
+        "currency": "XOF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "NGA",
+      "title": "Nigeria",
+      "aliases": [
+        "NGA",
+        "NG",
+        "Federal Republic of Nigeria",
+        "Nijeriya",
+        "Naíjíríà"
+      ],
+      "cover": "data/flags/NGA.png",
+      "outline": "data/shapes/NGA.svg",
+      "capital": "Abuja",
+      "capitals": [
+        "Abuja"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 206139587,
+        "areaKm2": 923768,
+        "latitude": 10,
+        "longitude": 8,
+        "currency": "NGN",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "NIC",
+      "title": "Nicaragua",
+      "aliases": [
+        "NIC",
+        "NI",
+        "Republic of Nicaragua",
+        "República de Nicaragua"
+      ],
+      "cover": "data/flags/NIC.png",
+      "outline": "data/shapes/NIC.svg",
+      "capital": "Managua",
+      "capitals": [
+        "Managua"
+      ],
+      "continent": "North America",
+      "region": "Central America",
+      "stats": {
+        "population": 6624554,
+        "areaKm2": 130373,
+        "latitude": 13,
+        "longitude": -85,
+        "currency": "NIO",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "NLD",
+      "title": "Netherlands",
+      "aliases": [
+        "NLD",
+        "NL",
+        "Kingdom of the Netherlands",
+        "Holland",
+        "Nederland",
+        "The Netherlands"
+      ],
+      "cover": "data/flags/NLD.png",
+      "outline": "data/shapes/NLD.svg",
+      "capital": "Amsterdam",
+      "capitals": [
+        "Amsterdam"
+      ],
+      "continent": "Europe",
+      "region": "Western Europe",
+      "stats": {
+        "population": 16655799,
+        "areaKm2": 41850,
+        "latitude": 52.5,
+        "longitude": 5.75,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "NOR",
+      "title": "Norway",
+      "aliases": [
+        "NOR",
+        "NO",
+        "Kingdom of Norway",
+        "Norge",
+        "Noreg",
+        "Kongeriket Norge",
+        "Kongeriket Noreg"
+      ],
+      "cover": "data/flags/NOR.png",
+      "outline": "data/shapes/NOR.svg",
+      "capital": "Oslo",
+      "capitals": [
+        "Oslo"
+      ],
+      "continent": "Europe",
+      "region": "Northern Europe",
+      "stats": {
+        "population": 5379475,
+        "areaKm2": 323802,
+        "latitude": 62,
+        "longitude": 10,
+        "currency": "NOK",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "NPL",
+      "title": "Nepal",
+      "aliases": [
+        "NPL",
+        "NP",
+        "Federal Democratic Republic of Nepal",
+        "Loktāntrik Ganatantra Nepāl"
+      ],
+      "cover": "data/flags/NPL.png",
+      "outline": "data/shapes/NPL.svg",
+      "capital": "Kathmandu",
+      "capitals": [
+        "Kathmandu"
+      ],
+      "continent": "Asia",
+      "region": "Southern Asia",
+      "stats": {
+        "population": 29136808,
+        "areaKm2": 147181,
+        "latitude": 28,
+        "longitude": 84,
+        "currency": "NPR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "NRU",
+      "title": "Nauru",
+      "aliases": [
+        "NRU",
+        "NR",
+        "Republic of Nauru",
+        "Naoero",
+        "Pleasant Island",
+        "Ripublik Naoero"
+      ],
+      "cover": "data/flags/NRU.png",
+      "outline": "data/shapes/NRU.svg",
+      "capital": "Yaren",
+      "capitals": [
+        "Yaren"
+      ],
+      "continent": "Oceania",
+      "region": "Micronesia",
+      "stats": {
+        "population": 10834,
+        "areaKm2": 21,
+        "latitude": -0.53333333,
+        "longitude": 166.91666666,
+        "currency": "AUD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "NZL",
+      "title": "New Zealand",
+      "aliases": [
+        "NZL",
+        "NZ",
+        "Aotearoa"
+      ],
+      "cover": "data/flags/NZL.png",
+      "outline": "data/shapes/NZL.svg",
+      "capital": "Wellington",
+      "capitals": [
+        "Wellington"
+      ],
+      "continent": "Oceania",
+      "region": "Australia and New Zealand",
+      "stats": {
+        "population": 5084300,
+        "areaKm2": 270467,
+        "latitude": -41,
+        "longitude": 174,
+        "currency": "NZD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "OMN",
+      "title": "Oman",
+      "aliases": [
+        "OMN",
+        "OM",
+        "Sultanate of Oman",
+        "Salṭanat ʻUmān"
+      ],
+      "cover": "data/flags/OMN.png",
+      "outline": "data/shapes/OMN.svg",
+      "capital": "Muscat",
+      "capitals": [
+        "Muscat"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 5106622,
+        "areaKm2": 309500,
+        "latitude": 21,
+        "longitude": 57,
+        "currency": "OMR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "PAK",
+      "title": "Pakistan",
+      "aliases": [
+        "PAK",
+        "PK",
+        "Islamic Republic of Pakistan",
+        "Pākistān",
+        "Islāmī Jumhūriya'eh Pākistān"
+      ],
+      "cover": "data/flags/PAK.png",
+      "outline": "data/shapes/PAK.svg",
+      "capital": "Islamabad",
+      "capitals": [
+        "Islamabad"
+      ],
+      "continent": "Asia",
+      "region": "Southern Asia",
+      "stats": {
+        "population": 220892331,
+        "areaKm2": 881912,
+        "latitude": 30,
+        "longitude": 70,
+        "currency": "PKR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "PAN",
+      "title": "Panama",
+      "aliases": [
+        "PAN",
+        "PA",
+        "Republic of Panama",
+        "República de Panamá"
+      ],
+      "cover": "data/flags/PAN.png",
+      "outline": "data/shapes/PAN.svg",
+      "capital": "Panama City",
+      "capitals": [
+        "Panama City"
+      ],
+      "continent": "North America",
+      "region": "Central America",
+      "stats": {
+        "population": 4314768,
+        "areaKm2": 75417,
+        "latitude": 9,
+        "longitude": -80,
+        "currency": "PAB",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "PER",
+      "title": "Peru",
+      "aliases": [
+        "PER",
+        "PE",
+        "Republic of Peru",
+        "República del Perú"
+      ],
+      "cover": "data/flags/PER.png",
+      "outline": "data/shapes/PER.svg",
+      "capital": "Lima",
+      "capitals": [
+        "Lima"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 32971846,
+        "areaKm2": 1285216,
+        "latitude": -10,
+        "longitude": -76,
+        "currency": "PEN",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "PHL",
+      "title": "Philippines",
+      "aliases": [
+        "PHL",
+        "PH",
+        "Republic of the Philippines",
+        "Repúblika ng Pilipinas"
+      ],
+      "cover": "data/flags/PHL.png",
+      "outline": "data/shapes/PHL.svg",
+      "capital": "Manila",
+      "capitals": [
+        "Manila"
+      ],
+      "continent": "Asia",
+      "region": "South-Eastern Asia",
+      "stats": {
+        "population": 109581085,
+        "areaKm2": 342353,
+        "latitude": 13,
+        "longitude": 122,
+        "currency": "PHP",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "PLW",
+      "title": "Palau",
+      "aliases": [
+        "PLW",
+        "PW",
+        "Republic of Palau",
+        "Beluu er a Belau"
+      ],
+      "cover": "data/flags/PLW.png",
+      "outline": "data/shapes/PLW.svg",
+      "capital": "Ngerulmud",
+      "capitals": [
+        "Ngerulmud"
+      ],
+      "continent": "Oceania",
+      "region": "Micronesia",
+      "stats": {
+        "population": 18092,
+        "areaKm2": 459,
+        "latitude": 7.5,
+        "longitude": 134.5,
+        "currency": "USD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "PNG",
+      "title": "Papua New Guinea",
+      "aliases": [
+        "PNG",
+        "PG",
+        "Independent State of Papua New Guinea",
+        "Independen Stet bilong Papua Niugini"
+      ],
+      "cover": "data/flags/PNG.png",
+      "outline": "data/shapes/PNG.svg",
+      "capital": "Port Moresby",
+      "capitals": [
+        "Port Moresby"
+      ],
+      "continent": "Oceania",
+      "region": "Melanesia",
+      "stats": {
+        "population": 8947027,
+        "areaKm2": 462840,
+        "latitude": -6,
+        "longitude": 147,
+        "currency": "PGK",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "POL",
+      "title": "Poland",
+      "aliases": [
+        "POL",
+        "PL",
+        "Republic of Poland",
+        "Rzeczpospolita Polska"
+      ],
+      "cover": "data/flags/POL.png",
+      "outline": "data/shapes/POL.svg",
+      "capital": "Warsaw",
+      "capitals": [
+        "Warsaw"
+      ],
+      "continent": "Europe",
+      "region": "Central Europe",
+      "stats": {
+        "population": 37950802,
+        "areaKm2": 312679,
+        "latitude": 52,
+        "longitude": 20,
+        "currency": "PLN",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "PRK",
+      "title": "North Korea",
+      "aliases": [
+        "PRK",
+        "KP",
+        "Democratic People's Republic of Korea",
+        "DPRK",
+        "조선민주주의인민공화국",
+        "Chosŏn Minjujuŭi Inmin Konghwaguk",
+        "Korea, Democratic People's Republic of",
+        "북한",
+        "북조선"
+      ],
+      "cover": "data/flags/PRK.png",
+      "outline": "data/shapes/PRK.svg",
+      "capital": "Pyongyang",
+      "capitals": [
+        "Pyongyang"
+      ],
+      "continent": "Asia",
+      "region": "Eastern Asia",
+      "stats": {
+        "population": 25778815,
+        "areaKm2": 120538,
+        "latitude": 40,
+        "longitude": 127,
+        "currency": "KPW",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "PRT",
+      "title": "Portugal",
+      "aliases": [
+        "PRT",
+        "PT",
+        "Portuguese Republic",
+        "Portuguesa",
+        "República Portuguesa"
+      ],
+      "cover": "data/flags/PRT.png",
+      "outline": "data/shapes/PRT.svg",
+      "capital": "Lisbon",
+      "capitals": [
+        "Lisbon"
+      ],
+      "continent": "Europe",
+      "region": "Southern Europe",
+      "stats": {
+        "population": 10305564,
+        "areaKm2": 92090,
+        "latitude": 39.5,
+        "longitude": -8,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Medium",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "PRY",
+      "title": "Paraguay",
+      "aliases": [
+        "PRY",
+        "PY",
+        "Republic of Paraguay",
+        "República del Paraguay",
+        "Tetã Paraguái"
+      ],
+      "cover": "data/flags/PRY.png",
+      "outline": "data/shapes/PRY.svg",
+      "capital": "Asunción",
+      "capitals": [
+        "Asunción"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 7132530,
+        "areaKm2": 406752,
+        "latitude": -23,
+        "longitude": -58,
+        "currency": "PYG",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "PSE",
+      "title": "Palestine",
+      "aliases": [
+        "PSE",
+        "PS",
+        "State of Palestine",
+        "Palestine, State of",
+        "Dawlat Filasṭin"
+      ],
+      "cover": "data/flags/PSE.png",
+      "outline": "data/shapes/PSE.svg",
+      "capital": "Ramallah",
+      "capitals": [
+        "Ramallah",
+        "East Jerusalem"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 4803269,
+        "areaKm2": 6220,
+        "latitude": 31.9,
+        "longitude": 35.2,
+        "currency": "ILS",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "QAT",
+      "title": "Qatar",
+      "aliases": [
+        "QAT",
+        "QA",
+        "State of Qatar",
+        "Dawlat Qaṭar"
+      ],
+      "cover": "data/flags/QAT.png",
+      "outline": "data/shapes/QAT.svg",
+      "capital": "Doha",
+      "capitals": [
+        "Doha"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 2881060,
+        "areaKm2": 11586,
+        "latitude": 25.5,
+        "longitude": 51.25,
+        "currency": "QAR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "ROU",
+      "title": "Romania",
+      "aliases": [
+        "ROU",
+        "RO",
+        "Rumania",
+        "Roumania",
+        "România"
+      ],
+      "cover": "data/flags/ROU.png",
+      "outline": "data/shapes/ROU.svg",
+      "capital": "Bucharest",
+      "capitals": [
+        "Bucharest"
+      ],
+      "continent": "Europe",
+      "region": "Southeast Europe",
+      "stats": {
+        "population": 19286123,
+        "areaKm2": 238391,
+        "latitude": 46,
+        "longitude": 25,
+        "currency": "RON",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "RUS",
+      "title": "Russia",
+      "aliases": [
+        "RUS",
+        "RU",
+        "Russian Federation",
+        "Российская Федерация"
+      ],
+      "cover": "data/flags/RUS.png",
+      "outline": "data/shapes/RUS.svg",
+      "capital": "Moscow",
+      "capitals": [
+        "Moscow"
+      ],
+      "continent": "Europe",
+      "region": "Eastern Europe",
+      "stats": {
+        "population": 144104080,
+        "areaKm2": 17098242,
+        "latitude": 60,
+        "longitude": 100,
+        "currency": "RUB",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "RWA",
+      "title": "Rwanda",
+      "aliases": [
+        "RWA",
+        "RW",
+        "Republic of Rwanda",
+        "Repubulika y'u Rwanda",
+        "République du Rwanda"
+      ],
+      "cover": "data/flags/RWA.png",
+      "outline": "data/shapes/RWA.svg",
+      "capital": "Kigali",
+      "capitals": [
+        "Kigali"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 12952209,
+        "areaKm2": 26338,
+        "latitude": -2,
+        "longitude": 30,
+        "currency": "RWF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "SAU",
+      "title": "Saudi Arabia",
+      "aliases": [
+        "SAU",
+        "SA",
+        "Kingdom of Saudi Arabia",
+        "Saudi",
+        "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah"
+      ],
+      "cover": "data/flags/SAU.png",
+      "outline": "data/shapes/SAU.svg",
+      "capital": "Riyadh",
+      "capitals": [
+        "Riyadh"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 34813867,
+        "areaKm2": 2149690,
+        "latitude": 25,
+        "longitude": 45,
+        "currency": "SAR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "SDN",
+      "title": "Sudan",
+      "aliases": [
+        "SDN",
+        "SD",
+        "Republic of the Sudan",
+        "Jumhūrīyat as-Sūdān"
+      ],
+      "cover": "data/flags/SDN.png",
+      "outline": "data/shapes/SDN.svg",
+      "capital": "Khartoum",
+      "capitals": [
+        "Khartoum"
+      ],
+      "continent": "Africa",
+      "region": "Northern Africa",
+      "stats": {
+        "population": 43849269,
+        "areaKm2": 1886068,
+        "latitude": 15,
+        "longitude": 30,
+        "currency": "SDG",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "SEN",
+      "title": "Senegal",
+      "aliases": [
+        "SEN",
+        "SN",
+        "Republic of Senegal",
+        "République du Sénégal"
+      ],
+      "cover": "data/flags/SEN.png",
+      "outline": "data/shapes/SEN.svg",
+      "capital": "Dakar",
+      "capitals": [
+        "Dakar"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 16743930,
+        "areaKm2": 196722,
+        "latitude": 14,
+        "longitude": -14,
+        "currency": "XOF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "SGP",
+      "title": "Singapore",
+      "aliases": [
+        "SGP",
+        "SG",
+        "Republic of Singapore",
+        "Singapura",
+        "Republik Singapura",
+        "新加坡共和国"
+      ],
+      "cover": "data/flags/SGP.png",
+      "outline": "data/shapes/SGP.svg",
+      "capital": "Singapore",
+      "capitals": [
+        "Singapore"
+      ],
+      "continent": "Asia",
+      "region": "South-Eastern Asia",
+      "stats": {
+        "population": 5685807,
+        "areaKm2": 710,
+        "latitude": 1.36666666,
+        "longitude": 103.8,
+        "currency": "SGD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "SLB",
+      "title": "Solomon Islands",
+      "aliases": [
+        "SLB",
+        "SB"
+      ],
+      "cover": "data/flags/SLB.png",
+      "outline": "data/shapes/SLB.svg",
+      "capital": "Honiara",
+      "capitals": [
+        "Honiara"
+      ],
+      "continent": "Oceania",
+      "region": "Melanesia",
+      "stats": {
+        "population": 686878,
+        "areaKm2": 28896,
+        "latitude": -8,
+        "longitude": 159,
+        "currency": "SBD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "SLE",
+      "title": "Sierra Leone",
+      "aliases": [
+        "SLE",
+        "SL",
+        "Republic of Sierra Leone"
+      ],
+      "cover": "data/flags/SLE.png",
+      "outline": "data/shapes/SLE.svg",
+      "capital": "Freetown",
+      "capitals": [
+        "Freetown"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 7976985,
+        "areaKm2": 71740,
+        "latitude": 8.5,
+        "longitude": -11.5,
+        "currency": "SLE",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "SLV",
+      "title": "El Salvador",
+      "aliases": [
+        "SLV",
+        "SV",
+        "Republic of El Salvador",
+        "República de El Salvador"
+      ],
+      "cover": "data/flags/SLV.png",
+      "outline": "data/shapes/SLV.svg",
+      "capital": "San Salvador",
+      "capitals": [
+        "San Salvador"
+      ],
+      "continent": "North America",
+      "region": "Central America",
+      "stats": {
+        "population": 6486201,
+        "areaKm2": 21041,
+        "latitude": 13.83333333,
+        "longitude": -88.91666666,
+        "currency": "USD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "SMR",
+      "title": "San Marino",
+      "aliases": [
+        "SMR",
+        "SM",
+        "Republic of San Marino",
+        "Repubblica di San Marino"
+      ],
+      "cover": "data/flags/SMR.png",
+      "outline": "data/shapes/SMR.svg",
+      "capital": "San Marino",
+      "capitals": [
+        "San Marino",
+        "City of San Marino"
+      ],
+      "continent": "Europe",
+      "region": "Southern Europe",
+      "stats": {
+        "population": 33938,
+        "areaKm2": 61,
+        "latitude": 43.76666666,
+        "longitude": 12.41666666,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "SOM",
+      "title": "Somalia",
+      "aliases": [
+        "SOM",
+        "SO",
+        "Federal Republic of Somalia",
+        "aṣ-Ṣūmāl",
+        "Jamhuuriyadda Federaalka Soomaaliya",
+        "Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya"
+      ],
+      "cover": "data/flags/SOM.png",
+      "outline": "data/shapes/SOM.svg",
+      "capital": "Mogadishu",
+      "capitals": [
+        "Mogadishu"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 15893219,
+        "areaKm2": 637657,
+        "latitude": 10,
+        "longitude": 49,
+        "currency": "SOS",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "SRB",
+      "title": "Serbia",
+      "aliases": [
+        "SRB",
+        "RS",
+        "Republic of Serbia",
+        "Srbija",
+        "Република Србија",
+        "Republika Srbija"
+      ],
+      "cover": "data/flags/SRB.png",
+      "outline": "data/shapes/SRB.svg",
+      "capital": "Belgrade",
+      "capitals": [
+        "Belgrade"
+      ],
+      "continent": "Europe",
+      "region": "Southeast Europe",
+      "stats": {
+        "population": 6908224,
+        "areaKm2": 88361,
+        "latitude": 44,
+        "longitude": 21,
+        "currency": "RSD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "SSD",
+      "title": "South Sudan",
+      "aliases": [
+        "SSD",
+        "SS",
+        "Republic of South Sudan"
+      ],
+      "cover": "data/flags/SSD.png",
+      "outline": "data/shapes/SSD.svg",
+      "capital": "Juba",
+      "capitals": [
+        "Juba"
+      ],
+      "continent": "Africa",
+      "region": "Middle Africa",
+      "stats": {
+        "population": 11193729,
+        "areaKm2": 619745,
+        "latitude": 7,
+        "longitude": 30,
+        "currency": "SSP",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "STP",
+      "title": "São Tomé and Príncipe",
+      "aliases": [
+        "STP",
+        "ST",
+        "Democratic Republic of São Tomé and Príncipe",
+        "Sao Tome and Principe",
+        "República Democrática de São Tomé e Príncipe"
+      ],
+      "cover": "data/flags/STP.png",
+      "outline": "data/shapes/STP.svg",
+      "capital": "São Tomé",
+      "capitals": [
+        "São Tomé"
+      ],
+      "continent": "Africa",
+      "region": "Middle Africa",
+      "stats": {
+        "population": 219161,
+        "areaKm2": 964,
+        "latitude": 1,
+        "longitude": 7,
+        "currency": "STN",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "SUR",
+      "title": "Suriname",
+      "aliases": [
+        "SUR",
+        "SR",
+        "Republic of Suriname",
+        "Sarnam",
+        "Sranangron",
+        "Republiek Suriname"
+      ],
+      "cover": "data/flags/SUR.png",
+      "outline": "data/shapes/SUR.svg",
+      "capital": "Paramaribo",
+      "capitals": [
+        "Paramaribo"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 586634,
+        "areaKm2": 163820,
+        "latitude": 4,
+        "longitude": -56,
+        "currency": "SRD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "SVK",
+      "title": "Slovakia",
+      "aliases": [
+        "SVK",
+        "SK",
+        "Slovak Republic",
+        "Slovenská republika"
+      ],
+      "cover": "data/flags/SVK.png",
+      "outline": "data/shapes/SVK.svg",
+      "capital": "Bratislava",
+      "capitals": [
+        "Bratislava"
+      ],
+      "continent": "Europe",
+      "region": "Central Europe",
+      "stats": {
+        "population": 5458827,
+        "areaKm2": 49037,
+        "latitude": 48.66666666,
+        "longitude": 19.5,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "SVN",
+      "title": "Slovenia",
+      "aliases": [
+        "SVN",
+        "SI",
+        "Republic of Slovenia",
+        "Republika Slovenija"
+      ],
+      "cover": "data/flags/SVN.png",
+      "outline": "data/shapes/SVN.svg",
+      "capital": "Ljubljana",
+      "capitals": [
+        "Ljubljana"
+      ],
+      "continent": "Europe",
+      "region": "Central Europe",
+      "stats": {
+        "population": 2100126,
+        "areaKm2": 20273,
+        "latitude": 46.11666666,
+        "longitude": 14.81666666,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "SWE",
+      "title": "Sweden",
+      "aliases": [
+        "SWE",
+        "SE",
+        "Kingdom of Sweden",
+        "Konungariket Sverige"
+      ],
+      "cover": "data/flags/SWE.png",
+      "outline": "data/shapes/SWE.svg",
+      "capital": "Stockholm",
+      "capitals": [
+        "Stockholm"
+      ],
+      "continent": "Europe",
+      "region": "Northern Europe",
+      "stats": {
+        "population": 10353442,
+        "areaKm2": 450295,
+        "latitude": 62,
+        "longitude": 15,
+        "currency": "SEK",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "SWZ",
+      "title": "Eswatini",
+      "aliases": [
+        "SWZ",
+        "SZ",
+        "Kingdom of Eswatini",
+        "Swaziland",
+        "weSwatini",
+        "Swatini",
+        "Ngwane",
+        "Umbuso weSwatini"
+      ],
+      "cover": "data/flags/SWZ.png",
+      "outline": "data/shapes/SWZ.svg",
+      "capital": "Mbabane",
+      "capitals": [
+        "Mbabane",
+        "Lobamba"
+      ],
+      "continent": "Africa",
+      "region": "Southern Africa",
+      "stats": {
+        "population": 1160164,
+        "areaKm2": 17364,
+        "latitude": -26.5,
+        "longitude": 31.5,
+        "currency": "SZL",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "SYC",
+      "title": "Seychelles",
+      "aliases": [
+        "SYC",
+        "SC",
+        "Republic of Seychelles",
+        "Repiblik Sesel",
+        "République des Seychelles"
+      ],
+      "cover": "data/flags/SYC.png",
+      "outline": "data/shapes/SYC.svg",
+      "capital": "Victoria",
+      "capitals": [
+        "Victoria"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 98462,
+        "areaKm2": 452,
+        "latitude": -4.58333333,
+        "longitude": 55.66666666,
+        "currency": "SCR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "SYR",
+      "title": "Syria",
+      "aliases": [
+        "SYR",
+        "SY",
+        "Syrian Arab Republic",
+        "Al-Jumhūrīyah Al-ʻArabīyah As-Sūrīyah"
+      ],
+      "cover": "data/flags/SYR.png",
+      "outline": "data/shapes/SYR.svg",
+      "capital": "Damascus",
+      "capitals": [
+        "Damascus"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 17500657,
+        "areaKm2": 185180,
+        "latitude": 35,
+        "longitude": 38,
+        "currency": "SYP",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "TCD",
+      "title": "Chad",
+      "aliases": [
+        "TCD",
+        "TD",
+        "Republic of Chad",
+        "Tchad",
+        "République du Tchad"
+      ],
+      "cover": "data/flags/TCD.png",
+      "outline": "data/shapes/TCD.svg",
+      "capital": "N'Djamena",
+      "capitals": [
+        "N'Djamena"
+      ],
+      "continent": "Africa",
+      "region": "Middle Africa",
+      "stats": {
+        "population": 16425859,
+        "areaKm2": 1284000,
+        "latitude": 15,
+        "longitude": 19,
+        "currency": "XAF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "TGO",
+      "title": "Togo",
+      "aliases": [
+        "TGO",
+        "TG",
+        "Togolese Republic",
+        "Togolese",
+        "République Togolaise"
+      ],
+      "cover": "data/flags/TGO.png",
+      "outline": "data/shapes/TGO.svg",
+      "capital": "Lomé",
+      "capitals": [
+        "Lomé"
+      ],
+      "continent": "Africa",
+      "region": "Western Africa",
+      "stats": {
+        "population": 8278737,
+        "areaKm2": 56785,
+        "latitude": 8,
+        "longitude": 1.16666666,
+        "currency": "XOF",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "THA",
+      "title": "Thailand",
+      "aliases": [
+        "THA",
+        "TH",
+        "Kingdom of Thailand",
+        "Prathet",
+        "Thai",
+        "ราชอาณาจักรไทย",
+        "Ratcha Anachak Thai"
+      ],
+      "cover": "data/flags/THA.png",
+      "outline": "data/shapes/THA.svg",
+      "capital": "Bangkok",
+      "capitals": [
+        "Bangkok"
+      ],
+      "continent": "Asia",
+      "region": "South-Eastern Asia",
+      "stats": {
+        "population": 69799978,
+        "areaKm2": 513120,
+        "latitude": 15,
+        "longitude": 100,
+        "currency": "THB",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "TJK",
+      "title": "Tajikistan",
+      "aliases": [
+        "TJK",
+        "TJ",
+        "Republic of Tajikistan",
+        "Toçikiston",
+        "Ҷумҳурии Тоҷикистон",
+        "Çumhuriyi Toçikiston"
+      ],
+      "cover": "data/flags/TJK.png",
+      "outline": "data/shapes/TJK.svg",
+      "capital": "Dushanbe",
+      "capitals": [
+        "Dushanbe"
+      ],
+      "continent": "Asia",
+      "region": "Central Asia",
+      "stats": {
+        "population": 9537642,
+        "areaKm2": 143100,
+        "latitude": 39,
+        "longitude": 71,
+        "currency": "TJS",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "TKM",
+      "title": "Turkmenistan",
+      "aliases": [
+        "TKM",
+        "TM"
+      ],
+      "cover": "data/flags/TKM.png",
+      "outline": "data/shapes/TKM.svg",
+      "capital": "Ashgabat",
+      "capitals": [
+        "Ashgabat"
+      ],
+      "continent": "Asia",
+      "region": "Central Asia",
+      "stats": {
+        "population": 6031187,
+        "areaKm2": 488100,
+        "latitude": 40,
+        "longitude": 60,
+        "currency": "TMT",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "TLS",
+      "title": "Timor-Leste",
+      "aliases": [
+        "TLS",
+        "TL",
+        "Democratic Republic of Timor-Leste",
+        "East Timor",
+        "República Democrática de Timor-Leste",
+        "Repúblika Demokrátika Timór-Leste",
+        "Timór Lorosa'e",
+        "Timor Lorosae"
+      ],
+      "cover": "data/flags/TLS.png",
+      "outline": "data/shapes/TLS.svg",
+      "capital": "Dili",
+      "capitals": [
+        "Dili"
+      ],
+      "continent": "Asia",
+      "region": "South-Eastern Asia",
+      "stats": {
+        "population": 1318442,
+        "areaKm2": 14874,
+        "latitude": -8.83333333,
+        "longitude": 125.91666666,
+        "currency": "USD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "TON",
+      "title": "Tonga",
+      "aliases": [
+        "TON",
+        "TO",
+        "Kingdom of Tonga"
+      ],
+      "cover": "data/flags/TON.png",
+      "outline": "data/shapes/TON.svg",
+      "capital": "Nuku'alofa",
+      "capitals": [
+        "Nuku'alofa"
+      ],
+      "continent": "Oceania",
+      "region": "Polynesia",
+      "stats": {
+        "population": 105697,
+        "areaKm2": 747,
+        "latitude": -20,
+        "longitude": -175,
+        "currency": "TOP",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "TTO",
+      "title": "Trinidad and Tobago",
+      "aliases": [
+        "TTO",
+        "TT",
+        "Republic of Trinidad and Tobago"
+      ],
+      "cover": "data/flags/TTO.png",
+      "outline": "data/shapes/TTO.svg",
+      "capital": "Port of Spain",
+      "capitals": [
+        "Port of Spain"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 1399491,
+        "areaKm2": 5130,
+        "latitude": 11,
+        "longitude": -61,
+        "currency": "TTD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "TUN",
+      "title": "Tunisia",
+      "aliases": [
+        "TUN",
+        "TN",
+        "Tunisian Republic",
+        "Republic of Tunisia",
+        "al-Jumhūriyyah at-Tūnisiyyah"
+      ],
+      "cover": "data/flags/TUN.png",
+      "outline": "data/shapes/TUN.svg",
+      "capital": "Tunis",
+      "capitals": [
+        "Tunis"
+      ],
+      "continent": "Africa",
+      "region": "Northern Africa",
+      "stats": {
+        "population": 11818618,
+        "areaKm2": 163610,
+        "latitude": 34,
+        "longitude": 9,
+        "currency": "TND",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "TUR",
+      "title": "Turkey",
+      "aliases": [
+        "TUR",
+        "TR",
+        "Republic of Turkey",
+        "Turkiye",
+        "Türkiye Cumhuriyeti",
+        "Türkiye"
+      ],
+      "cover": "data/flags/TUR.png",
+      "outline": "data/shapes/TUR.svg",
+      "capital": "Ankara",
+      "capitals": [
+        "Ankara"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 84339067,
+        "areaKm2": 783562,
+        "latitude": 39,
+        "longitude": 35,
+        "currency": "TRY",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "TUV",
+      "title": "Tuvalu",
+      "aliases": [
+        "TUV",
+        "TV"
+      ],
+      "cover": "data/flags/TUV.png",
+      "outline": "data/shapes/TUV.svg",
+      "capital": "Funafuti",
+      "capitals": [
+        "Funafuti"
+      ],
+      "continent": "Oceania",
+      "region": "Polynesia",
+      "stats": {
+        "population": 11792,
+        "areaKm2": 26,
+        "latitude": -8,
+        "longitude": 178,
+        "currency": "AUD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "TZA",
+      "title": "Tanzania",
+      "aliases": [
+        "TZA",
+        "TZ",
+        "United Republic of Tanzania",
+        "Tanzania, United Republic of",
+        "Jamhuri ya Muungano wa Tanzania"
+      ],
+      "cover": "data/flags/TZA.png",
+      "outline": "data/shapes/TZA.svg",
+      "capital": "Dodoma",
+      "capitals": [
+        "Dodoma"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 59734213,
+        "areaKm2": 945087,
+        "latitude": -6,
+        "longitude": 35,
+        "currency": "TZS",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "UGA",
+      "title": "Uganda",
+      "aliases": [
+        "UGA",
+        "UG",
+        "Republic of Uganda",
+        "Jamhuri ya Uganda"
+      ],
+      "cover": "data/flags/UGA.png",
+      "outline": "data/shapes/UGA.svg",
+      "capital": "Kampala",
+      "capitals": [
+        "Kampala"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 45741000,
+        "areaKm2": 241550,
+        "latitude": 1,
+        "longitude": 32,
+        "currency": "UGX",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "UKR",
+      "title": "Ukraine",
+      "aliases": [
+        "UKR",
+        "UA",
+        "Ukrayina"
+      ],
+      "cover": "data/flags/UKR.png",
+      "outline": "data/shapes/UKR.svg",
+      "capital": "Kyiv",
+      "capitals": [
+        "Kyiv",
+        "Kiev"
+      ],
+      "continent": "Europe",
+      "region": "Eastern Europe",
+      "stats": {
+        "population": 44134693,
+        "areaKm2": 603500,
+        "latitude": 49,
+        "longitude": 32,
+        "currency": "UAH",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "URY",
+      "title": "Uruguay",
+      "aliases": [
+        "URY",
+        "UY",
+        "Oriental Republic of Uruguay",
+        "República Oriental del Uruguay"
+      ],
+      "cover": "data/flags/URY.png",
+      "outline": "data/shapes/URY.svg",
+      "capital": "Montevideo",
+      "capitals": [
+        "Montevideo"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 3473727,
+        "areaKm2": 181034,
+        "latitude": -33,
+        "longitude": -56,
+        "currency": "UYU",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "USA",
+      "title": "United States",
+      "aliases": [
+        "USA",
+        "US",
+        "United States of America",
+        "America",
+        "U.S.A.",
+        "U.S."
+      ],
+      "cover": "data/flags/USA.png",
+      "outline": "data/shapes/USA.svg",
+      "capital": "Washington, D.C.",
+      "capitals": [
+        "Washington, D.C.",
+        "Washington",
+        "Washington DC",
+        "Washington D.C."
+      ],
+      "continent": "North America",
+      "region": "North America",
+      "stats": {
+        "population": 329484123,
+        "areaKm2": 9372610,
+        "latitude": 38,
+        "longitude": -97,
+        "currency": "USD",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "UZB",
+      "title": "Uzbekistan",
+      "aliases": [
+        "UZB",
+        "UZ",
+        "Republic of Uzbekistan",
+        "O‘zbekiston Respublikasi",
+        "Ўзбекистон Республикаси"
+      ],
+      "cover": "data/flags/UZB.png",
+      "outline": "data/shapes/UZB.svg",
+      "capital": "Tashkent",
+      "capitals": [
+        "Tashkent"
+      ],
+      "continent": "Asia",
+      "region": "Central Asia",
+      "stats": {
+        "population": 34232050,
+        "areaKm2": 447400,
+        "latitude": 41,
+        "longitude": 64,
+        "currency": "UZS",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "VAT",
+      "title": "Vatican City",
+      "aliases": [
+        "VAT",
+        "VA",
+        "Vatican City State",
+        "Holy See (Vatican City State)",
+        "Stato della Città del Vaticano",
+        "Holy See",
+        "Vatican"
+      ],
+      "cover": "data/flags/VAT.png",
+      "outline": "data/shapes/VAT.svg",
+      "capital": "Vatican City",
+      "capitals": [
+        "Vatican City",
+        "Vatican"
+      ],
+      "continent": "Europe",
+      "region": "Southern Europe",
+      "stats": {
+        "population": 451,
+        "areaKm2": 0.44,
+        "latitude": 41.9,
+        "longitude": 12.45,
+        "currency": "EUR",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "VCT",
+      "title": "Saint Vincent and the Grenadines",
+      "aliases": [
+        "VCT",
+        "VC",
+        "St Vincent and the Grenadines"
+      ],
+      "cover": "data/flags/VCT.png",
+      "outline": "data/shapes/VCT.svg",
+      "capital": "Kingstown",
+      "capitals": [
+        "Kingstown"
+      ],
+      "continent": "North America",
+      "region": "Caribbean",
+      "stats": {
+        "population": 110947,
+        "areaKm2": 389,
+        "latitude": 13.25,
+        "longitude": -61.2,
+        "currency": "XCD",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "VEN",
+      "title": "Venezuela",
+      "aliases": [
+        "VEN",
+        "VE",
+        "Bolivarian Republic of Venezuela",
+        "Venezuela, Bolivarian Republic of",
+        "República Bolivariana de Venezuela"
+      ],
+      "cover": "data/flags/VEN.png",
+      "outline": "data/shapes/VEN.svg",
+      "capital": "Caracas",
+      "capitals": [
+        "Caracas"
+      ],
+      "continent": "South America",
+      "region": "South America",
+      "stats": {
+        "population": 28435943,
+        "areaKm2": 916445,
+        "latitude": 8,
+        "longitude": -66,
+        "currency": "VES",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "VNM",
+      "title": "Vietnam",
+      "aliases": [
+        "VNM",
+        "VN",
+        "Socialist Republic of Vietnam",
+        "Cộng hòa Xã hội chủ nghĩa Việt Nam",
+        "Viet Nam"
+      ],
+      "cover": "data/flags/VNM.png",
+      "outline": "data/shapes/VNM.svg",
+      "capital": "Hanoi",
+      "capitals": [
+        "Hanoi"
+      ],
+      "continent": "Asia",
+      "region": "South-Eastern Asia",
+      "stats": {
+        "population": 97338583,
+        "areaKm2": 331212,
+        "latitude": 16.16666666,
+        "longitude": 107.83333333,
+        "currency": "VND",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "VUT",
+      "title": "Vanuatu",
+      "aliases": [
+        "VUT",
+        "VU",
+        "Republic of Vanuatu",
+        "Ripablik blong Vanuatu",
+        "République de Vanuatu"
+      ],
+      "cover": "data/flags/VUT.png",
+      "outline": "data/shapes/VUT.svg",
+      "capital": "Port Vila",
+      "capitals": [
+        "Port Vila"
+      ],
+      "continent": "Oceania",
+      "region": "Melanesia",
+      "stats": {
+        "population": 307150,
+        "areaKm2": 12189,
+        "latitude": -16,
+        "longitude": 167,
+        "currency": "VUV",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "WSM",
+      "title": "Samoa",
+      "aliases": [
+        "WSM",
+        "WS",
+        "Independent State of Samoa",
+        "Malo Saʻoloto Tutoʻatasi o Sāmoa"
+      ],
+      "cover": "data/flags/WSM.png",
+      "outline": "data/shapes/WSM.svg",
+      "capital": "Apia",
+      "capitals": [
+        "Apia"
+      ],
+      "continent": "Oceania",
+      "region": "Polynesia",
+      "stats": {
+        "population": 198410,
+        "areaKm2": 2842,
+        "latitude": -13.58333333,
+        "longitude": -172.33333333,
+        "currency": "WST",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Hard",
+        "shape": "Hard",
+        "capital": "Hard",
+        "geodle": "Mix",
+        "clues": "Hard"
+      }
+    },
+    {
+      "id": "YEM",
+      "title": "Yemen",
+      "aliases": [
+        "YEM",
+        "YE",
+        "Republic of Yemen",
+        "Yemeni Republic",
+        "al-Jumhūriyyah al-Yamaniyyah"
+      ],
+      "cover": "data/flags/YEM.png",
+      "outline": "data/shapes/YEM.svg",
+      "capital": "Sana'a",
+      "capitals": [
+        "Sana'a"
+      ],
+      "continent": "Asia",
+      "region": "Western Asia",
+      "stats": {
+        "population": 29825968,
+        "areaKm2": 527968,
+        "latitude": 15,
+        "longitude": 48,
+        "currency": "YER",
+        "drivingSide": "right"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "ZAF",
+      "title": "South Africa",
+      "aliases": [
+        "ZAF",
+        "ZA",
+        "Republic of South Africa",
+        "RSA",
+        "Suid-Afrika"
+      ],
+      "cover": "data/flags/ZAF.png",
+      "outline": "data/shapes/ZAF.svg",
+      "capital": "Pretoria",
+      "capitals": [
+        "Pretoria",
+        "Bloemfontein",
+        "Cape Town"
+      ],
+      "continent": "Africa",
+      "region": "Southern Africa",
+      "stats": {
+        "population": 59308690,
+        "areaKm2": 1221037,
+        "latitude": -29,
+        "longitude": 24,
+        "currency": "ZAR",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Easy",
+        "shape": "Easy",
+        "capital": "Easy",
+        "geodle": "Mix",
+        "clues": "Easy"
+      }
+    },
+    {
+      "id": "ZMB",
+      "title": "Zambia",
+      "aliases": [
+        "ZMB",
+        "ZM",
+        "Republic of Zambia"
+      ],
+      "cover": "data/flags/ZMB.png",
+      "outline": "data/shapes/ZMB.svg",
+      "capital": "Lusaka",
+      "capitals": [
+        "Lusaka"
+      ],
+      "continent": "Africa",
+      "region": "Eastern Africa",
+      "stats": {
+        "population": 18383956,
+        "areaKm2": 752612,
+        "latitude": -15,
+        "longitude": 30,
+        "currency": "ZMW",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    },
+    {
+      "id": "ZWE",
+      "title": "Zimbabwe",
+      "aliases": [
+        "ZWE",
+        "ZW",
+        "Republic of Zimbabwe"
+      ],
+      "cover": "data/flags/ZWE.png",
+      "outline": "data/shapes/ZWE.svg",
+      "capital": "Harare",
+      "capitals": [
+        "Harare"
+      ],
+      "continent": "Africa",
+      "region": "Southern Africa",
+      "stats": {
+        "population": 14862927,
+        "areaKm2": 390757,
+        "latitude": -20,
+        "longitude": 30,
+        "currency": "ZWG",
+        "drivingSide": "left"
+      },
+      "difficulty": {
+        "flag": "Medium",
+        "shape": "Medium",
+        "capital": "Medium",
+        "geodle": "Mix",
+        "clues": "Medium"
+      }
+    }
+  ]
+}

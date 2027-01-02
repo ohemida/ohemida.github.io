@@ -1,0 +1,641 @@
+.btn.danger {
+  background: #482837;
+  color: #f5a2b3;
+}
+.empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+}
+.category-card p {
+  font-size: 0.8rem;
+  color: #9694a9;
+}
+.empty {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1150px) {
+  .hero-actions .btn {
+    font-size: 0.74rem;
+    padding: 11px 13px;
+  }
+  .category-card p {
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .segmented button {
+    font-size: 0.7rem;
+    padding: 8px 11px;
+  }
+  .hero-actions .btn {
+    font-size: 0.77rem;
+    padding: 11px 15px;
+  }
+  .category-card p {
+    font-size: 0.74rem;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 360px) {
+  .segmented button {
+    padding: 8px 9px;
+  }
+}
+
+/* ==== Skin ==== */
+/* Black cinema skin with muted mauve interaction accents. */
+:root {
+  font-family: Poppins, Arial, sans-serif;
+  color-scheme: dark;
+}
+.mode-label {
+  color: #b4b4b4;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8rem;
+}
+.category-card h3 {
+  font-size: 1.1rem;
+}
+.dialog-head h2 {
+  font-size: 1.3rem;
+}
+.dialog-head button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #1f1f1f;
+  font-size: 1.5rem;
+}
+.media-error {
+  border: 1px solid #635369;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .segmented button {
+    padding: 10px 16px;
+  }
+}
+.segmented button.selected {
+  background: #29212f;
+  color: #d1bedb;
+  border-color: #62506f;
+}
+.media-error {
+  background: #211c22;
+  border-color: #62506f;
+  color: #d5c7db;
+}
+.community-intro p {
+  color: var(--muted);
+  max-width: 65ch;
+  line-height: 1.85;
+}
+.you-label {
+  font-size: 0.62rem;
+  color: #c9b1d5;
+  border: 1px solid #62506f;
+  border-radius: 5px;
+  padding: 3px 7px;
+  margin-left: 10px;
+}
+.daily-streak h2 {
+  font-size: 1.12rem;
+  letter-spacing: -0.025em;
+  margin-bottom: 9px;
+}
+.daily-streak p {
+  font-size: 0.75rem;
+  color: #aaa1af;
+  line-height: 1.8;
+  max-width: 48ch;
+}
+.daily-panel-actions .btn {
+  font-size: 0.76rem;
+  min-height: 42px;
+  padding: 10px 14px;
+}
+
+@media (max-width: 1150px) {
+  .daily-streak p {
+    max-width: 65ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .daily-streak h2 {
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+  .daily-streak p {
+    font-size: 0.69rem;
+  }
+}
+.friends-manage .panel {
+  padding: 22px;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+
+  .friends-manage .panel,
+  .friend-score-card {
+    padding: 16px;
+  }
+}
+.stats-chart-panel {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #101010;
+}
+
+@media (max-width: 640px) {
+  .stats-chart-panel {
+    padding: 18px 14px;
+  }
+}
+.account-message[hidden] {
+  display: none;
+}
+:root[data-theme]
+  :is(.panel,.game-panel,.category-card,.stats-current-round,.stats-metrics,.stats-chart-panel,.friend-score-card) {
+  background: var(--surface);
+  border-color: var(--line);
+}
+:root[data-theme] .btn:not(.ghost):not(.secondary):not(:disabled) {
+  background: var(--accent);
+  color: #080808;
+}
+:root[data-theme] .btn:not(.ghost):not(.secondary):not(:disabled):hover {
+  background: var(--accent-hover);
+}
+:root[data-theme] .segmented {
+  background: var(--surface);
+}
+:root[data-theme] :focus-visible {
+  outline-color: var(--accent-hover) !important;
+}
+.appearance-heading p {
+  color: var(--muted);
+  margin-top: 12px;
+  max-width: 600px;
+}
+.showcase-caption {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+.profile-showcase h2 {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.appearance-wallet > span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.appearance-wallet > strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.65rem;
+  color: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+.appearance-wallet p {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin: 12px 0 15px;
+  line-height: 1.75;
+}
+.appearance-tabs button {
+  padding: 12px 0 17px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.appearance-tabs button.selected {
+  color: var(--accent-soft);
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .appearance-wallet > p {
+    margin: 6px 0;
+  }
+  .appearance-tabs button {
+    font-size: 0.76rem;
+  }
+}
+.report-diagnostics {
+  margin: 22px 0;
+  font-size: 0.8rem;
+}
+.report-diagnostics summary {
+  cursor: pointer;
+  color: var(--accent-soft);
+}
+
+/* Avatar decorations live on the frame; the image follows its shape. */
+.geoloop-avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--avatar-size);
+  block-size: var(--avatar-size);
+  flex: none;
+  border-radius: 50%;
+  isolation: isolate;
+}
+.geoloop-avatar .avatar-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.geoloop-avatar::before,
+.geoloop-avatar::after {
+  pointer-events: none;
+}
+.category-grid .hub-game-card:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.hub-community h2 {
+  font-size: 1.2rem;
+}
+.hub-community p {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+/* Non-blocking privacy notice */
+.privacy-notice {
+  position: fixed;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--white) 94%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 40px #0009;
+}
+.privacy-notice p {
+  margin: 0;
+  color: var(--ink);
+}
+.privacy-notice-actions {
+  display: flex;
+  align-items: center;
+}
+.privacy-notice-actions a {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+
+  .privacy-notice-actions {
+    justify-content: space-between;
+  }
+}
+
+/* Player avatars (approved profile pictures or an initial) */
+.player-avatar {
+  --avatar-size: 34px;
+  background: var(--paper, #111217);
+  border: 1px solid var(--line, #2a2a2a);
+  color: var(--muted, #b9b9b9);
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Name colours and titles */
+.player-name-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.2;
+}
+.effect-sample {
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--accent-soft, #d0bdd8);
+  text-shadow: 0 0 18px var(--accent, #9b83a5);
+}
+
+/* Footer help links and the language list, which is also in the account settings */
+.language-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.language-choice select {
+  min-height: 36px;
+  padding: 4px 10px;
+  font: inherit;
+}
+
+/* Game heading actions: new loop / fresh round next to the rules button */
+.game-heading-actions {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.game-heading-actions .btn {
+  min-height: 40px;
+}
+
+@media (max-width: 720px) {
+
+  .game-heading-actions {
+    position: static;
+    justify-content: center;
+    margin-top: 12px;
+  }
+}
+.appearance-guest-banner strong {
+  display: block;
+  font-size: 0.92rem;
+}
+.appearance-guest-banner span {
+  display: block;
+  max-width: 56ch;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .game-heading-actions:has(> .btn:only-child) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+  }
+
+  /* Guests already see the sign-in banner, so the empty wallet can go. */
+  .appearance-wallet:has([data-action='register']) {
+    display: none;
+  }
+  .appearance-tabs button {
+    flex: none;
+    min-height: 44px;
+    font-size: 0.86rem;
+  }
+
+  .appearance-showcase:has(.appearance-wallet [data-action='register']) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+/* Mobile type floor: nothing a player needs to read goes below ~12px. */
+
+  .daily-day span,
+  .daily-day small {
+    font-size: 0.72rem;
+  }
+  .mode-label,
+  .card-top .badge,
+  .showcase-name .player-title,
+  .round-meta .difficulty,
+  .showcase-caption,
+  .notice span {
+    font-size: 0.75rem;
+  }
+  .stats-source-note,
+  .daily-panel p,
+  .daily-panel strong,
+  .card-bottom span,
+  .card-bottom strong,
+  .notice,
+  .round-meta {
+    font-size: 0.8rem;
+  }
+  .btn.small,
+  .segmented button {
+    font-size: 0.8rem;
+  }
+}
+
+/* =====================================================================
+   Game tile design system
+   Chunky, pressable tiles; colour carries meaning; fewer borders.
+   Built on the theme variables, so every theme keeps working.
+   ===================================================================== */
+:root {
+  --tile: color-mix(in srgb, var(--surface, #111) 90%, #fff 4%);
+  --tile-2: color-mix(in srgb, var(--surface-raised, #1b181e) 88%, #fff 6%);
+  --press: color-mix(in srgb, var(--accent, #9b83a5) 50%, #000);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --cat: var(--accent, #9b83a5);
+}
+[data-category='geodle'],
+[data-action='play:geodle'] {
+  --cat: #fbbf24;
+}
+
+/* Canvas: a soft accent glow instead of flat black (default backdrop only). */
+:root[data-background='none'] body::before {
+  background:
+    radial-gradient(1100px 620px at 8% -12%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+    radial-gradient(900px 520px at 105% 8%, color-mix(in srgb, #5aa9ff 10%, transparent), transparent 60%), var(--paper);
+}
+:root[data-theme] .btn:not(.ghost):not(.secondary):not(:disabled) {
+  box-shadow: 0 4px 0 var(--press);
+}
+:root[data-theme] .btn.ghost {
+  border-color: transparent;
+  background: var(--tile-2);
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.5);
+}
+:root[data-theme] .btn.ghost {
+  color: var(--ink);
+}
+:root[data-theme] .btn:not(:disabled):active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--press);
+}
+
+/* Surfaces: tiles instead of outlined boxes. */
+:root[data-theme]
+  :is(.panel,.game-panel,.category-card,.stats-current-round,.stats-metrics,.stats-chart-panel,.friend-score-card,.daily-panel,.answer-form,.frame-item,.profile-showcase,.notice,.milestone) {
+  border-color: transparent;
+  background: var(--tile);
+  border-radius: var(--radius);
+}
+.segmented button {
+  border-radius: 10px;
+  font-weight: 600;
+}
+:root[data-theme] .segmented .selected,
+:root[data-theme] .segmented button.selected {
+  background: var(--accent);
+  color: #0b0b0b;
+  box-shadow: 0 3px 0 var(--press);
+}
+
+/* Privacy notice: never wider than the screen. */
+.privacy-notice {
+  min-width: 0;
+}
+.privacy-notice-actions {
+  flex-wrap: wrap;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+
+  .privacy-notice-actions .btn {
+    margin-left: auto;
+  }
+}
+
+/* Privacy notice as a slim bar in the corner so it does not cover page content. */
+.privacy-notice {
+  left: 12px;
+  right: auto;
+  bottom: 12px;
+  transform: none;
+  width: auto;
+  max-width: min(640px, calc(100vw - 24px));
+  gap: 12px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.privacy-notice-actions {
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+
+  .privacy-notice {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    right: 12px;
+  }
+  .privacy-notice-actions {
+    margin-left: auto;
+  }
+}
+.account-settings h2 {
+  margin: 0 0 8px;
+}
+.challenge-card h2 {
+  font-size: 1.06rem;
+  margin: 0 0 3px;
+}
+.challenge-card-hardcore {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--accent) 14%, var(--tile, #151215)),
+    var(--tile, #151215) 60%
+  );
+}
+
+/* End-of-run overview (Duels, Hardcore, Packs) */
+.run-overview {
+  margin: 22px 0;
+}
+.run-overview h2 {
+  font-size: 1.2rem;
+  margin: 0 0 10px;
+}
+.run-overview-scroll {
+  overflow-x: auto;
+  border-radius: var(--radius, 16px);
+  background: var(--tile, #151215);
+}
+.run-overview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.run-overview-table th,
+.run-overview-table td {
+  text-align: start;
+  vertical-align: top;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line, #2c2530);
+}
+.run-overview-table thead th {
+  color: var(--muted, #aaa1af);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+.run-overview-table td strong {
+  display: block;
+}
+.run-overview-table .ov-given {
+  margin-top: 2px;
+  font-size: 0.85rem;
+}
+.run-overview-table tfoot th,
+.run-overview-table tfoot td {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+/* Compact information and actions across the hub and community pages. */
+.category-grid,
+.friend-score-list {
+  gap: 12px;
+}
+.friend-score-card,
+.account-settings,
+.run-overview-table :is(th, td) {
+  padding: 12px;
+}
+
+@media (max-width: 640px) {
+  .challenge-card-hardcore {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  /* :nth-child(n) lifts specificity above the desktop column widths (th:nth-child(1) { width: 17% }). */
+  .friend-score-card > *,
+  .run-overview-table {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.effect-sample img {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+/* Shop cards: buttons sit in one left-aligned row; a wrapped button starts at the left edge too. */
+.equipped-label + .btn {
+  margin-left: 0;
+}
+.friends-toolbar h2:has(.mode-title) { display: grid; }

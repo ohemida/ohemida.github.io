@@ -1,0 +1,99 @@
+[
+  {
+    "id": "2000s-classics",
+    "name": "2000s classics",
+    "description": "Cartoons released from 2000 to 2009.",
+    "filters": {
+      "yearMin": 2000,
+      "yearMax": 2009
+    },
+    "ranked": true
+  },
+  {
+    "id": "films",
+    "name": "Animated films",
+    "description": "Feature-length animated films.",
+    "filters": {
+      "sources": [
+        "Cinema"
+      ]
+    },
+    "ranked": true
+  },
+  {
+    "id": "cartoon-network",
+    "name": "Cartoon Network",
+    "description": "Cartoons that aired on Cartoon Network.",
+    "filters": {
+      "sources": [
+        "Cartoon Network"
+      ]
+    },
+    "ranked": true
+  },
+  {
+    "id": "comedy",
+    "name": "Comedy hour",
+    "description": "Cartoons in the comedy genre.",
+    "filters": {
+      "genres": [
+        "Comedy"
+      ]
+    },
+    "ranked": true
+  },
+  {
+    "id": "nickelodeon",
+    "name": "Nickelodeon",
+    "description": "Cartoons that aired on Nickelodeon.",
+    "filters": {
+      "sources": [
+        "Nickelodeon"
+      ]
+    },
+    "ranked": true
+  },
+  {
+    "id": "disney",
+    "name": "Disney channels",
+    "description": "Cartoons from Disney Channel, Disney XD, Disney Junior and Disney+.",
+    "filters": {
+      "sources": [
+        "Disney Channel",
+        "Disney XD",
+        "Disney Junior",
+        "Disney+"
+      ]
+    },
+    "ranked": true
+  },
+  {
+    "id": "90s",
+    "name": "90s kids",
+    "description": "Cartoons released from 1990 to 1999.",
+    "filters": {
+      "yearMin": 1990,
+      "yearMax": 1999
+    },
+    "ranked": true
+  },
+  {
+    "id": "2010s",
+    "name": "2010s",
+    "description": "Cartoons released from 2010 to 2019.",
+    "filters": {
+      "yearMin": 2010,
+      "yearMax": 2019
+    },
+    "ranked": true
+  },
+  {
+    "id": "golden-age",
+    "name": "Golden oldies",
+    "description": "Cartoons released before 1990.",
+    "filters": {
+      "yearMax": 1989
+    },
+    "ranked": true
+  }
+]

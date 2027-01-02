@@ -1,0 +1,228 @@
+/* The second shared part of GeoLoop's and PokeLoop's page styles: these rules must win over the Loop's own styles.css,
+   so the pages load this file right after it. */
+.btn.ghost {
+  background: transparent;
+  border-color: #2d2d2d;
+  color: #cccccc;
+  box-shadow: none;
+}
+.btn:disabled {
+  opacity: 1;
+  background: #191919;
+  border-color: #222222;
+  color: #7e6985;
+  box-shadow: none;
+}
+.badge {
+  background: #1e1e1e;
+  color: #c1c1c1;
+  border-radius: 6px;
+}
+.notice {
+  background: #171717;
+  color: #b3b3b3;
+}
+.difficulty {
+  font-size: 0.68rem;
+  padding: 5px 10px;
+  font-weight: 600;
+  background: #30332b;
+  color: #bed39f;
+}
+.btn {
+  background: #9b83a5;
+  color: #100d13;
+  box-shadow: none;
+}
+.btn.secondary {
+  background: #241d29;
+  border-color: #493b52;
+  color: #cbb9d4;
+}
+.category-grid .category-card p {
+  color: #aaa5af;
+}
+.account-form .field {
+  width: 100%;
+}
+.account-error {
+  color: #e1b2c0;
+  background: #2b1e26;
+  border: 1px solid #765260;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+.account-switch {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.text-button {
+  color: #c9b1d5;
+  padding: 6px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.streak-ring {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: 3px solid #766280;
+  background: #211827;
+  color: #c6a7d5;
+}
+.daily-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  background: #171419;
+  border: 1px solid #302a34;
+  border-radius: 9px;
+  padding: 12px 3px;
+  color: #82798b;
+  font-size: 0.61rem;
+}
+.reward-claimed {
+  font-size: 0.8rem;
+  color: #c8b7d2;
+}
+
+@media (max-width: 640px) {
+  .streak-ring {
+    width: 64px;
+    height: 64px;
+  }
+  .daily-day {
+    font-size: 0.54rem;
+    padding: 9px 1px;
+    gap: 5px;
+  }
+}
+.account-message {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.appearance-heading h1 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+.showcase-frame-name {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--accent-soft);
+  margin-top: 20px;
+}
+.appearance-avatar {
+  --avatar-size: 64px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  background: #242329;
+  color: #e4dce9;
+  border: 1px solid #544b5a;
+}
+.equipped-label {
+  color: var(--accent-soft);
+  font-size: 0.7rem;
+}
+.hub-game-card h3 {
+  font-size: 1.4rem;
+  letter-spacing: -0.04em;
+  color: #f2eef5;
+}
+.category-grid .hub-game-card p {
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #c7c0cb;
+  max-width: 270px;
+  margin: 8px 0 18px;
+}
+
+@media (max-width: 768px) {
+  .hub-game-card h3 {
+    font-size: 1.2rem;
+  }
+}
+.player-title {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-soft, #d0bdd8);
+  opacity: 0.9;
+}
+.footer-help-links a {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+
+/* Phones and small tablets. */
+
+  /* Readable mode switcher and round line. */
+  .toolbar .segmented button {
+    min-height: 42px;
+    font-size: 0.84rem;
+  }
+}
+/* Streak calendar and milestones as tiles. */
+.streak-ring {
+  border-width: 4px;
+}
+.challenge-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted, #aaa1af);
+  line-height: 1.6;
+}
+.page .page-subnav button {
+  padding: 8px 0 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.hub-support h2 {
+  font-size: 1.35rem;
+}
+.hub-support p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+/* Category loop: "More categories" below the five main ones, three per line. */
+.more-categories {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 14px;
+  color: var(--muted, #9a94a8);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Category strip: in the game view, directly under the mode tabs (moved out of the sticky header). */
+.game-cats {
+  margin: 0 0 16px;
+  padding: 0;
+  min-width: 0;
+}
+.game-cats nav {
+  min-width: 0;
+  max-width: 100%;
+}

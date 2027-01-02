@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /GeoLoop/admin.html
+Sitemap: https://dailyloops.net/GeoLoop/sitemap.xml

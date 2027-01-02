@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 236" fill="none">
+  <title>Find a location on a folded map</title>
+  <defs>
+    <path id="map" d="M66 70 144 47 217 70 294 47 309 182 218 207 141 182 50 207Z"/>
+    <clipPath id="paper"><use href="#map"/></clipPath>
+  </defs>
+  <use href="#map" y="9" stroke="#092621" stroke-width="8" stroke-linejoin="round"/>
+  <g clip-path="url(#paper)">
+    <path fill="#87d5ea" d="M0 0H360V236H0z"/>
+    <path fill="#7bdc90" d="m41 24 126 2 5 38-41 22 17 20-20 23-38-4-10 24-36 14zm251 30 32 19 18 105-108 50-27-43 29-19-22-29 34-18 25 7 11-27-22-23z"/>
+    <path d="m45 82 73 18-51 49m215-32 40 14m-55-39 40 9m-64 75 37-27 21 29" stroke="#deffb8" stroke-width="8"/>
+    <path fill="#17435b" opacity=".23" d="M144 47 217 70 218 207 141 182Z"/>
+    <path d="m75 181 29-24q14-12 30-7l37 12q14 6 35 1l55-11" stroke="#16424d" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/>
+  </g>
+  <use href="#map" stroke="#f4ffe4" stroke-width="8" stroke-linejoin="round"/>
+  <ellipse cx="176" cy="161" rx="27" ry="7" fill="#133b40" opacity=".5"/>
+  <path d="M176 160c-7-10-47-57-47-86a47 47 0 1 1 94 0c0 29-40 76-47 86Z" fill="#ff775d" stroke="#143637" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="176" cy="74" r="20" fill="#ffedac" stroke="#143637" stroke-width="7"/>
+</svg>

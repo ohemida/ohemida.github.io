@@ -1,0 +1,40 @@
+/* The friends and statistics pages of GeoLoop and PokeLoop, second part. */
+:is(#geo,#poke) .stats-metrics article strong,:is(#geo,#poke) .friend-daily-score strong {color:var(--dn-accent)}
+:is(#geo,#poke) .stats-series-option {background:var(--dn-bg)}
+:is(#geo,#poke) .friends-manage .field {flex:1 1 100%;min-width:0}
+:is(#geo,#poke) .friends-manage .field input {width:100%}
+:is(#geo,#poke) .geo-stats-latest {margin:24px 0}
+:is(#geo,#poke) .stats-metrics article {border:0;box-shadow:0 0 0 1px var(--dn-edge)}
+:is(#geo,#poke) .stats-metrics article>span {color:var(--dn-fg);font-size:14px;font-weight:600}
+:is(#geo,#poke) .stats-metrics small {font-size:12px;line-height:1.4}
+:is(#geo,#poke) .stats-metrics article strong {font-size:clamp(22px,3vw,38px)}
+:is(#geo,#poke) :is(.stats-filters select,.friends-date input) {background:var(--dn-bg);border-color:var(--dn-edge);color:var(--dn-fg);width:auto}
+:is(#geo,#poke) .friends-date input {max-width:100%;min-width:0}
+:is(#geo,#poke) .friends-manage form {display:grid;grid-template-columns:minmax(0,1fr)}
+:is(#geo,#poke) .friends-manage label {min-width:0}
+.geo-friend-tools {display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:18px}
+.geo-friend-tools a {font-weight:600}
+:is(#geo,#poke) .friends-date {margin-top:18px}
+:is(#geo,#poke) .friend-score-list {gap:14px;grid-template-columns:minmax(0,1fr)}
+:is(#geo,#poke) .friend-score-card {padding:clamp(14px,2vw,24px)}
+:is(#geo,#poke) .friend-score-card.is-you {border:2px solid var(--dn-accent)!important}
+:is(#geo,#poke) .friend-history>div {border-color:var(--dn-edge)}
+:is(#geo,#poke) :is(.friend-name-link,.friend-name,.friend-request-name,.friend-profile-head>div) {min-width:0;overflow-wrap:anywhere;white-space:normal}
+:is(#geo,#poke) .friend-profile-link {max-width:100%}
+:is(#geo,#poke) .friend-name-link {background:none;color:inherit;padding:0;cursor:pointer}
+:is(#geo,#poke) .friend-profile-link:has(:is(.geoloop-avatar,.pokeloop-avatar)) {flex:none}
+:is(#geo,#poke) .friend-infinity {flex-wrap:wrap;gap:8px}
+@media(max-width:850px) {
+  :is(#geo,#poke) .stats-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#geo,#poke) .stats-metrics article {padding:16px}
+}
+
+@media(max-width:480px) {
+  :is(#geo,#poke) .friend-score-heading {display:grid;grid-template-columns:auto auto minmax(0,1fr)}
+  :is(#geo,#poke) .friend-daily-score {grid-column:1/-1;display:flex;align-items:center;gap:8px}
+  :is(#geo,#poke) .friend-profile-stats {grid-template-columns:minmax(0,1fr)}
+  :is(#geo,#poke) .stats-empty {padding:26px 0}
+  :is(#geo,#poke) .stats-series-controls {grid-template-columns:minmax(0,1fr)}
+  :is(#geo,#poke) .geo-friend-tools .segmented {width:100%}
+  :is(#geo,#poke) .geo-friend-tools .segmented button {flex:1}
+}

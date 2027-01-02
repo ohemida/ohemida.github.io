@@ -1,0 +1,175 @@
+:root[data-design='next'][data-loop='geoloop']{--dn-body:'DN Rubik',system-ui,sans-serif;--dn-btn-shadow:3px 4px 0 #e0fff3;--dn-radius:16px;--dn-pill:10px;color-scheme:dark}
+.dn-frame .dn-bw{object-position:50% 46%}
+.geo-main{min-height:75vh}
+.geo-main .panel{border:1px solid var(--dn-edge);background:var(--dn-surface);border-radius:var(--dn-radius);padding:clamp(16px,3vw,34px)}
+.geo-narrow{max-width:880px;margin:12px auto}
+.geo-narrow>h1+*{margin-top:18px}
+.geo-narrow>h2{margin:28px 0 8px}
+.geo-narrow>h3{margin:16px 0 4px}
+.geo-narrow>p{margin:0 0 10px}
+.geo-game .capital-prompt,.geo-split h2{margin:0}
+.geo-actions,.geo-split,.geo-main form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.geo-split{justify-content:space-between}
+.geo-main form{align-items:flex-end;margin:24px 0 12px}
+.geo-main form label.geo-consent{display:flex;align-items:flex-start;flex-basis:100%;line-height:1.5}
+.geo-consent input{width:20px;height:20px;flex:none;margin:2px 0;accent-color:var(--dn-accent)}
+.geo-consent a{color:var(--dn-accent)}
+#geo-account{width:min(100%,520px)}
+#geo-account .dialog-head h2{margin:8px 0 0;font-size:clamp(20px,4vw,27px);overflow-wrap:anywhere}
+#geo-account .dialog-head button{flex:none;color:var(--dn-fg);background:var(--dn-bg)}
+#geo-account .account-form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#geo-account .field label{display:block;margin-bottom:6px;min-width:0}
+#geo-account .account-switch .text-button{color:var(--dn-accent)}
+#geo-account .account-error{margin:0}
+#geo-account .account-error[hidden]{display:none}
+#geo-account .geo-consent{min-width:0;font:400 15px/1.5 var(--dn-body)}
+#geo-account .account-switch:empty{display:none}
+.geo-main .community-intro h1{overflow-wrap:anywhere}
+@media(max-width:540px){
+  #geo-account{padding:18px}
+  #geo-account .dialog-head{top:-18px}
+  #geo-account .account-form{gap:12px}
+}
+.geo-main form label{flex:1;min-width:min(100%,240px);font-weight:600;display:grid;gap:8px}
+.geo-main input:not([type=checkbox]){background:var(--dn-bg);color:var(--ink);border:2px solid var(--dn-edge);border-radius:var(--dn-pill);padding:12px 14px;font:inherit;font-size:16px;min-height:50px;width:100%}
+.geo-main :is(button,input):focus-visible{outline:3px solid var(--dn-accent);outline-offset:3px}
+.geo-main a,.geo-game .capital-prompt span{color:var(--dn-accent)}
+.geo-card .card-bottom small{font-size:inherit}
+#categories{scroll-margin-top:94px}
+#geo .geo-card[data-category='shape'] .hub-card-art{object-fit:contain;filter:invert(1);padding:10px 0 42px}
+#geo .geo-card[data-category='clues'] .hub-card-art{object-fit:contain;padding:8px 0 44px}
+.geo-game .capital-prompt{text-align:center;padding:clamp(24px,5vw,60px) 0}
+.geo-game .game-panel{min-width:0}
+.geo-game .geo-image img{border-radius:var(--dn-pill)}
+.geo-toolbar .round-label{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.geo-main .game-cats nav{position:relative}
+#geo .page-subnav{mask-image:none;-webkit-mask-image:none}
+#geo .geo-shop-profile .player-name-wrap{min-width:0;overflow-wrap:anywhere}
+@media(max-width:850px){
+  #geo .game-cats .geo-category-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;gap:clamp(3px,1vw,8px)}
+  html:lang(de) #geo .game-cats .geo-category-tabs:has([data-action='play:clues']){grid-template-columns:1fr 1fr 1.4fr 1fr 1.2fr}
+  #geo .game-cats .geo-category-tabs button{position:relative;flex-direction:column;justify-content:center;gap:4px;padding:8px 0;font-size:clamp(11px,3vw,14px)}
+  /* No room for the whole line: the points alone. */
+  #geo .game-cats .geo-category-tabs small{font-size:0;text-align:center}
+  #geo .game-cats .geo-category-tabs small::before{content:attr(data-points);font-size:11px}
+  #geo .game-cats .nav-check{position:absolute;top:2px;right:3px;color:var(--dn-accent);font-size:11px}
+  #geo .game-cats .nav-icon svg{width:18px;height:18px}
+}
+/* The answer box of all Loops: a panel of its own, the matches as a list that opens under the field. */
+#geo .answer-form{display:block;max-width:720px;margin:22px auto 0;padding:22px;background:var(--dn-bg);border:1px solid var(--dn-edge);border-radius:var(--dn-radius)}
+.answer-form .form-line{display:flex;align-items:flex-end;gap:12px}
+.answer-form .field{position:relative;flex:1;min-width:0}
+#geo .answer-form .field label{display:block;min-width:0;margin-bottom:9px;font-size:14px}
+.answer-form .form-line .btn{min-height:50px}
+#geo .answer-form #geo-guess{background:var(--dn-surface)}
+.answer-form .form-actions{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:14px;color:var(--dn-muted);font-size:14px}
+#geo-suggestions{position:absolute;inset:calc(100% + 6px) 0 auto;z-index:20;max-height:300px;overflow:auto;overscroll-behavior-y:contain;margin:0;padding:5px;list-style:none;background:var(--dn-surface);border:2px solid var(--dn-accent);border-radius:var(--dn-pill);box-shadow:0 16px 32px #0008}
+#geo-suggestions li{display:flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px;overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation}
+#geo-suggestions li:is(:hover,[aria-selected=true]){background:var(--dn-accent);color:var(--dn-accent-fg)}
+@media(max-width:700px){
+  #geo .answer-form{padding:16px}
+  .answer-form .form-line{flex-direction:column;align-items:stretch}
+  #geo .answer-form .form-line .btn{width:100%}
+}
+.geo-clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.geo-clues div{padding:clamp(12px,2vw,20px);background:var(--dn-bg);border-radius:var(--dn-pill)}
+.geo-clues dt{color:var(--dn-accent)}
+.geo-clues dd{margin:6px 0 0;font:700 clamp(17px,2.4vw,25px)/1.2 var(--dn-body);overflow-wrap:anywhere}
+.geo-image{scroll-margin:90px 0 20px;display:grid;place-items:center;max-width:100%;margin:auto}
+.geo-image img{width:100%;height:clamp(190px,32vh,370px);object-fit:contain}
+.geo-image.shape img{filter:invert(1)}
+.geo-history article{padding:14px;border:1px solid var(--dn-edge);border-radius:var(--dn-pill);background:var(--dn-bg);margin-top:16px}
+.geo-history .geo-actions{margin-top:10px}
+.geo-main p{line-height:1.55}
+.chip{display:inline-block;font-size:14px;border-radius:6px;border:1px solid var(--dn-edge);background:var(--dn-surface);padding:5px 9px}
+.chip.hit{background:#a2f6cc;color:#063e31}
+#geo[aria-busy=true] main{cursor:progress;pointer-events:none}
+#notice:not(:empty){position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--dn-accent);color:var(--dn-accent-fg);padding:14px 20px;z-index:100;border-radius:12px;font-weight:bold;width:max-content;max-width:90vw}
+@media(max-width:540px){.geo-clues{gap:8px}}
+@media(max-width:400px){
+  .geo-clues{grid-template-columns:1fr}
+  .geo-clues div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 10px}
+  .geo-clues dd{margin:0;text-align:right;font-size:16px}
+}
+.geo-available{font-weight:600;color:var(--dn-accent);font-size:14px}
+.geo-question-hints .extra-hints button:disabled:not(.is-used){opacity:.7}
+@media(max-width:740px){
+  .geo-game .game-heading-actions .btn{min-width:36px;min-height:36px;padding:4px 10px!important}
+  .geo-game .game-heading:has(.game-heading-actions>.btn:only-child){padding-inline:44px}
+}
+@media(max-width:650px){
+  #geo .dn-hero h1{font-size:clamp(32px,10.2vw,40px)!important}
+  .geo-main form label{flex-basis:100%}
+  .geo-main form .btn{font-size:15px!important;flex:auto}
+  .geo-game .game-heading h1{font-size:clamp(23px,6.8vw,32px)!important}
+  .geo-toolbar .round-label{font-size:12px;gap:6px 12px}
+  .geo-game .round-meta{margin-top:8px!important}
+}
+
+/* One compact control keeps every loop within reach without a scrolling tab bar. */
+.dn-cats.game-cats nav.loop-chooser {
+  display:grid; grid-template-columns:42px minmax(0,1fr) 42px; gap:7px; width:min(100%,358px);
+  margin-inline:auto; overflow:visible; align-items:stretch;
+}
+.dn-cats .loop-chooser .loop-jump,.loop-choice {
+  display:flex; align-items:center; justify-content:center; border-radius:var(--dn-pill);
+  background:var(--dn-surface); color:var(--dn-fg); min-height:42px; padding:0;
+  border:1px solid var(--dn-edge); cursor:pointer;
+}
+.loop-choice {
+  position:relative; gap:8px; padding-inline:10px; font:700 14px var(--dn-body);
+  border-color:var(--dn-accent); min-width:0; margin:0;
+}
+.loop-choice .nav-icon,.loop-choice>svg {flex:none;color:var(--dn-accent)}
+.loop-current {flex:1; white-space:nowrap; text-overflow:ellipsis; overflow:hidden}
+.loop-choice small {display:block; margin-top:0; font-size:12px; color:var(--dn-muted); font-weight:500; white-space:nowrap}
+.loop-choice #loop-picker {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.loop-choice:focus-within,.dn-cats .loop-chooser .loop-jump:focus-visible {outline:2px solid var(--dn-accent);outline-offset:2px}
+.dn-cats .loop-chooser .loop-jump:hover,.loop-choice:hover {border-color:var(--dn-accent);color:var(--dn-accent)}
+#geo .you-label{color:var(--dn-accent);border-color:var(--dn-accent)}
+@media(max-width:1240px){#geo .footer{padding-inline:28px}}
+@media(max-width:740px){#geo .footer{padding-inline:0}}
+#challenge-timer{padding:8px 14px;background:var(--dn-accent);color:var(--dn-accent-fg);border-radius:var(--dn-pill);font:400 20px/1.2 var(--dn-disp);font-variant-numeric:tabular-nums}
+.geo-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 18px;color:var(--dn-muted);font-size:14px}
+.geo-main #search{margin-top:14px}
+#rules{width:min(560px,calc(100vw - 28px));padding:26px;line-height:1.6}
+#rules h2{margin:0}
+#rules p{margin:14px 0 0}
+#geo .run-overview-table :is(th,td){overflow-wrap:break-word}
+@media(max-width:360px){.geo-game .game-heading h1{font-size:19px!important}}
+.your-result{margin-top:26px}
+.your-result h2{margin:0 0 12px;font-size:21px}
+.your-result ol{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.your-result li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:12px 14px;border:1px solid var(--dn-edge);border-radius:var(--dn-pill);background:var(--dn-bg);overflow-wrap:anywhere}
+.your-result li small{display:block;color:var(--dn-muted);font-size:14px}
+.daily-compare{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:12px 0 0;color:var(--dn-muted)}
+.your-result li .daily-compare{grid-column:1/-1;margin:0;font-size:14px}
+.dn-daily>.daily-compare{margin:0 0 16px}
+.daily-meter{flex:0 1 140px;height:7px;overflow:hidden;border-radius:9px;background:color-mix(in srgb,var(--dn-fg) 16%,transparent)}
+.daily-meter i{display:block;height:100%;background:var(--dn-accent)}
+/* Same places as in AniLoop, GameLoop and ToonLoop */
+#geo .archive-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+#geo .archive-card{min-height:163px;padding:16px}
+.loop-chevron{flex:none}
+.geo-track{max-width:720px;margin:0 auto 22px;text-align:center}
+.geo-track ol{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+.geo-track li{height:14px;border-radius:5px;background:color-mix(in srgb,var(--dn-fg) 14%,var(--dn-surface))}
+.geo-track li.is-free{background:color-mix(in srgb,var(--dn-ok) 30%,var(--dn-surface))}
+.geo-track li.is-used{background:var(--dn-muted)}
+.geo-track li.is-hit{background:var(--dn-accent)}
+.geo-track li.is-current{background:var(--dn-fg);box-shadow:0 0 0 3px color-mix(in srgb,var(--dn-accent) 45%,transparent)}
+.geo-track p,.geo-empty{margin:12px 0 0;color:var(--dn-muted);font-size:14px;text-align:center}
+.geo-empty{max-width:46ch;margin:26px auto 8px}
+#geo .geo-game .geo-key{margin:22px 0 0}
+/* The answer once it is known */
+.result{max-width:720px;margin:23px auto;padding:24px;background:color-mix(in srgb,var(--dn-ok) 14%,var(--dn-surface));border:3px solid var(--dn-ok);border-radius:var(--dn-radius)}
+.result.wrong{background:color-mix(in srgb,var(--dn-bad) 12%,var(--dn-surface));border-color:var(--dn-bad)}
+.result>strong,.result-score{color:var(--dn-ok)}
+.result.wrong>strong,.result.wrong .result-score{color:var(--dn-bad)}
+.result>strong::before{content:'✓ '}
+.result.wrong>strong::before{content:'✕ '}
+.result-score{margin:4px 0;font-size:28px;font-weight:600}
+.result p{margin:0;line-height:1.8}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+#geo .archive-intro{max-width:none;margin-bottom:22px}
+#geo .archive-intro p{max-width:none}

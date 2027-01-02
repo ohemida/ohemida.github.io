@@ -1,0 +1,239 @@
+/* Keep the shared Shop layout and use GeoLoop's palette. */
+.geo-shop .appearance-heading { margin-top: 20px; }
+.geo-shop .appearance-heading h1 { margin: 8px 0; }
+.geo-shop .appearance-showcase { padding: 14px; border-radius: var(--dn-radius); top: 96px; }
+.geo-shop .appearance-wallet { padding: 16px 8px; border: 0; }
+.geo-shop :is(.appearance-wallet strong,.showcase-frame-name,.appearance-tabs button.selected) { color: var(--dn-accent); }
+.geo-shop .appearance-tabs { padding: 0; mask-image: none; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 18px; }
+.geo-shop .appearance-tabs button { font: 700 15px var(--dn-body); padding: 12px 0; }
+.geo-shop .appearance-tabs button.selected { border-color: var(--dn-accent); }
+.geo-shop .frame-item-actions .btn { font-size: 12px !important; padding: 8px 10px; min-height: 36px; }
+.geo-shop .frame-item-actions .btn:disabled { opacity: .6; cursor: not-allowed; }
+.geo-shop .appearance-section { margin-top: 26px; }
+.geo-shop .appearance-section h2 { margin: 0 0 6px; font-size: 24px; }
+.geo-shop .appearance-section .subtle { margin: 0; font-size: 15px; }
+.geo-shop .appearance-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 18px; }
+.geo-shop .appearance-section-head > :first-child { flex: 1 1 260px; }
+.geo-shop .showcase-action { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.geo-shop .appearance-section .segmented { width: fit-content; margin: 0; }
+.geo-shop .frame-collection { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,190px),1fr)); gap: 12px; }
+[data-loop] body .geo-shop .frame-item { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--dn-edge); background: var(--dn-surface); }
+/* shop-ui.js fills the cards in over the first frames; until then they only keep their place. */
+.geo-shop .is-waiting { content-visibility: hidden; contain-intrinsic-block-size: 290px; }
+.geo-shop .theme-tile.is-waiting { contain-intrinsic-block-size: 175px; }
+.geo-shop .profile-showcase.is-waiting { contain-intrinsic-block-size: 285px; }
+@media(hover:hover){
+  .geo-shop .frame-item { transition: transform .18s var(--ease-out); }
+}
+[data-loop] body .geo-shop .frame-item.is-previewed { border-color: var(--dn-accent); }
+.geo-shop .frame-visual { display: grid; grid-template-rows: 1fr auto; place-items: center; gap: 18px; width: 100%; min-height: 146px; padding: 28px 16px 12px; border: 0; color: inherit; background: radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--dn-accent) 8%,var(--dn-bg)),var(--dn-bg)); overflow-wrap: anywhere; }
+.geo-shop .frame-visual > span { max-width: 100%; }
+.geo-shop .frame-visual > .player-name { font: 700 22px var(--dn-body); }
+.geo-shop .frame-item-copy { display: flex; flex: 1; flex-direction: column; padding: 12px; }
+.geo-shop .frame-item h3 { font-size: 15px; }
+.geo-shop .frame-item p { margin-top: 7px; }
+.geo-shop .frame-item p, .geo-shop .frame-state, .geo-shop .appearance-wallet p { font-size: 14px; color: var(--dn-muted); }
+.geo-shop .frame-item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; }
+.geo-shop .showcase-caption { display: inline-block; padding: 4px 10px; border-radius: 4px; }
+.geo-shop .has-banner .showcase-caption { color: var(--dn-fg); background: color-mix(in srgb,var(--ground) 75%,transparent); }
+.geo-shop .geo-spend { width: 100%; font-size: 14px; }
+.geo-shop .player-title, .geo-shop-profile .player-title { margin-top: 4px; font-size: 12px; }
+.geo-shop-profile { display: inline-flex; margin-block: 5px; gap: 16px; align-items: center; padding: 12px 16px; max-width: 100%; border-radius: 12px; }
+/* Room beside the name for the banner's scene. */
+.geo-shop-profile.has-banner { padding-right: 110px; }
+.geo-shop-profile .geo-small { --avatar-size: 36px; font-size: 14px; }
+.geo-shop-profile .geo-own { --avatar-size: 64px; margin: 14px 8px 14px 12px; font-size: 20px; }
+.geo-shop-profile .player-name { max-width: 100%; }
+
+/* Streak freeze and the Daily rewards page. */
+.freeze-offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--dn-edge); }
+.geo-shop .freeze-offer h2 { margin: 0 0 8px; }
+.freeze-offer p { margin: 0; }
+.freeze-offer > :last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.geo-shop .freeze-offer .subtle { margin: 0; }
+.reward-milestones { margin: 32px 0; }
+.reward-milestones h2 { margin: 0; font-size: clamp(20px,3vw,28px); }
+.milestone-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.milestone { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--dn-edge); border-radius: var(--dn-pill); background: var(--dn-surface); }
+.milestone strong { font: 400 22px var(--dn-disp); }
+.milestone h3 { margin: 0; font-size: 15px; }
+.milestone small { color: var(--dn-muted); font-size: 14px; }
+.milestone.earned { border-color: var(--dn-accent); }
+.milestone.earned strong { color: var(--dn-accent); }
+@media(max-width:640px){
+  .milestone-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .milestone { padding: 14px 12px; }
+}
+
+:is(.geo-shop,.geo-shop-profile,.dn-account) .geoloop-avatar {
+  font-family: var(--dn-disp);
+  color: var(--dn-fg);
+  background: linear-gradient(140deg,color-mix(in srgb,var(--dn-accent) 26%,var(--dn-bg)),var(--dn-bg));
+  border: 1px solid color-mix(in srgb,var(--dn-accent) 50%,var(--dn-bg));
+}
+
+/* Frames: a ring around the picture. Where a frame is shown large, avatar.js adds three parts that move on or
+   around it: --p is a part's drawing, --at its left, top and size in % of the ring, --m its motion. Lists show
+   the bare ring. Only transform and opacity change, and reduced motion (styles.css) stops everything. */
+.geoloop-avatar[class*='frame-geo-']::before, .frame-parts { position: absolute; inset: -25%; z-index: 1; pointer-events: none; }
+.geoloop-avatar[class*='frame-geo-']::before { content: ''; background: var(--frame) center/contain no-repeat; }
+.geoloop-avatar.is-moving::before { animation: var(--ring-motion,none); }
+.frame-parts i { --x: 0%; --y: 0%; --size: 100%; position: absolute; left: var(--x); top: var(--y); width: var(--size); height: var(--size); background: var(--p) center/contain no-repeat; animation: var(--m); }
+
+.frame-geo-rope { --frame: url('cosmetics/frame-geo-rope.svg'); --ring-motion: geo-sway 3.5s ease-in-out infinite alternate; }
+.frame-geo-rope i { --p: url('cosmetics/p-gull.svg'); --x: -4%; --y: 8%; --size: 27%; --m: geo-bob 2.4s ease-in-out infinite alternate; }
+.frame-geo-rope i:nth-child(2) { --x: 80%; --y: 0%; --size: 20%; --m: geo-bob 1.9s -1s ease-in-out infinite alternate; }
+.frame-geo-rope i:nth-child(3) { background: url('cosmetics/p-wave.svg') 0 0/50% 100% repeat-x; --x: 24%; --y: 88%; --size: 52%; height: 13%; border-radius: 0 0 50% 50%; --m: geo-drift 3s ease-in-out infinite alternate; }
+
+.frame-geo-degrees { --frame: url('cosmetics/frame-geo-degrees.svg'); --ring-motion: geo-turn 30s linear infinite; }
+.frame-geo-degrees i { --p: url('cosmetics/p-pin.svg'); --x: 74%; --y: 0%; --size: 24%; --m: geo-drop 4.5s ease-out infinite; }
+.frame-geo-degrees i:nth-child(2) { --x: 2%; --y: 16%; animation-delay: -3s; }
+.frame-geo-degrees i:nth-child(3) { --x: 60%; --y: 66%; animation-delay: -1.5s; }
+
+.frame-geo-airmail { --frame: url('cosmetics/frame-geo-airmail.svg'); }
+.frame-geo-airmail i { --p: url('cosmetics/p-stamp-palm.svg'); --x: 70%; --y: 60%; --size: 30%; --m: geo-stamp 6s ease-out infinite; }
+.frame-geo-airmail i:nth-child(2) { --p: url('cosmetics/p-stamp-peak.svg'); --x: 0%; --y: 4%; animation-delay: -4s; }
+.frame-geo-airmail i:nth-child(3) { --p: url('cosmetics/p-stamp-tower.svg'); --x: 2%; --y: 66%; animation-delay: -2s; }
+
+.frame-geo-peaks { --frame: url('cosmetics/frame-geo-peaks.svg'); }
+.frame-geo-peaks i { --p: url('cosmetics/p-cloud.svg'); --x: -4%; --y: 18%; --size: 32%; --m: geo-drift 5s ease-in-out infinite alternate; }
+.frame-geo-peaks i:nth-child(2) { --x: 72%; --y: 36%; --size: 26%; --m: geo-drift 4s -2s ease-in-out infinite alternate-reverse; }
+.frame-geo-peaks i:nth-child(3) { --p: url('cosmetics/p-flakes.svg'); --x: 68%; --y: 0%; --size: 30%; --m: geo-fall 6s linear infinite; }
+
+.frame-geo-jungle { --frame: url('cosmetics/frame-geo-jungle.svg'); --ring-motion: geo-sway 5s ease-in-out infinite alternate; }
+.frame-geo-jungle i { --p: url('cosmetics/p-leaf.svg'); --x: 0%; --y: 2%; --size: 20%; --m: geo-fall 5s linear infinite; }
+.frame-geo-jungle i:nth-child(2) { --p: url('cosmetics/p-leaf-lime.svg'); --x: 78%; --y: 6%; animation-delay: -1.7s; }
+.frame-geo-jungle i:nth-child(3) { --p: url('cosmetics/p-leaf-lime.svg'); --x: 10%; --y: -4%; --size: 16%; animation-delay: -3.4s; }
+
+.frame-geo-compass { --frame: url('cosmetics/frame-geo-compass.svg'); }
+.frame-geo-compass i { --p: url('cosmetics/frame-geo-compass-needle.svg'); --m: geo-needle 7s ease-in-out infinite; }
+.frame-geo-compass i:nth-child(n+2) { --p: url('cosmetics/p-spark.svg'); --x: 80%; --y: 8%; --size: 20%; --m: geo-twinkle 1.8s ease-in-out infinite alternate; }
+.frame-geo-compass i:nth-child(3) { --x: 4%; --y: 72%; --size: 16%; animation-delay: -1s; }
+
+.frame-geo-flight { --frame: url('cosmetics/frame-geo-flight.svg'); }
+.frame-geo-flight i { --p: url('cosmetics/frame-geo-flight-orbit.svg'); --m: geo-turn 7s linear infinite; }
+.frame-geo-flight i:nth-child(2) { rotate: 180deg; }
+.frame-geo-flight i:nth-child(3) { --p: url('cosmetics/p-cloud.svg'); --x: 70%; --y: 64%; --size: 24%; --m: geo-drift 3.5s ease-in-out infinite alternate; }
+
+/* The sea is cut off at the picture's edge, so the waves stay behind the brass. */
+.frame-geo-porthole { --frame: url('cosmetics/frame-geo-porthole.svg'); }
+.frame-geo-porthole .frame-parts { inset: 0; overflow: hidden; border-radius: 50%; z-index: 0; }
+.frame-geo-porthole i { background: url('cosmetics/p-wave-deep.svg') 0 0/50% 100% repeat-x; --x: 0%; --y: 62%; width: 200%; height: 42%; clip-path: inset(2% 0 0); --m: geo-sea 5s linear infinite reverse; }
+.frame-geo-porthole i:nth-child(2) { background-image: url('cosmetics/p-wave.svg'); --y: 71%; --m: geo-sea 3.2s linear infinite; }
+.frame-geo-porthole i:nth-child(3) { background: url('cosmetics/p-bubbles.svg') center/contain no-repeat; --x: 12%; --y: 72%; width: 24%; height: 24%; --m: geo-rise 4s ease-in infinite; }
+
+.frame-geo-aurora { --frame: url('cosmetics/frame-geo-aurora.svg'); }
+.frame-geo-aurora i { --p: url('cosmetics/frame-geo-aurora-glow.svg'); --m: geo-glow 3.5s ease-in-out infinite alternate; }
+.frame-geo-aurora i:nth-child(n+2) { --p: url('cosmetics/p-spark.svg'); --x: 82%; --y: 10%; --size: 18%; --m: geo-twinkle 1.6s ease-in-out infinite alternate; }
+.frame-geo-aurora i:nth-child(3) { --x: 6%; --y: 4%; --size: 14%; animation-delay: -.9s; }
+
+.frame-geo-meridian { --frame: url('cosmetics/frame-geo-meridian.svg'); }
+/* The turning continents lie between the brass rims, exactly over the still ones that lists show. */
+.frame-geo-meridian i { --p: url('cosmetics/frame-geo-meridian-land.svg'); --m: geo-turn 40s linear infinite; }
+.frame-geo-meridian i:nth-child(2) { --p: url('cosmetics/frame-geo-meridian-orbit.svg'); --m: geo-turn 12s linear infinite; }
+.frame-geo-meridian i:nth-child(3) { --p: url('cosmetics/p-spark.svg'); --x: 3%; --y: 6%; --size: 17%; --m: geo-twinkle 1.8s ease-in-out infinite alternate; }
+
+@keyframes geo-turn { to { transform: rotate(1turn); } }
+@keyframes geo-sway { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes geo-bob { from { transform: translateY(-14%) rotate(-7deg); } to { transform: translateY(18%) rotate(7deg); } }
+@keyframes geo-drift { from { transform: translateX(-18%); } to { transform: translateX(18%); } }
+@keyframes geo-drop {
+  0% { transform: translateY(-70%); opacity: 0; }
+  10% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
+  16% { transform: translateY(-18%); }
+  22%, 80% { transform: none; opacity: 1; }
+  92%, 100% { transform: scale(.6); opacity: 0; }
+}
+@keyframes geo-stamp {
+  0% { transform: scale(1.9) rotate(-24deg); opacity: 0; }
+  7% { transform: scale(.94) rotate(-10deg); opacity: 1; }
+  11%, 70% { transform: rotate(-10deg); opacity: 1; }
+  82%, 100% { transform: rotate(-10deg) scale(.8); opacity: 0; }
+}
+@keyframes geo-fall {
+  0% { transform: translate(0,-20%) rotate(-30deg); opacity: 0; }
+  12% { opacity: 1; }
+  35% { transform: translate(35%,90%) rotate(35deg); }
+  65% { transform: translate(-25%,210%) rotate(-25deg); }
+  88% { opacity: 1; }
+  100% { transform: translate(15%,330%) rotate(30deg); opacity: 0; }
+}
+@keyframes geo-rise { 0% { transform: translateY(40%) scale(.6); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-190%); opacity: 0; } }
+@keyframes geo-needle {
+  0%, 74%, 100% { transform: none; }
+  8% { transform: rotate(46deg); }
+  22% { transform: rotate(-32deg); }
+  36% { transform: rotate(20deg); }
+  49% { transform: rotate(-11deg); }
+  61% { transform: rotate(5deg); }
+}
+@keyframes geo-twinkle { from { transform: scale(.35) rotate(-30deg); opacity: .2; } to { transform: scale(1.1); opacity: 1; } }
+@keyframes geo-glow { from { transform: rotate(-9deg); opacity: .1; } to { transform: rotate(9deg); opacity: .9; } }
+@keyframes geo-sea { to { transform: translateX(-50%); } }
+/* The drawing is wider than the picture: keep it off neighbouring buttons and names. */
+.dn-account [class*='frame-geo-'] { margin-inline: 11px; }
+.player-avatar[class*='frame-geo-'] { margin-right: calc(var(--avatar-size)*.2); }
+
+/* Name colours: the text is a window onto the colour, so other text colour rules cannot hide it. */
+.player-name[class*='geo-name-'] {
+  background: var(--name-colour);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.geo-name-mint { --name-colour: linear-gradient(#66f0bd,#66f0bd); }
+.geo-name-sand { --name-colour: linear-gradient(#fff0c9,#e2bd74); }
+.geo-name-glacier { --name-colour: linear-gradient(#f0fbff 15%,#74c4f5); }
+.geo-name-coral { --name-colour: linear-gradient(#ffd0a3,#ff9fa3); }
+.geo-name-lagoon { --name-colour: linear-gradient(90deg,#8df5d0,#74cffa); }
+.geo-name-sunrise { --name-colour: linear-gradient(90deg,#ffe07a,#ffad7a,#ffa6c4); }
+.geo-name-brass { --name-colour: linear-gradient(100deg,#efc475,#fff3c4 35%,#ecbd68 65%,#ffeaa8); }
+.geo-name-aurora { --name-colour: linear-gradient(90deg,#6bf5b5,#86c8ff 30%,#d6b4ff 60%,#ffb0e2); }
+
+/* The two dearest colours shimmer slowly where a name is shown large. */
+:is(.geo-shop,.friend-profile) .player-name:is(.geo-name-brass,.geo-name-aurora) { background-size: 200% 100%; animation: geo-shimmer 5s ease-in-out infinite alternate; }
+@keyframes geo-shimmer { to { background-position: 100% 0; } }
+
+/* Banners: text sits on the dark side of the shade, the scene stays visible on the other. */
+.has-banner { --ground: color-mix(in srgb,var(--dn-bg) 75%,#000); }
+[data-loop] body .has-banner[class*='geo-banner-'] {
+  background: var(--shade,linear-gradient(90deg,color-mix(in srgb,var(--ground) 95%,transparent) 35%,color-mix(in srgb,var(--ground) 75%,transparent) 65%,transparent)),
+    var(--scene) center/cover var(--ground) !important;
+}
+/* Friend cards have the name on the left and the score on the right. */
+.friend-score-card.has-banner { --shade: linear-gradient(90deg,color-mix(in srgb,var(--ground) 94%,transparent) 30%,color-mix(in srgb,var(--ground) 45%,transparent) 58%,color-mix(in srgb,var(--ground) 55%,transparent) 72%,color-mix(in srgb,var(--ground) 90%,transparent)); }
+.banner-sample.has-banner { --shade: linear-gradient(color-mix(in srgb,var(--ground) 10%,transparent),color-mix(in srgb,var(--ground) 45%,transparent)); }
+/* Tall cards show the whole scene as a header that fades into the card. */
+:is(.profile-showcase,.friend-profile).has-banner { --shade: linear-gradient(transparent 60px,var(--ground) 140px); }
+[data-loop] body .friend-profile.has-banner[class*='geo-banner-'] { background: var(--shade), var(--scene) top/max(100%,350px) auto no-repeat var(--ground) !important; }
+.friend-profile.has-banner { padding-top: 90px; }
+/* In the shop the scene drifts slowly. It is wider than its card, on a layer of its own. */
+[data-loop] body .geo-shop :is(.banner-sample,.profile-showcase).has-banner { position: relative; isolation: isolate; overflow: hidden; background: var(--ground) !important; }
+.geo-shop :is(.banner-sample,.profile-showcase).has-banner::before { content: ''; position: absolute; inset: 0 -10%; z-index: -1; background: var(--shade), var(--scene) center/cover; animation: geo-scene 9s ease-in-out infinite alternate; }
+.geo-shop .profile-showcase.has-banner::before { background: var(--shade), var(--scene) top/max(100%,350px) auto no-repeat; }
+@keyframes geo-scene { from { transform: translateX(-7.5%); } to { transform: translateX(7.5%); } }
+.geo-banner-contours { --scene: url('cosmetics/geo-banner-contours.svg'); }
+.geo-banner-dunes { --scene: url('cosmetics/geo-banner-dunes.svg'); }
+.geo-banner-chart { --scene: url('cosmetics/geo-banner-chart.svg'); }
+.geo-banner-pass { --scene: url('cosmetics/geo-banner-pass.svg'); }
+.geo-banner-harbour { --scene: url('cosmetics/geo-banner-harbour.svg'); }
+.geo-banner-aurora { --scene: url('cosmetics/geo-banner-aurora.svg'); }
+.geo-shop .banner-sample { display: grid; place-items: center; font-weight: 700; width: 100%; height: 96px; border: 0; border-radius: 6px; text-shadow: 0 1px 4px #000; }
+
+/* Celebrations: cosmetics.js moves the pictures with transform and opacity only. */
+.effect-sample { display: flex; gap: 10px; height: 76px; align-items: center; justify-content: center; }
+.effect-sample img { width: 48px; height: 48px; animation: geo-bob 2.2s ease-in-out infinite alternate; }
+.effect-sample img:nth-child(2) { animation-delay: -.8s; }
+.effect-sample img:nth-child(3) { animation-delay: -1.6s; }
+.effect-sample img:only-child { width: 76px; height: 76px; }
+.geo-celebration { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none; }
+.geo-celebration img { position: absolute; top: 0; left: 0; }
+.geo-celebration .geo-celebration-centre { top: 45%; left: 50%; translate: -50% -50%; }
+@media(max-width:720px){
+  .geo-shop .appearance-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+  .geo-shop .appearance-tabs button { font-size: 14px; white-space: normal; }
+  .geo-shop .frame-item-actions .btn { flex: 1; }
+  .geo-shop .appearance-showcase { padding: 8px; gap: 0; }
+  .geo-shop .appearance-wallet { padding-bottom: 12px; }
+  .geo-shop-profile.has-banner { --shade: linear-gradient(90deg,color-mix(in srgb,var(--ground) 92%,transparent) 50%,color-mix(in srgb,var(--ground) 65%,transparent) 85%,color-mix(in srgb,var(--ground) 20%,transparent)); padding-right: 20px; }
+}

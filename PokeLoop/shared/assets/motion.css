@@ -1,0 +1,42 @@
+/* Interface motion, shared by GeoLoop and PokeLoop. Short, transform and opacity only.
+   Pages, tabs and the suggestion list stay instant on purpose: they are used constantly. */
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); }
+
+.btn { transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out); }
+.category-grid .hub-game-card { transition: transform 160ms var(--ease-out); }
+.category-grid .hub-game-card:active { transform: scale(.985); }
+
+/* A tap leaves :hover behind on touch screens, so nothing may stay lifted there. */
+@media not all and (hover: hover) and (pointer: fine) {
+  :root[data-design='next'] .btn:hover:not(:disabled, :active) { filter: none; transform: none; }
+  .category-grid .hub-game-card:hover:not(:active) { transform: none; }
+}
+
+/* The Loops menu grows out of its arrow and leaves the same way. */
+.dn-loops {
+  transform-origin: 16px 0;
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), display 160ms allow-discrete;
+}
+.dn-loops[hidden] { opacity: 0; transform: scale(.96); pointer-events: none; }
+@starting-style { .dn-loops:not([hidden]) { opacity: 0; transform: scale(.96); } }
+
+.dn-header.open .dn-nav { transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
+@starting-style { .dn-header.open .dn-nav { opacity: 0; transform: translateY(-8px); } }
+
+#notice { opacity: 0; }
+#notice:not(:empty) { opacity: 1; transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out); }
+@starting-style { #notice:not(:empty) { opacity: 0; transform: translate(-50%, 100%); } }
+#notice:empty { transform: translate(-50%, 100%); }
+
+/* The answer comes up from the form it belongs to. */
+:is(.result, .geo-result) { transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out); }
+@starting-style { :is(.result, .geo-result) { opacity: 0; transform: translateY(8px); } }
+
+/* The old page while the next one loads: it only dims when that takes long. */
+.is-held { opacity: .45; transition: opacity 160ms var(--ease-out) 350ms; }
+
+/* Reduced motion: the same states fade, nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  :root :is(.dn-loops, .dn-header.open .dn-nav, #notice:not(:empty), .result, .geo-result) { transition: opacity 160ms ease !important; }
+  :root :is(.btn, .category-grid .hub-game-card):is(:hover, :active) { transform: none !important; }
+}

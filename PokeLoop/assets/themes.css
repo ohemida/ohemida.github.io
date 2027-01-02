@@ -1,0 +1,25 @@
+/* The one source of all colours. A theme has a Dark and a Colour version. Every element with both attributes takes
+   its palette, so the Shop's tiles show real colours. Names and texts of the themes are in cosmetics.js. */
+[data-theme][data-dmode]{--dn-edge:color-mix(in srgb,var(--dn-fg) 18%,transparent);--dn-loop:var(--dn-accent)}
+[data-theme='original'][data-dmode='dark']{--dn-bg:#0d0b13;--dn-surface:#191524;--dn-fg:#f7f3ff;--dn-muted:#bdb3d1;--dn-accent:#b493ff;--dn-accent-fg:#1a0b3a;--dn-line:#efe6ff;--dn-acc2:#ffcf6b}
+[data-theme='original'][data-dmode='color']{--dn-bg:#2a1658;--dn-surface:#3a2272;--dn-fg:#fbf7ff;--dn-muted:#d9cbf5;--dn-accent:#ffd36e;--dn-accent-fg:#2c1a05;--dn-line:#fff0c9;--dn-acc2:#ffd36e}
+[data-theme='grass'][data-dmode='dark']{--dn-bg:#09120b;--dn-surface:#14221a;--dn-fg:#f1fbf2;--dn-muted:#aac7b1;--dn-accent:#7ddb7f;--dn-accent-fg:#06240e;--dn-line:#dcf7df;--dn-acc2:#ffd76b}
+[data-theme='grass'][data-dmode='color']{--dn-bg:#0e4028;--dn-surface:#175236;--dn-fg:#f4fff6;--dn-muted:#c6e8d2;--dn-accent:#d3ef62;--dn-accent-fg:#1c2a05;--dn-line:#f0ffc9;--dn-acc2:#ffd76b}
+[data-theme='fire'][data-dmode='dark']{--dn-bg:#140a08;--dn-surface:#241511;--dn-fg:#fff4ef;--dn-muted:#d8b5a9;--dn-accent:#ff8455;--dn-accent-fg:#2e0b02;--dn-line:#ffe3d8;--dn-acc2:#ffd05e}
+[data-theme='fire'][data-dmode='color']{--dn-bg:#5a1511;--dn-surface:#732119;--dn-fg:#fff6f0;--dn-muted:#f7d0c3;--dn-accent:#ffbf4a;--dn-accent-fg:#301503;--dn-line:#ffe9c4;--dn-acc2:#ffbf4a}
+[data-theme='water'][data-dmode='dark']{--dn-bg:#06101a;--dn-surface:#0f2031;--dn-fg:#eff8ff;--dn-muted:#a5c0d6;--dn-accent:#4fb4ff;--dn-accent-fg:#02203a;--dn-line:#d8eeff;--dn-acc2:#8be9e0}
+[data-theme='water'][data-dmode='color']{--dn-bg:#0b3a78;--dn-surface:#11448a;--dn-fg:#f3faff;--dn-muted:#c6dff9;--dn-accent:#7fe9f0;--dn-accent-fg:#03282e;--dn-line:#d9fbff;--dn-acc2:#ffe08a}
+[data-theme='electric'][data-dmode='dark']{--dn-bg:#121005;--dn-surface:#221f0f;--dn-fg:#fffbe8;--dn-muted:#cdc69f;--dn-accent:#ffe04a;--dn-accent-fg:#2a2200;--dn-line:#fff6c4;--dn-acc2:#8fd0ff}
+[data-theme='electric'][data-dmode='color']{--dn-bg:#4a3a05;--dn-surface:#56440a;--dn-fg:#fffbe6;--dn-muted:#f0e4b6;--dn-accent:#ffe94f;--dn-accent-fg:#2a2200;--dn-line:#fff7bd;--dn-acc2:#ffe94f}
+[data-theme='ice'][data-dmode='dark']{--dn-bg:#091318;--dn-surface:#14242c;--dn-fg:#f2fcff;--dn-muted:#acc7d0;--dn-accent:#9eeaf9;--dn-accent-fg:#06303b;--dn-line:#dff8ff;--dn-acc2:#c9c4ff}
+[data-theme='ice'][data-dmode='color']{--dn-bg:#164252;--dn-surface:#1d5265;--dn-fg:#f4fdff;--dn-muted:#d6eff7;--dn-accent:#dffaff;--dn-accent-fg:#0b3543;--dn-line:#ffffff;--dn-acc2:#c9c4ff}
+[data-theme='psychic'][data-dmode='dark']{--dn-bg:#150911;--dn-surface:#26121f;--dn-fg:#fff2fa;--dn-muted:#d8b0c8;--dn-accent:#ff7ebc;--dn-accent-fg:#36051f;--dn-line:#ffdcee;--dn-acc2:#ffd86b}
+[data-theme='psychic'][data-dmode='color']{--dn-bg:#6a1149;--dn-surface:#781755;--dn-fg:#fff4fb;--dn-muted:#f6c9e2;--dn-accent:#ffb8e1;--dn-accent-fg:#3a0525;--dn-line:#ffdff1;--dn-acc2:#ffd86b}
+[data-theme='ghost'][data-dmode='dark']{--dn-bg:#0f0a16;--dn-surface:#1e162a;--dn-fg:#f6f1ff;--dn-muted:#bcb0ce;--dn-accent:#86f0cd;--dn-accent-fg:#05291f;--dn-line:#d6fff1;--dn-acc2:#c4a2ff}
+[data-theme='ghost'][data-dmode='color']{--dn-bg:#33204d;--dn-surface:#432c62;--dn-fg:#f9f5ff;--dn-muted:#d8cbea;--dn-accent:#8ff5d0;--dn-accent-fg:#05291f;--dn-line:#d9fff2;--dn-acc2:#c9a9ff}
+[data-theme='dragon'][data-dmode='dark']{--dn-bg:#080b1b;--dn-surface:#141a35;--dn-fg:#f2f4ff;--dn-muted:#b0b8de;--dn-accent:#8d9dff;--dn-accent-fg:#0a1040;--dn-line:#dde2ff;--dn-acc2:#ff9d6b}
+[data-theme='dragon'][data-dmode='color']{--dn-bg:#1f2878;--dn-surface:#2a338a;--dn-fg:#f5f6ff;--dn-muted:#cbd1f8;--dn-accent:#ffbd80;--dn-accent-fg:#331703;--dn-line:#ffe3c9;--dn-acc2:#ffbd80}
+[data-theme='fairy'][data-dmode='dark']{--dn-bg:#160f13;--dn-surface:#281c22;--dn-fg:#fff4f7;--dn-muted:#d6b9c3;--dn-accent:#ffc4d3;--dn-accent-fg:#3b0f1e;--dn-line:#ffe6ed;--dn-acc2:#a9efdc}
+[data-theme='fairy'][data-dmode='color']{--dn-bg:#682f47;--dn-surface:#763a54;--dn-fg:#fff7fa;--dn-muted:#ffdfe9;--dn-accent:#ffe2ea;--dn-accent-fg:#4a1329;--dn-line:#ffffff;--dn-acc2:#b9f5e4}
+/* Right and wrong stay readable on the brighter surfaces. */
+:root[data-design='next'][data-theme][data-dmode='color']{--dn-ok:#a8f6c8;--dn-bad:#ffcdd0}

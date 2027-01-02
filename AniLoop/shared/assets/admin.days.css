@@ -1,0 +1,424 @@
+/* The players table, the Daily calendar and the log of the admin page. Loaded after admin.css, the same in all five Loops. */
+.players {
+  --player-columns: minmax(170px, 2.2fr) 58px 112px minmax(66px, 1fr) minmax(74px, 1fr) minmax(74px, 1fr) 92px 14px;
+}
+/* Loops with profile pictures have one more column. */
+.players:has(> .player-columns > :nth-child(9)) {
+  --player-columns: minmax(170px, 2.2fr) 58px 112px minmax(60px, 1fr) minmax(74px, 1fr) minmax(70px, 1fr) 82px 88px 14px;
+}
+.players {
+  gap: 0;
+}
+.player-columns,
+.player-head {
+  column-gap: 18px;
+}
+.player-columns {
+  padding: 4px 14px;
+  border: 0;
+  border-radius: min(var(--dn-radius), 10px);
+  background: color-mix(in srgb, var(--dn-fg) 8%, var(--dn-surface));
+}
+.player-columns .col {
+  padding: 6px 0;
+  white-space: nowrap;
+}
+.player {
+  border-width: 0 0 1px;
+  border-color: var(--line);
+  border-radius: 0;
+  background: none;
+}
+.player.open {
+  margin: 8px 0;
+  border: 2px solid var(--dn-accent);
+  border-radius: min(var(--dn-radius), 14px);
+  background: color-mix(in srgb, var(--dn-fg) 4%, var(--dn-surface));
+}
+.player-head {
+  padding: 8px 14px;
+}
+.player.open .player-head {
+  padding-inline: 12px;
+}
+.player-head .cell.streak {
+  font-weight: 700;
+}
+.week-strip {
+  display: inline-flex;
+  gap: 4px;
+}
+.week-strip i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--dn-fg) 14%, transparent);
+}
+.week-strip i.today {
+  background: none;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--dn-fg) 45%, transparent);
+}
+.week-strip i.on {
+  background: var(--dn-ok);
+  box-shadow: none;
+}
+
+.player-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.admin-page .player-filter {
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: min(var(--dn-radius), 10px);
+  background: none;
+  color: var(--dn-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.admin-page .player-filter:hover {
+  color: var(--dn-fg);
+}
+.admin-page .player-filter[aria-pressed='true'] {
+  border-color: var(--dn-accent);
+  background: color-mix(in srgb, var(--dn-accent) 18%, var(--dn-surface));
+  color: var(--dn-fg);
+}
+
+/* Dailies and streak: the calendar on the left, the opened day on the right. */
+.day-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
+  gap: 16px 28px;
+  margin-top: 10px;
+}
+.day-head,
+.day-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.admin-page .day-head .btn,
+.admin-page .day-side-head .btn {
+  margin: 0;
+}
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.day-name {
+  color: var(--dn-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+.day-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: min(var(--dn-radius), 8px);
+  overflow: hidden;
+}
+.day-cell.on {
+  border-color: color-mix(in srgb, var(--dn-ok) 55%, transparent);
+  background: color-mix(in srgb, var(--dn-ok) 14%, transparent);
+}
+.day-cell.today {
+  border-color: var(--dn-fg);
+}
+.day-cell.open {
+  outline: 2px solid var(--dn-accent);
+}
+.admin-page .day-tick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 3px 7px;
+  border: 0;
+  background: none;
+  color: var(--dn-fg);
+  cursor: pointer;
+}
+.admin-page .day-tick:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.day-tick:not(:disabled):hover {
+  background: color-mix(in srgb, var(--dn-fg) 10%, transparent);
+}
+.day-tick small {
+  color: var(--dn-muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.day-cell.on .day-tick b {
+  color: var(--dn-ok);
+}
+.admin-page .day-score,
+.day-note {
+  min-height: 26px;
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  font-size: 0.74rem;
+  line-height: 22px;
+  text-align: center;
+  white-space: nowrap;
+}
+.admin-page .day-score {
+  color: var(--dn-fg);
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--dn-fg) 40%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.day-score:hover {
+  background: color-mix(in srgb, var(--dn-fg) 10%, transparent);
+}
+.day-note {
+  color: var(--dn-muted);
+}
+.admin-page .day-feedback {
+  min-height: 1.5em;
+  margin-top: 8px;
+}
+.day-side .daily-score-form {
+  margin-top: 0;
+}
+/* One line per category: name, then up to three questions. */
+.day-side .daily-score-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 1.1fr) repeat(3, minmax(0, 1.2fr));
+  gap: 4px 12px;
+}
+.day-side .daily-score-name {
+  min-width: 0;
+}
+.day-side .daily-score-row label {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.day-side .daily-score-row label input {
+  width: 100%;
+  padding-inline: 8px;
+}
+.admin-page .day-side .daily-score-row .btn.mini {
+  padding-inline: 7px;
+}
+/* Every question with its answer, the guesses and the points. */
+.guess-block {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.guess-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 84px;
+  gap: 4px 10px;
+  padding-top: 8px;
+}
+.guess-number {
+  color: var(--dn-muted);
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+}
+.admin-page .guess-answer {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  line-height: 1.5rem;
+}
+.guess-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.guess-list.pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.admin-page .guess {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: min(var(--dn-radius), 8px);
+  background: none;
+  color: var(--dn-fg);
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+.admin-page .guess:hover {
+  border-color: var(--dn-fg);
+}
+.guess span {
+  overflow-wrap: anywhere;
+}
+.guess b {
+  color: var(--dn-muted);
+}
+.guess small {
+  display: block;
+  color: var(--dn-muted);
+  font-size: 0.72rem;
+}
+.admin-page .guess[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--dn-ok) 55%, transparent);
+  background: color-mix(in srgb, var(--dn-ok) 14%, transparent);
+}
+.guess[aria-pressed='true'] b {
+  color: var(--dn-ok);
+}
+.guess-row label {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  font-size: 0.75rem;
+}
+.guess-row label input {
+  width: 100%;
+  padding-inline: 8px;
+}
+.day-side input::-webkit-inner-spin-button {
+  display: none;
+}
+.admin-page .day-head .btn {
+  min-width: 34px;
+  font: 700 1.1rem/1 var(--dn-body);
+}
+.admin-page .streak-form > label {
+  min-width: 0;
+}
+.streak-form {
+  align-items: end;
+}
+.streak-form > strong {
+  align-self: center;
+}
+.streak-form input[type='number'] {
+  width: 92px;
+}
+
+.loop-table tr.this-loop td {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--dn-accent) 12%, transparent);
+}
+.loop-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Log: the same five columns in every line. */
+.admin-log {
+  gap: 0;
+}
+.admin-log li {
+  display: grid;
+  grid-template-columns: 132px minmax(80px, 1fr) minmax(130px, 1.3fr) minmax(80px, 1fr) minmax(0, 2.4fr);
+  gap: 4px 16px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.admin-log li:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .day-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .player-columns {
+    padding: 4px 10px;
+  }
+  /* Phones: name, week and arrow on the first line, four numbers below. */
+  .players .player-head {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 14px;
+    padding: 10px 8px;
+  }
+  .players .player-head .admin-player-name {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+  .player-head .week-strip {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+    gap: 3px;
+  }
+  .week-strip i {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+  }
+  .players .player-head .chevron {
+    grid-column: 5;
+  }
+  .players .player-head .pill {
+    display: none;
+  }
+  .admin-log li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .admin-log li > :is(time, :last-child) {
+    grid-column: 1 / -1;
+  }
+  .admin-log li > :empty {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .guess-main {
+    display: contents;
+  }
+  .guess-number,
+  .guess-answer,
+  .guess-row label {
+    grid-row: 1;
+  }
+  .guess-row label {
+    grid-column: 3;
+  }
+  .guess-list {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .day-grid {
+    gap: 3px;
+  }
+  .admin-page .day-tick {
+    padding: 3px 5px;
+  }
+  .admin-page .day-score,
+  .day-note {
+    padding-inline: 0;
+    font-size: 0.66rem;
+  }
+  .streak-form > strong {
+    min-width: 100%;
+  }
+  .day-side .daily-score-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .day-side .daily-score-name {
+    grid-column: 1 / -1;
+  }
+  .day-side .daily-score-row label {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .day-side .daily-score-row label .btn.mini {
+    grid-column: 1;
+  }
+}

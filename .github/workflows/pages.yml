@@ -1,0 +1,50 @@
+# Publishes the landing page (branch main) together with the five Loops (branch loops, written by the Loops' repository).
+name: Publish dailyloops.net
+
+on:
+  push:
+    branches: [main, loops]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: site
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: loops
+          path: loops
+          persist-credentials: false
+      - name: Put both together
+        run: |
+          rm -rf site/.git site/.github site/scripts site/README.md loops/.git loops/.github
+          for loop in AniLoop GameLoop ToonLoop GeoLoop PokeLoop; do
+            test -s "loops/$loop/index.html" && test -s "loops/$loop/precache.js"
+          done
+          mv loops/* site/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+          include-hidden-files: true # .nojekyll
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
