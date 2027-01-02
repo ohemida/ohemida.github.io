@@ -29,7 +29,7 @@ const fold = (s) =>
     .trim();
 
 function load() {
-  loading ||= packedData('/search.json.gz?v=f4cef5dc6a', url => fetch(url, {cache:'force-cache'}))
+  loading ||= packedData('/search.json.gz?v=931f015200', url => fetch(url, {cache:'force-cache'}))
     .then((data) => {
       index = data.items.map(([loop, title, aliases = [], year]) => ({
         loop: data.loops[loop],

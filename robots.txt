@@ -1,7 +1,8 @@
 User-agent: *
-Disallow: /mockups/
 Disallow: /AniLoop/admin.html
 Disallow: /GameLoop/admin.html
 Disallow: /ToonLoop/admin.html
+Disallow: /GeoLoop/admin.html
+Disallow: /PokeLoop/admin.html
 
 Sitemap: https://dailyloops.net/sitemap.xml

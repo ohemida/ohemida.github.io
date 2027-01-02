@@ -1,15 +1,15 @@
-// Builds search.json from the sibling loop repos (../AniLoop, ../GameLoop, ../ToonLoop, ../GeoLoop, ../PokeLoop).
-// Run: node scripts/build_search.mjs
+// Builds search.json from the Loops built next to this repository, in ../Loops/build.
+// Run: node ../Loops/scripts/loops.mjs build && node scripts/build_search.mjs
 import {gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const LOOPS = (await import('../../AniLoop/shared/assets/loops.js')).LOOPS.map(({name}) => name);
+const LOOPS = (await import('../../Loops/build/AniLoop/shared/assets/loops.js')).LOOPS.map(({name}) => name);
 const items = [];
 LOOPS.forEach((loop, l) => {
-  const pool = JSON.parse(readFileSync(join(root, '..', loop, 'data', ['GeoLoop', 'PokeLoop'].includes(loop) ? 'pool.json' : 'pool-lite.json'), 'utf8'));
+  const pool = JSON.parse(readFileSync(join(root, '../Loops/build', loop, 'data', ['GeoLoop', 'PokeLoop'].includes(loop) ? 'pool.json' : 'pool-lite.json'), 'utf8'));
   for (const entry of pool.anime || pool.pokemon || []) {
     const title = String(entry.title || entry.name || '').trim();
     if (!title) continue;
